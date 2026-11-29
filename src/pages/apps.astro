@@ -3,12 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { products } from '../data/products.js';
 
-const appCount = products.filter((p) => p.type === 'app').length;
-const webCount = products.filter((p) => p.type === 'web').length;
+const appCount = products.filter((p) => p.type === 'app' && !p.lab).length;
+const webCount = products.filter((p) => p.type === 'web' && !p.lab).length;
 const cats = [
   { label: '교육', cls: '', items: products.filter((p) => p.section === 'edu' && !p.lab) },
   { label: '일상', cls: ' daily', items: products.filter((p) => p.section === 'daily' && !p.lab) },
-  { label: '베타 실험실', cls: ' lab', items: products.filter((p) => p.lab), lead: '가볍게 실험 중인 웹 도구들.' },
 ];
 ---
 
