@@ -105,12 +105,17 @@ import Layout from '../layouts/Layout.astro';
       <!-- 제주 AI·빅데이터 AI Agent 챌린지 2026 출품작. 본체는 Railway, 사이트에서는 /jeju 에 화면 가득 띄운다. -->
       <div class="campus-card moon-card reveal">
         <a class="campus-map" href="/jeju/">
-          <img src="/jeju-card.jpg" alt="제주 동네 병원 지도 첫 화면 — 섬 지도 위에 소아청소년과 전문 의원이 있는 동네를 귤 모양 원으로 표시" width="1280" height="720" loading="lazy" />
+          <video
+            src="/jeju-card.mp4"
+            poster="/jeju-card-poster.jpg"
+            autoplay muted loop playsinline preload="none"
+            aria-label="제주 동네 병원 지도 — 진료과를 소아청소년과·산부인과·정신건강의학과·이비인후과·안과로 바꿀 때마다 섬 지도 위 귤 모양 원이 전문 의원이 있는 동네로 바뀌는 화면"
+          ></video>
           <span class="campus-badge">웹 · 무료</span>
         </a>
         <div class="campus-body">
           <p class="eyebrow">제주 AI·빅데이터 AI AGENT 챌린지 2026 · 출품작</p>
-          <h2 class="section-title">사는 동네에서 갈 병원을 찾아 주는 제주 지도.</h2>
+          <h2 class="section-title">제주 동네 병원 지도.</h2>
           <div class="campus-cta">
             <a class="btn btn-primary" href="/jeju/">지도 열기</a>
           </div>
