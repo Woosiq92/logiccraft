@@ -1,0 +1,92 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const APP = 'https://doemutgi-production.up.railway.app';
+const faqs = [
+  {
+    q: '어떤 앱인가요?',
+    a: '임용 2차 심층면접과 수업실연을 시도별 형식대로 연습하는 앱입니다. 대기실·구상실·면접실 순서로 실전 한 회를 치르고, 끝나면 시간 배분·요구 조건·두괄식·군말·말 속도를 보고 가장 먼저 고칠 것 하나를 보여 줍니다.',
+  },
+  {
+    q: '로그인이 필요한가요?',
+    a: '회원가입과 로그인이 없습니다. 기록은 이용자 기기에 저장됩니다.',
+  },
+  {
+    q: '무료로 어디까지 쓸 수 있나요?',
+    a: '실전 1회, 연습 3문항, 수업실연 1회와 그 결과 화면, 같은 문항 다시 말하기, 내 답안을 무료로 쓸 수 있습니다. 2027학년도 시즌권(앱 내 구입)을 사면 실전·연습·수업실연을 횟수 제한 없이 쓸 수 있고, 실전은 하루 5회까지입니다. 시즌권은 한 번 사면 기간 없이 계속 쓸 수 있습니다.',
+  },
+  {
+    q: '시즌권을 다른 기기에서 쓰려면요?',
+    a: '같은 스토어 계정으로 로그인한 기기에서 메뉴 → 시즌권 → "구매 복원"을 누르면 다시 열립니다.',
+  },
+  {
+    q: '녹음은 어디에 저장되나요?',
+    a: '녹음은 이 기기에만 저장됩니다. 아이폰은 녹음을 글로 바꾸는 일도 기기 안에서 하고, 안드로이드와 웹은 Google 음성 인식을 거치되 우리 서버와 Google 어디에도 녹음을 남기지 않습니다. 설정에서 받아적기를 끄거나 녹음을 모두 지울 수 있습니다.',
+  },
+  {
+    q: '마이크가 안 돼요.',
+    a: '아이폰은 설정 앱 → 교논 면접 → 마이크를, 안드로이드는 설정 → 앱 → 교논 면접 → 권한을 확인해 주세요. 마이크 없이도 "녹음 없이 해 보기"로 끝까지 연습할 수 있습니다.',
+  },
+  {
+    q: '글로 바뀐 답이 안 보여요(아이폰).',
+    a: '기기의 받아쓰기가 꺼져 있으면 글로 바꾸지 못합니다. 설정 앱 → 일반 → 키보드 → 받아쓰기를 켜 주세요.',
+  },
+  {
+    q: '시도 형식과 일정은 공식 정보인가요?',
+    a: '아닙니다. 이 앱은 로직크래프트가 만든 연습 앱이며 교육청이나 정부와 관계없습니다. 시도별 형식은 각 시도교육청 공고를 바탕으로 정리했고, 공고에 없는 부분은 앱에 "추정"으로 표시합니다. 정확한 일정과 규칙은 각 시도교육청 공고를 확인해 주세요.',
+  },
+  {
+    q: '피드백이 합격을 알려 주나요?',
+    a: '아닙니다. 피드백은 연습을 위한 참고이며 실제 채점 결과나 합격을 알려 주지 않습니다. 판정이 틀렸다고 생각되면 결과 화면의 "틀렸어요"로 고칠 수 있습니다.',
+  },
+];
+---
+
+<Layout
+  title="교논 트레이너 : 임용 면접·수업실연 — 고객 지원 · 로직크래프트"
+  description="교논 트레이너 : 임용 면접·수업실연 고객 지원. 자주 묻는 질문과 문의 안내. 임용 2차 심층면접·수업실연을 시도별 형식대로 연습하는 앱."
+>
+  <section class="wrap page-head">
+    <p class="eyebrow">고객 지원</p>
+    <h1>교논 트레이너 : 임용 면접·수업실연</h1>
+    <p>임용 2차 심층면접과 수업실연을 시도별 형식대로 연습해요.</p>
+  </section>
+
+  <section class="wrap faq">
+    <h2>자주 묻는 질문</h2>
+    {faqs.map((f) => (
+      <div class="qa">
+        <p class="q">Q. {f.q}</p>
+        <p class="a">{f.a}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap contact">
+    <h2>문의하기</h2>
+    <p class="muted">버그 신고, 문항 오류 제보, 기능 제안, 그 외 모든 문의</p>
+    <a class="mail" href="mailto:logiccraftmarketing@gmail.com?subject=[교논 면접] 문의">logiccraftmarketing@gmail.com</a>
+    <p class="muted small">평일 24시간 안에 회신합니다.</p>
+    <p class="links"><a href={`${APP}/privacy.html`}>개인정보 처리방침</a> · <a href={`${APP}/terms.html`}>이용약관</a> · <a href="/apps">← 제품 목록</a></p>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+  .page-head h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0.3rem 0 0; }
+  .page-head p { color: var(--sub); margin: 0.8rem 0 0; }
+  .faq { padding-top: 1rem; max-width: 760px; }
+  .faq h2, .contact h2 { font-size: 1.3rem; }
+  .qa { padding: 1rem 0; border-bottom: 1px solid #eee; }
+  .qa:last-child { border-bottom: none; }
+  .q { font-weight: 700; margin: 0 0 0.4rem; }
+  .a { color: var(--sub); margin: 0; line-height: 1.7; }
+  .contact { padding-top: 2rem; padding-bottom: 4rem; max-width: 760px; }
+  .contact .mail {
+    display: inline-block; margin: 0.4rem 0; padding: 0.7rem 1.5rem;
+    background: var(--accent); color: #fff; border-radius: 999px; font-weight: 700;
+  }
+  .muted { color: var(--sub); }
+  .small { font-size: 0.9rem; }
+  .links { margin-top: 1.5rem; font-size: 0.95rem; }
+</style>
