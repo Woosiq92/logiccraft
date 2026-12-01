@@ -116,8 +116,8 @@ const ranks = ['습작생', '문장가', '문장 장인', '명필', '문장의 �
 <style>
   /* ---- hero (full-bleed dark, editorial ink) ---- */
   .edu-hero {
-    background: radial-gradient(120% 120% at 78% 8%, #3a5a4a 0%, #26463a 42%, #14261f 82%);
-    color: #fff;
+    background: var(--paper);
+    color: var(--ink);
     overflow: hidden;
   }
   .edu-hero-inner {
@@ -133,30 +133,30 @@ const ranks = ['습작생', '문장가', '문장 장인', '명필', '문장의 �
   }
   .edu-eyebrow {
     font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
-    letter-spacing: 0.08em; color: #9fd0b6; margin: 0;
+    letter-spacing: 0.08em; color: var(--muted); margin: 0;
   }
   .edu-hero-copy h1 {
     font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
-    line-height: 1.18; letter-spacing: -0.02em; color: #fff;
+    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
   }
-  .edu-lede { color: #cfe0d6; margin: 1.1rem auto 0; line-height: 1.8; max-width: 46ch; }
+  .edu-lede { color: var(--muted); margin: 1.1rem auto 0; line-height: 1.8; max-width: 46ch; }
   .edu-badges {
     list-style: none; padding: 0; margin: 1.5rem 0 0;
     display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
   }
   .edu-badges li {
-    font-size: 0.82rem; color: #dcece3;
-    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    font-size: 0.82rem; color: var(--ink-soft);
+    background: #fff; border: 1px solid var(--line);
     padding: 0.34rem 0.72rem; border-radius: 999px;
   }
   .edu-soon {
     margin: 1.4rem 0 0; font-size: 0.86rem; font-weight: 600;
-    color: #a9c4b6; letter-spacing: 0.01em;
+    color: var(--muted); letter-spacing: 0.01em;
   }
 
   /* ---- section headers ---- */
   .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
-  .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: #3f7a5f; margin: 0; }
+  .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
   .edu-areas h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 1.3rem; }
 
   /* ---- three axes cards ---- */

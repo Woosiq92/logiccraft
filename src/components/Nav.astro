@@ -1,7 +1,7 @@
 ---
 const links = [
   { href: '/', label: '홈', meta: 'HOME' },
-  { href: '/home', label: '둘러보기', meta: 'EXPLORE' },
+  { href: '/home', label: '프로젝트', meta: 'PROJECTS' },
   { href: '/apps', label: '제품', meta: 'APPS' },
   { href: '/guides', label: '가이드', meta: 'GUIDES' },
   { href: '/about', label: '소개', meta: 'ABOUT' },
@@ -9,10 +9,6 @@ const links = [
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
-// contextual CTA: product pages push to 문의, everywhere else pushes to 제품
-const cta = path === '/apps' || path === '/about'
-  ? { href: '/contact', label: '문의하기' }
-  : { href: '/apps', label: '제품 보기' };
 ---
 
 <header class="site-header" id="header">
@@ -25,7 +21,6 @@ const cta = path === '/apps' || path === '/about'
       {links.map((l) => (
         <a href={l.href} class={isActive(l.href) ? 'active' : undefined}>{l.label}</a>
       ))}
-      <a href={cta.href} class="nav-cta">{cta.label}</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
   </div>

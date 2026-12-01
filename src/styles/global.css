@@ -5,26 +5,26 @@
 
 :root {
   /* Ink / navy */
-  --ink: #11183a;
-  --ink-2: #1a2754;
-  --ink-soft: #34406b;
-  --muted: #6a7392;
-  --muted-2: #9aa1ba;
-  --line: #e7e6df;
-  --line-strong: #d9d8cf;
+  --ink: #2a2620;
+  --ink-2: #3a342c;
+  --ink-soft: #4f483e;
+  --muted: #6e665a;
+  --muted-2: #a39a8b;
+  --line: #eadfcb;
+  --line-strong: #dccfb5;
 
   /* Brand blue */
-  --blue: #2f63f4;
-  --blue-deep: #1f49c4;
-  --blue-tint: #eef2ff;
+  --blue: #4b55c8;
+  --blue-deep: #3a43a8;
+  --blue-tint: #ecebff;
 
   /* Warm clay accent (growth / mascots) */
   --clay: #cf8350;
-  --clay-soft: #f3e6da;
+  --clay-soft: #f6e7d4;
 
   /* Paper */
-  --paper: #f7f6f2;
-  --paper-2: #f1efe8;
+  --paper: #fbf6ec;
+  --paper-2: #f4ecdc;
   --card: #ffffff;
 
   /* Journey stage hues */
@@ -33,15 +33,16 @@
   --st-voyage: #5a5fd6;
   --st-forge:  #2d3a66;
   --st-village:#cf8a3e;
+  --sun: #ffd66b;
 
   --maxw: 1200px;
   --gutter: clamp(20px, 5vw, 64px);
-  --radius: 18px;
-  --radius-lg: 26px;
+  --radius: 24px;
+  --radius-lg: 36px;
 
-  --shadow-sm: 0 1px 2px rgba(17,24,58,.04), 0 2px 8px rgba(17,24,58,.04);
-  --shadow-md: 0 2px 6px rgba(17,24,58,.05), 0 18px 40px -22px rgba(17,24,58,.28);
-  --shadow-lg: 0 30px 70px -34px rgba(17,24,58,.42);
+  --shadow-sm: 0 2px 0 var(--line);
+  --shadow-md: 0 4px 0 var(--line);
+  --shadow-lg: 0 6px 0 var(--line);
 
   --ease: cubic-bezier(.22,.61,.36,1);
 
@@ -816,3 +817,51 @@ body.menu-open .mobile-menu { opacity: 1; transform: none; pointer-events: auto;
    marketing sections (.hero/.section/.products/…) are untouched.
    ============================================================ */
 section.wrap { padding-block: clamp(44px, 6vw, 80px); }
+
+/* ============================================================
+   B2 "따뜻한 교실" skin (2026-12-02) — 공용 요소 덮어쓰기.
+   설계서: _design/REDESIGN_B2.md · 기준 목업: _design/mockup-b2-classroom.html
+   ============================================================ */
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+
+.eyebrow, .eyebrow.warm, .eyebrow.on-dark {
+  font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--muted);
+}
+.section-title { font-weight: 850; line-height: 1.25; }
+
+/* header — 크림 바탕 + 알약형 메뉴 */
+.site-header { background: rgba(251,246,236,.86); }
+.site-header.scrolled { border-bottom-color: transparent; box-shadow: 0 1px 0 var(--line); }
+.nav-links { gap: 4px; background: #fff; padding: 5px; border-radius: 999px; box-shadow: var(--shadow-md); }
+.nav-links a { font-size: 14px; padding: 9px 16px; border-radius: 999px; color: var(--muted); }
+.nav-links a:hover { color: var(--ink); background: var(--paper); }
+.nav-links a.active { color: #fff; background: var(--ink); }
+.menu-btn { background: #fff; border-radius: 14px; box-shadow: var(--shadow-md); }
+.menu-btn:hover { background: #fff; }
+
+/* buttons — 알약 + 바닥 그림자 */
+.btn { min-height: 54px; padding: 0 26px; border-radius: 999px; font-size: 16px; }
+.btn:active { transform: translateY(2px); box-shadow: none; }
+.btn-primary, .btn-dark { background: var(--ink); color: #fff; box-shadow: 0 4px 0 #000; }
+.btn-primary:hover, .btn-dark:hover { background: var(--ink-2); }
+.btn-ghost { background: #fff; color: var(--ink); border-color: transparent; box-shadow: var(--shadow-md); }
+.btn-ghost:hover { background: #fff; border-color: transparent; }
+.btn-disabled { background: var(--paper-2); color: var(--muted); border-color: transparent; box-shadow: none; }
+
+/* page hero — 남색 띠 → 크림 */
+.page-hero { background: var(--paper); color: var(--ink); }
+.page-hero::before, .page-hero .hero-net { display: none; }
+.page-hero h1 { font-weight: 850; line-height: 1.2; }
+.page-hero p.lead { color: var(--muted); }
+.page-hero .lead a { color: var(--blue); }
+.page-hero .lead a:hover { color: var(--ink); }
+
+/* media band — 웜 잉크 */
+.media-band { background: var(--ink); }
+.media-band .eyebrow { color: var(--sun); }
+.tile .handle, .book .meta { color: #cfc8bb; }
+.tile p { color: #cfc8bb; }
+
+/* footer */
+.foot-links a:hover { color: var(--ink); }
+.foot-meta { color: var(--muted); }

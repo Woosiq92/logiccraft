@@ -140,8 +140,8 @@ const features = [
 <style>
   /* ---- hero (full-bleed dark) ---- */
   .edu-hero {
-    background: radial-gradient(120% 120% at 78% 8%, #24356e 0%, #182a5c 38%, #11183a 78%);
-    color: #fff;
+    background: var(--paper);
+    color: var(--ink);
     overflow: hidden;
   }
   .edu-hero-inner {
@@ -153,28 +153,28 @@ const features = [
   }
   .edu-eyebrow {
     font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
-    letter-spacing: 0.08em; color: #8fb0ff; margin: 0;
+    letter-spacing: 0.08em; color: var(--muted); margin: 0;
   }
   .edu-eyebrow.warm { color: var(--clay); }
   .edu-hero-copy h1 {
     font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
-    line-height: 1.18; letter-spacing: -0.02em; color: #fff;
+    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
   }
-  .edu-lede { color: #c4cdef; margin: 1.1rem 0 1.6rem; line-height: 1.8; max-width: 40ch; }
+  .edu-lede { color: var(--muted); margin: 1.1rem 0 1.6rem; line-height: 1.8; max-width: 40ch; }
   .edu-cta { display: flex; }
   .edu-badges {
     list-style: none; padding: 0; margin: 1.5rem 0 0;
     display: flex; flex-wrap: wrap; gap: 0.5rem;
   }
   .edu-badges li {
-    font-size: 0.82rem; color: #d7ddf5;
-    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    font-size: 0.82rem; color: var(--ink-soft);
+    background: #fff; border: 1px solid var(--line);
     padding: 0.34rem 0.72rem; border-radius: 999px;
   }
   .edu-hero-shot { display: flex; justify-content: center; }
   .edu-hero-shot img {
     width: 100%; max-width: 290px; height: auto; display: block;
-    border-radius: 34px; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 34px; border: 1px solid var(--line);
     box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
   }
 

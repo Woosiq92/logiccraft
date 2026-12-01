@@ -1,124 +1,56 @@
 ---
+/* 프로젝트. 디자인: _design/REDESIGN_B2.md (B2 "따뜻한 교실").
+   히어로는 첫 화면(/), 여정(SYNERGEION)은 제품(/apps)에 있다. */
 import Layout from '../layouts/Layout.astro';
+
 ---
 
-<Layout>
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <canvas class="hero-net" id="heroNet" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="hero-inner">
-        <div class="hero-text reveal">
-          <p class="eyebrow on-dark">LOGICCRAFT · 사고력 EdTech 스튜디오</p>
-          <h1>생각하는 힘을 키우는 <em>공간</em>을 만듭니다.</h1>
-          <div class="hero-cta">
-            <a href="/apps" class="btn btn-primary">제품 보기 <span class="arr">→</span></a>
-            <a href="/about" class="btn btn-ghost">스튜디오 소개</a>
-          </div>
-        </div>
-        <a class="tile youtube light reveal" href="https://www.youtube.com/@NaruandNeti" target="_blank" rel="noopener">
-          <div class="yt-thumb">
-            <img src="/mascots/naru-neti-scene.png" alt="나루와 느티" />
-            <div class="yt-mark"></div>
-          </div>
-          <div class="yt-row">
-            <div>
-              <h3>나루와 느티 YouTube</h3>
-              <p class="handle">@NaruandNeti</p>
-            </div>
-            <span class="go">채널 보기 <span class="arr">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SYNERGEION ============ -->
-  <section class="synergeion" id="synergeion" style="padding-block: clamp(35px, 4.5vw, 60px)">
-    <div class="wrap">
-      <div class="syn-copy reveal" style="text-align:center; max-width:720px; margin:0 auto">
-        <p class="eyebrow">SYNERGEION · 대표 시리즈</p>
-        <h2 class="section-title">3세부터 18세까지, 하나의 여정으로 이어집니다.</h2>
-      </div>
-      <div class="syn-strip-wrap reveal">
-        <div class="syn-strip" id="synStrip">
-          <div class="syn-step" style="--st: var(--st-wonder)">
-            <span class="dot">01</span><span class="ln">Wonder</span><span class="ag">3–6세</span><span class="tag live">출시</span>
-          </div>
-          <div class="syn-step" style="--st: var(--st-build)">
-            <span class="dot">02</span><span class="ln">Build</span><span class="ag">6–9세</span><span class="tag live">출시</span>
-          </div>
-          <div class="syn-step" style="--st: var(--st-voyage)">
-            <span class="dot">03</span><span class="ln">Voyage</span><span class="ag">9–12세</span><span class="tag soon">예정</span>
-          </div>
-          <div class="syn-step" style="--st: var(--st-forge)">
-            <span class="dot">04</span><span class="ln">Forge</span><span class="ag">12–15세</span><span class="tag soon">예정</span>
-          </div>
-          <div class="syn-step" style="--st: var(--st-village)">
-            <span class="dot">05</span><span class="ln">Village</span><span class="ag">15–18세</span><span class="tag soon">예정</span>
-          </div>
-        </div>
-      </div>
-      <div class="reveal" style="text-align:center; margin-top: clamp(32px,4vw,44px)">
-        <a href="/apps" class="btn btn-dark">시리즈 자세히 보기 <span class="arr">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CAMPUS ============ -->
-  <section class="campus" id="campus">
-    <div class="wrap">
-      <div class="campus-card reveal">
-        <div class="campus-map">
+<Layout title="프로젝트 — 로직크래프트 LogicCraft">
+  <!-- ============ CAMPUS · 출품작 ============ -->
+  <section class="h-sec" id="campus">
+    <div class="wrap h-cards">
+      <div class="h-card reveal">
+        <div class="map">
           <video
             src="/campus-flyover.mp4"
             poster="/campus-flyover-poster.jpg"
             autoplay muted loop playsinline preload="none"
             aria-label="시너지언 캠퍼스 전경 — 가운데 광장의 나무집을 중심으로 북쪽 빌리지, 서쪽 학교와 과목, 동쪽 성장의 호 다섯 하우스, 남쪽 일상 제품관이 놓인 섬을 위에서 둘러보는 영상"
           ></video>
-          <span class="campus-badge">웹 · 구독제</span>
         </div>
-        <div class="campus-body">
-          <p class="eyebrow">SYNERGEION CAMPUS · 웹에서 둘러보기</p>
-          <h2 class="section-title">걸어서 둘러보는 배움의 캠퍼스.</h2>
-          <div class="campus-cta">
-            <button class="btn btn-primary" type="button" id="campus-enter">캠퍼스 입장하기</button>
-          </div>
+        <div class="body">
+          <span class="badge">웹 · 구독제</span>
+          <h2>걸어서 둘러보는<br />배움의 캠퍼스</h2>
+          <button class="btn btn-primary" type="button" id="campus-enter">캠퍼스 입장하기 <span class="arr">→</span></button>
         </div>
       </div>
 
       <!-- NASA Space Apps 2026 출품작. 게임 본체는 Railway, 사이트에서는 /moon 에 화면 가득 띄운다. -->
-      <div class="campus-card moon-card reveal">
-        <a class="campus-map" href="/moon/">
+      <div class="h-card reveal">
+        <a class="map" href="/moon/">
           <img src="/moon-card.jpg" alt="What We Left Behind: Surviving on the Moon 제목 화면" width="1280" height="720" loading="lazy" />
-          <span class="campus-badge">웹 · 무료</span>
         </a>
-        <div class="campus-body">
-          <p class="eyebrow">NASA SPACE APPS CHALLENGE 2026 · 출품작</p>
-          <h2 class="section-title">아폴로 17호가 남긴 장비로 달에서 살아남기.</h2>
-          <div class="campus-cta">
-            <a class="btn btn-primary" href="/moon/">게임 하러 가기</a>
-          </div>
+        <div class="body">
+          <span class="badge">NASA Space Apps 2026 출품작 · 웹 · 무료</span>
+          <h2>아폴로 17호가 남긴 장비로<br />달에서 살아남기</h2>
+          <a class="btn btn-primary" href="/moon/">게임 하러 가기 <span class="arr">→</span></a>
         </div>
       </div>
 
       <!-- 제주 AI·빅데이터 AI Agent 챌린지 2026 출품작. 본체는 Railway, 사이트에서는 /jeju 에 화면 가득 띄운다. -->
-      <div class="campus-card moon-card reveal">
-        <a class="campus-map" href="/jeju/">
+      <div class="h-card reveal">
+        <a class="map" href="/jeju/">
           <video
             src="/jeju-card.mp4"
             poster="/jeju-card-poster.jpg"
             autoplay muted loop playsinline preload="none"
             aria-label="제주 동네 병원 지도 — 진료과를 소아청소년과·산부인과·정신건강의학과·이비인후과·안과로 바꿀 때마다 섬 지도 위 귤 모양 원이 전문 의원이 있는 동네로 바뀌는 화면"
           ></video>
-          <span class="campus-badge">웹 · 무료</span>
         </a>
-        <div class="campus-body">
-          <p class="eyebrow">제주 AI·빅데이터 AI AGENT 챌린지 2026 · 출품작</p>
-          <h2 class="section-title">제주 동네 병원 지도.</h2>
-          <div class="campus-cta">
-            <a class="btn btn-primary" href="/jeju/">지도 열기</a>
-          </div>
+        <div class="body">
+          <span class="badge">제주 AI·빅데이터 챌린지 2026 출품작 · 웹 · 무료</span>
+          <h2>제주 동네 병원 지도</h2>
+          <a class="btn btn-primary" href="/jeju/">지도 열기 <span class="arr">→</span></a>
         </div>
       </div>
     </div>
@@ -158,31 +90,47 @@ import Layout from '../layouts/Layout.astro';
     })();
   </script>
 
-  <!-- ============ MEDIA + BOOK ============ -->
-  <section class="media-band">
+  <!-- ============ BOOK ============ -->
+  <section class="h-sec" style="padding-top:0">
     <div class="wrap">
-      <div class="reveal" style="margin-bottom: 30px">
-        <p class="eyebrow">MORE · 책</p>
-        <h2 class="section-title" style="color:#fff">제품 너머의 이야기.</h2>
-      </div>
-      <div class="media-grid">
-        <a class="tile book reveal" href="https://product.kyobobook.co.kr/detail/S000219252300">
-          <div class="book-cover">
-            <img src="/book-cover.jpg" alt="당연함을 의심하는 연습 표지" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-            <div class="cover-fallback" style="display:none"><b>당연함을<br />의심하는 연습</b><span>최우식 지음</span></div>
-          </div>
-          <div>
-            <p class="meta">최우식 지음 · 수필·자기계발 · 2026 · 132쪽</p>
-            <h3>당연함을 의심하는 연습</h3>
-            <p>자기·사랑·사회·일상·배움 — 5가지 영역의 당연함을 49편의 짧은 에세이로 의심합니다.</p>
-            <span class="go">교보문고에서 보기 <span class="arr">→</span></span>
-          </div>
-        </a>
-      </div>
+      <a class="h-book reveal" href="https://product.kyobobook.co.kr/detail/S000219252300" target="_blank" rel="noopener">
+        <img src="/book-cover.jpg" alt="당연함을 의심하는 연습 표지" />
+        <div>
+          <span class="k">책 · 최우식 지음</span>
+          <h2>당연함을 의심하는 연습</h2>
+          <p>교보문고에서 보기 →</p>
+        </div>
+      </a>
     </div>
   </section>
 </Layout>
 
 <style>
-  .moon-card { margin-top: clamp(20px, 3vw, 32px); }
+  .h-sec { padding-block: clamp(56px, 8vw, 104px); }
+  .h-head { text-align: center; margin-bottom: clamp(32px, 5vw, 52px); }
+  .h-head .section-title { margin-top: 10px; font-size: clamp(28px, 3.4vw, 42px); }
+
+
+  .h-cards { display: grid; gap: clamp(20px, 3vw, 32px); }
+  .h-card { display: grid; grid-template-columns: 1.25fr 1fr; background: #fff; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+  .h-card:nth-child(even) .map { order: 1; }
+  .h-card .map { position: relative; min-height: 340px; background: var(--paper-2); display: block; }
+  .h-card video, .h-card .map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .h-card .body { padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
+  .h-card .badge { font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: var(--blue-tint); color: var(--blue-deep); }
+  .h-card h2 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 850; line-height: 1.3; }
+
+  .h-book { display: flex; gap: 24px; align-items: center; background: var(--ink); color: #fff; border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px); transition: transform .2s; }
+  .h-book:hover { transform: translateY(-3px); }
+  .h-book img { width: 96px; height: auto; aspect-ratio: 458 / 688; border-radius: 6px; flex: none; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  .h-book .k { color: var(--sun); font-size: 13px; font-weight: 800; }
+  .h-book h2 { font-size: clamp(20px, 2.2vw, 26px); margin: 6px 0; }
+  .h-book p { color: #cfc8bb; font-size: 14px; margin: 0; }
+
+  @media (max-width: 900px) {
+    .h-card { grid-template-columns: 1fr; }
+    .h-card:nth-child(even) .map { order: 0; }
+    .h-card .map { min-height: 220px; }
+    .h-book img { width: 72px; }
+  }
 </style>

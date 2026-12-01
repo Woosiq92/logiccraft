@@ -1,26 +1,53 @@
 ---
 /* 첫 화면 = 무엇을 하는 회사인지 한 문장만. 제품 목록·캠퍼스·영상은 /home 과 /apps 에 그대로 있다.
-   앱 랜딩(/apps/*)·법적 페이지·app-ads.txt 주소는 바꾸지 않았다. */
+   앱 랜딩(/apps/*)·법적 페이지·app-ads.txt 주소는 바꾸지 않았다.
+   디자인: _design/REDESIGN_B2.md (B2 "따뜻한 교실") */
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-  <section class="hero front">
-    <canvas class="hero-net" id="heroNet" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="hero-text">
-        <p class="eyebrow on-dark">LOGICCRAFT · 사고력 EdTech 스튜디오</p>
-        <h1>생각하는 힘을 키우는 <em>공간</em>을 만듭니다.</h1>
+  <section class="front">
+    <div class="wrap front-grid">
+      <div class="reveal">
+        <span class="f-tag"><i></i>사고력 에듀테크 스튜디오</span>
+        <h1>생각하는 힘을 키우는<br /><span class="hl">공간</span>을 만듭니다.</h1>
         <div class="hero-cta">
-          <a href="/home" class="btn btn-primary">둘러보기 <span class="arr">→</span></a>
+          <a href="/home" class="btn btn-primary">프로젝트 보기 <span class="arr">→</span></a>
           <a href="/about" class="btn btn-ghost">스튜디오 소개</a>
         </div>
+      </div>
+      <div class="scene reveal">
+        <img src="/mascots/naru-neti-scene.png" alt="나루와 느티" />
+        <span class="bubble b1" aria-hidden="true">왜 하늘은 파랄까?</span>
+        <span class="bubble b2" aria-hidden="true">같이 알아보자!</span>
+        <a class="yt" href="https://www.youtube.com/@NaruandNeti" target="_blank" rel="noopener"><b aria-hidden="true">▶</b>나루와 느티 YouTube</a>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .front { min-height: calc(100svh - 72px); display: flex; align-items: center; }
+  .front { min-height: calc(100svh - 72px); display: flex; align-items: center; padding: clamp(20px, 3vw, 40px) 0 clamp(40px, 6vw, 80px); }
   .front .wrap { width: 100%; }
+  .front-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .f-tag { display: inline-flex; gap: 8px; align-items: center; background: #fff; border-radius: 999px; padding: 8px 16px 8px 12px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow-md); }
+  .f-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--st-wonder); }
+  h1 { font-size: clamp(36px, 4.3vw, 58px); line-height: 1.18; letter-spacing: -0.04em; font-weight: 850; margin: 24px 0 0; }
+  .hl { background: linear-gradient(transparent 60%, var(--sun) 60%); padding: 0 2px; }
+  .scene { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 5 / 4; box-shadow: var(--shadow-lg); }
+  .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  .bubble { position: absolute; background: #fff; border-radius: 20px; padding: 12px 18px; font-weight: 700; font-size: 15px; box-shadow: 0 6px 0 rgba(0,0,0,.07); animation: bob 4s ease-in-out infinite; }
+  .bubble.b1 { top: 8%; left: 6%; }
+  .bubble.b2 { top: 20%; right: 6%; animation-delay: -2s; }
+  .bubble::after { content: ""; position: absolute; bottom: -8px; left: 26px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .bubble.b2::after { left: auto; right: 26px; }
+  .yt { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; min-height: 44px; background: rgba(42,38,32,.8); color: #fff; border-radius: 999px; padding: 8px 16px 8px 8px; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); }
+  .yt b { width: 28px; height: 28px; border-radius: 50%; background: #ff3b30; display: grid; place-items: center; font-size: 11px; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
+  @media (max-width: 900px) {
+    .front { min-height: 0; }
+    .front-grid { grid-template-columns: 1fr; }
+    .scene { order: -1; aspect-ratio: 4 / 3; }
+  }
 </style>
