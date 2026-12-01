@@ -37,10 +37,11 @@ import Layout from '../layouts/Layout.astro';
   .scene { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 5 / 4; box-shadow: var(--shadow-lg); }
   .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
   .bubble { position: absolute; background: #fff; border-radius: 20px; padding: 12px 18px; font-weight: 700; font-size: 15px; box-shadow: 0 6px 0 rgba(0,0,0,.07); animation: bob 4s ease-in-out infinite; }
-  .bubble.b1 { top: 8%; left: 6%; }
-  .bubble.b2 { top: 20%; right: 6%; animation-delay: -2s; }
-  .bubble::after { content: ""; position: absolute; bottom: -8px; left: 26px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
-  .bubble.b2::after { left: auto; right: 26px; }
+  /* 꼬리는 말하는 캐릭터 머리 쪽: b1=나루(가운데), b2=느티(오른쪽 아래) */
+  .bubble.b1 { top: 6%; left: 19%; }
+  .bubble.b2 { top: 21%; right: 2%; animation-delay: -2s; }
+  .bubble::after { content: ""; position: absolute; bottom: -8px; right: 22px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .bubble.b2::after { right: 46px; }
   .yt { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; min-height: 44px; background: rgba(42,38,32,.8); color: #fff; border-radius: 999px; padding: 8px 16px 8px 8px; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); }
   .yt b { width: 28px; height: 28px; border-radius: 50%; background: #ff3b30; display: grid; place-items: center; font-size: 11px; }
   @keyframes bob { 50% { transform: translateY(-6px); } }
@@ -48,6 +49,10 @@ import Layout from '../layouts/Layout.astro';
   @media (max-width: 900px) {
     .front { min-height: 0; }
     .front-grid { grid-template-columns: 1fr; }
-    .scene { order: -1; aspect-ratio: 4 / 3; }
+    .scene { order: -1; aspect-ratio: 16 / 10; }
+    .bubble { font-size: 12px; padding: 7px 11px; border-radius: 14px; }
+    .bubble.b1 { top: 6%; left: 5%; }
+    .bubble.b2 { top: 8%; right: 2%; }
+    .bubble.b2::after { right: 34px; }
   }
 </style>
