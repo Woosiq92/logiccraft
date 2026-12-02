@@ -1,0 +1,82 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const faqs = [
+  {
+    q: '진행 기록은 어디에 저장되나',
+    a: '전부 기기 안에만 저장됩니다. 서버가 없어서 계정 연동이나 기기 간 이전은 지원하지 않습니다. 앱을 삭제하면 진행 기록도 함께 사라지고, 복구할 방법이 없습니다.',
+  },
+  {
+    q: '"따냄 급"은 공인 급수인가',
+    a: '앱 안에서만 통하는 진행 단계입니다. 한국기원을 비롯한 어떤 기관의 공인 급수와도 관계가 없습니다.',
+  },
+  {
+    q: '인터넷 연결이 필요한가',
+    a: '필요하지 않습니다. 모든 기능이 기기 안에서 동작합니다.',
+  },
+  {
+    q: '광고나 결제가 있나',
+    a: '없습니다. 회원가입도 없습니다.',
+  },
+];
+---
+
+<Layout
+  title="첫판 — 지원 · 로직크래프트"
+  description="첫판 자주 묻는 것과 문의처. 바둑을 처음 배우는 사람이 혼자 연습하는 앱."
+>
+  <section class="wrap page-head">
+    <p class="eyebrow">지원</p>
+    <h1>첫판 지원</h1>
+    <p>
+      앱 이름: 첫판<br />
+      운영: 로직크래프트 (사업자등록번호 302-11-03141, 대표 최우식)<br />
+      연락처: logiccraftmarketing@gmail.com
+    </p>
+  </section>
+
+  <section class="wrap contact">
+    <h2>문의</h2>
+    <p class="muted">버그 신고, 개선 제안, 기타 문의는 logiccraftmarketing@gmail.com 으로 보내면 됩니다. 문제가 생긴 화면 이름(사다리·도장·문제·나)과 기기 종류를 함께 적어 주면 원인을 빨리 찾을 수 있습니다.</p>
+    <a class="mail" href="mailto:logiccraftmarketing@gmail.com?subject=[첫판] 문의">logiccraftmarketing@gmail.com</a>
+  </section>
+
+  <section class="wrap faq">
+    <h2>자주 묻는 것</h2>
+    {faqs.map((f) => (
+      <div class="qa">
+        <p class="q">Q. {f.q}</p>
+        <p class="a">{f.a}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap info">
+    <h2>운영 정보</h2>
+    <ul>
+      <li>개발·운영: 로직크래프트 (사업자등록번호 302-11-03141, 대표 최우식)</li>
+      <li>웹사이트: <a href="https://logiccraft.co.kr">logiccraft.co.kr</a></li>
+    </ul>
+    <p class="links"><a href="/apps/firstgo/privacy">개인정보 처리방침</a> · <a href="/apps/firstgo/terms">이용약관</a> · <a href="/apps">← 제품 목록</a></p>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+  .page-head h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0.3rem 0 0; }
+  .page-head p { color: var(--sub); margin: 0.8rem 0 0; }
+  .faq { padding-top: 1rem; max-width: 760px; }
+  .faq h2, .contact h2, .info h2 { font-size: 1.3rem; }
+  .qa { padding: 1rem 0; border-bottom: 1px solid #eee; }
+  .qa:last-child { border-bottom: none; }
+  .q { font-weight: 700; margin: 0 0 0.4rem; }
+  .a { color: var(--sub); margin: 0; line-height: 1.7; }
+  .contact { padding-top: 2rem; max-width: 760px; }
+  .contact .mail {
+    display: inline-block; margin: 0.4rem 0; padding: 0.7rem 1.5rem;
+    background: var(--accent); color: #fff; border-radius: 999px; font-weight: 700;
+  }
+  .info { padding-top: 1rem; padding-bottom: 4rem; max-width: 760px; }
+  .muted { color: var(--sub); }
+  .links { margin-top: 1.5rem; font-size: 0.95rem; }
+</style>
