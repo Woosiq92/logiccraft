@@ -2,7 +2,9 @@
 import Layout from '../../../layouts/Layout.astro';
 
 // 앱 출시 전: 스토어 주소가 생기면 아래 두 값을 채우고 StoreButtons 로 바꾼다
-const WEB = 'https://doemutgi-production.up.railway.app/';
+// 웹 맛보기(둘러보기: 시도 → 일정·형식 → 실전 화면 → 시책 → 시책 문항). 꼬리표로 어느 단추에서 왔는지 센다
+const TRY = 'https://doemutgi-production.up.railway.app/t/site';
+const TRY_BOTTOM = 'https://doemutgi-production.up.railway.app/t/site_bottom';
 const S = '/screens/imyong-interview';
 
 const regions = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
@@ -65,16 +67,17 @@ const features = [
         <h1>임용 2차,<br />시험장 그대로 연습해요.</h1>
         <p class="imy-lede">
           17개 시도 교육청 공고에 맞춘 구상·답변 시간으로 심층면접과 수업실연을 실전처럼 치러요.
-          끝나면 무엇부터 고칠지 하나를 짚어 드려요.
+          끝나면 무엇부터 고칠지 하나를 짚어 드려요. 우리 교육청 시책 정리와 그 시책으로 만든 면접 문항도 들어 있어요.
         </p>
         <div class="imy-cta">
-          <a class="imy-web" href={WEB}>웹에서 바로 해 보기</a>
+          <a class="imy-web" href={TRY}>웹에서 3분 맛보기</a>
           <span class="imy-soon">App Store · Google Play 출시 준비 중</span>
         </div>
         <ul class="imy-badges">
           <li>가입 없음</li>
           <li>혼자 하는 연습 무료</li>
           <li>녹음은 기기에만</li>
+          <li>17개 시도 시책 정리</li>
         </ul>
       </div>
       <div class="imy-hero-shot">
@@ -135,6 +138,10 @@ const features = [
   </section>
 
   <section class="wrap imy-closing">
+    <div class="imy-cta imy-cta-bottom">
+      <a class="imy-web" href={TRY_BOTTOM}>웹에서 3분 맛보기</a>
+      <span class="imy-soon">App Store · Google Play 출시 준비 중</span>
+    </div>
     <ul class="imy-notes">
       <li>이 앱은 임용 2차 연습 앱이에요. 교육청이나 정부와 관계없고, 앱의 정보는 공식 정보가 아니에요. 정확한 일정과 규칙은 각 시도교육청 공고를 확인해 주세요.</li>
       <li>피드백은 연습을 위한 참고예요. 실제 채점 결과나 합격 여부를 알려 주지 않아요.</li>
@@ -252,6 +259,7 @@ const features = [
   .imy-dot { width: 9px; height: 9px; border-radius: 999px; flex: none; }
 
   /* ---- closing ---- */
+  .imy-cta-bottom { justify-content: center; margin: 0 0 2rem; }
   .imy-closing {
     padding-block: clamp(2rem, 4vw, 2.6rem) 4rem;
     max-width: 720px;
