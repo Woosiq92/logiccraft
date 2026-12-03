@@ -6,6 +6,7 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  lang?: string;
   image?: string;
 }
 
@@ -13,6 +14,7 @@ const {
   title = '로직크래프트 LogicCraft — 생각하는 힘을 키우는 제품',
   description = '로직크래프트(LogicCraft)는 사고력·판단력을 키우는 앱과 학습 플랫폼을 만드는 회사입니다.',
   image = '/og.png',
+  lang = 'ko',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -34,7 +36,7 @@ const orgJsonLd = {
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
