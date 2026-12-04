@@ -1,0 +1,252 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
+
+const S = '/screens/knowledgetree';
+
+const axes = [
+  {
+    tag: '읽기',
+    title: '아무 문서나 하나 열어 읽습니다',
+    body: '위키백과 핵심 문서 4만 1천여 개 중 하나에 랜덤으로 떨어집니다. 다 읽으면 이어지는 문서 3개 중 하나로 건너가거나 새 주제로 떠납니다.',
+  },
+  {
+    tag: '나무',
+    title: '읽은 분야 가지에 잎이 맺힙니다',
+    body: '분야 11개마다 가지가 하나씩 있습니다. 3D 나무를 손가락으로 돌려 보고, 잎을 누르면 그 문서로 돌아갑니다.',
+  },
+  {
+    tag: '기록',
+    title: '날짜별로 읽은 문서가 남습니다',
+    body: '최근 16주 기록 달력과 분야별로 읽은 양을 보여 줍니다. 마음에 드는 문서는 모아 두고 메모를 남깁니다.',
+  },
+];
+
+const shots = [
+  { src: `${S}/1-home.png`, cap: '홈' },
+  { src: `${S}/2-read.png`, cap: '문서 읽기' },
+  { src: `${S}/3-tree.png`, cap: '내 나무' },
+  { src: `${S}/4-worldtree.png`, cap: '세계수와 비교' },
+  { src: `${S}/6-record.png`, cap: '기록' },
+];
+
+const stages = ['씨앗', '새싹', '묘목', '…', '고목', '세계수'];
+---
+
+<Layout
+  title="지식나무 키우기 - 읽을수록 자라는 세계수 · 로직크래프트"
+  description="지식나무 키우기는 위키백과 핵심 문서 4만 1천여 개 중 하나를 랜덤으로 읽고, 다 읽을 때마다 3D 나무에 잎이 하나 맺히는 교양 앱입니다. 회원가입과 광고가 없고, 기록은 기기 안에만 저장됩니다."
+>
+  <!-- HERO -->
+  <section class="edu-hero">
+    <div class="wrap edu-hero-inner">
+      <div class="edu-hero-copy">
+        <img class="edu-hero-icon" src="/icons/knowledgetree.png" alt="지식나무 키우기 앱 아이콘" width="88" height="88" loading="eager" />
+        <p class="edu-eyebrow">PRODUCT · 지식나무 키우기</p>
+        <h1>읽을수록 자라는<br />세계수.</h1>
+        <p class="edu-lede">
+          위키백과 문서 하나를 끝까지 읽으면 내 나무에 잎이 하나 맺힙니다.
+        </p>
+        <ul class="edu-badges">
+          <li>무료 · 광고 없음</li>
+          <li>회원가입 없음</li>
+          <li>기록은 기기 안에만</li>
+        </ul>
+        <StoreButtons ios="https://apps.apple.com/kr/app/id6839470364" />
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE AXES -->
+  <section class="wrap edu-areas">
+    <p class="edu-eyebrow">읽기 · 나무 · 기록</p>
+    <h2>문서 하나에 잎 하나</h2>
+    <div class="sf-axes">
+      {axes.map((a) => (
+        <div class="sf-axis">
+          <p class="sf-axis-tag">{a.tag}</p>
+          <h3>{a.title}</h3>
+          <p>{a.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="wrap edu-areas kt-shots">
+    <p class="edu-eyebrow">앱 화면</p>
+    <h2>화면 둘러보기</h2>
+    <div class="kt-shot-row">
+      {shots.map((s) => (
+        <figure>
+          <img src={s.src} alt={`지식나무 키우기 ${s.cap} 화면`} width="646" height="1400" loading="lazy" />
+          <figcaption>{s.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- STAGES -->
+  <section class="wrap edu-areas sf-ranks">
+    <p class="edu-eyebrow">자라는 단계</p>
+    <h2>씨앗에서 세계수까지</h2>
+    <div class="sf-rank-row">
+      {stages.map((r, i) => (
+        <>
+          {i > 0 && <span class="sf-arrow">→</span>}
+          <span class="sf-rank">{r}</span>
+        </>
+      ))}
+    </div>
+    <p class="sf-note">앱의 문서를 모두 읽으면 세계수가 됩니다. 지금 내 나무가 세계수의 몇 %인지 늘 보여 줍니다. 넘기기만 해서는 잎이 맺히지 않습니다. 문서 길이에 맞는 시간만큼 머물러야 합니다.</p>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="wrap edu-closing">
+    <ul class="edu-notes">
+      <li>회원가입이 없고 개인정보를 수집하지 않습니다. 기록과 메모는 기기 안에만 저장됩니다.</li>
+      <li>무료이고 광고가 없습니다.</li>
+      <li>문서 내용은 한국어 위키백과 각 문서의 첫 문단(CC BY-SA 4.0)입니다. 문서 화면에서 원문으로 바로 갈 수 있습니다.</li>
+    </ul>
+    <nav class="edu-links" aria-label="문서 및 탐색">
+      <span class="edu-doclinks">
+        <a href="/contact">고객 지원</a>
+        <a href="/apps/knowledgetree/privacy">개인정보 처리방침</a>
+      </span>
+      <a href="/apps" class="edu-back">← 제품 목록</a>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  /* ---- hero (full-bleed dark, editorial ink) ---- */
+  .edu-hero {
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .edu-hero-inner {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .edu-hero-copy { max-width: 640px; }
+  .edu-hero-icon {
+    width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 1.1rem;
+    display: block; box-shadow: 0 20px 44px -18px rgba(0,0,0,.6);
+  }
+  .edu-eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
+    letter-spacing: 0.08em; color: var(--muted); margin: 0;
+  }
+  .edu-hero-copy h1 {
+    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
+    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
+  }
+  .edu-lede { color: var(--muted); margin: 1.1rem auto 0; line-height: 1.8; max-width: 46ch; }
+  .edu-badges {
+    list-style: none; padding: 0; margin: 1.5rem 0 0;
+    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  }
+  .edu-badges li {
+    font-size: 0.82rem; color: var(--ink-soft);
+    background: #fff; border: 1px solid var(--line);
+    padding: 0.34rem 0.72rem; border-radius: 999px;
+  }
+  .edu-soon {
+    margin: 1.4rem 0 0; font-size: 0.86rem; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.01em;
+  }
+
+  /* ---- section headers ---- */
+  .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
+  .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+  .edu-areas h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 1.3rem; }
+
+  /* ---- three axes cards ---- */
+  .sf-axes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem); text-align: left;
+  }
+  .sf-axis {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 1.4rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .sf-axis-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+    letter-spacing: 0.06em; color: #3f7a5f; margin: 0;
+  }
+  .sf-axis h3 { font-size: 1.08rem; margin: 0.45rem 0 0.6rem; line-height: 1.35; }
+  .sf-axis p { color: var(--sub); line-height: 1.75; margin: 0; font-size: 0.94rem; }
+
+  /* ---- screenshots ---- */
+  .kt-shots { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .kt-shot-row {
+    display: flex; gap: clamp(0.8rem, 2vw, 1.2rem);
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 0.6rem; justify-content: safe center;
+  }
+  .kt-shot-row figure { margin: 0; flex: none; scroll-snap-align: center; }
+  .kt-shot-row img {
+    display: block; width: clamp(160px, 18vw, 200px); height: auto;
+    border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  }
+  .kt-shot-row figcaption { margin-top: 0.55rem; font-size: 0.86rem; color: var(--muted); }
+
+  /* ---- ranks ---- */
+  .sf-ranks { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .sf-rank-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 0.5rem 0.7rem;
+  }
+  .sf-rank {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.5rem 1rem;
+    font-size: 0.95rem; font-weight: 600; color: var(--ink-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .sf-arrow { color: #3f7a5f; font-weight: 700; }
+  .sf-note { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin: 1.2rem auto 0; max-width: 54ch; }
+
+  /* ---- closing ---- */
+  .edu-closing {
+    padding-block: clamp(2rem, 4vw, 2.6rem) 4rem;
+    max-width: 720px;
+    border-top: 1px solid var(--line);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .edu-notes {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.55rem; max-width: 66ch;
+  }
+  .edu-notes li {
+    position: relative; padding-left: 0.95rem;
+    color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+  }
+  .edu-notes li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 4px; height: 4px; border-radius: 999px; background: var(--line-strong);
+  }
+  .edu-links {
+    margin-top: 1.6rem; padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.6rem 1rem; font-size: 0.9rem;
+  }
+  .edu-doclinks { display: flex; flex-wrap: wrap; align-items: center; }
+  .edu-links a {
+    color: var(--muted); text-decoration: none; white-space: nowrap;
+    transition: color .15s ease;
+  }
+  .edu-links a:hover { color: #3f7a5f; }
+  .edu-doclinks a { padding: 0 0.85rem; border-right: 1px solid var(--line-strong); }
+  .edu-doclinks a:first-child { padding-left: 0; }
+  .edu-doclinks a:last-child { border-right: 0; }
+  .edu-back { margin-left: auto; color: var(--ink-soft); font-weight: 500; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 860px) {
+    .sf-axes { grid-template-columns: 1fr; }
+  }
+</style>

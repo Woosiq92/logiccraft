@@ -1,0 +1,278 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
+
+const S = '/screens/dailyncs';
+
+const axes = [
+  {
+    tag: '재기',
+    title: '문항 수와 시간을 정해 한 회차를 풉니다',
+    body: '문항은 기기 안에서 규칙으로 매번 새로 만듭니다. 같은 유형도 숫자, 인물, 표가 달라져 외워서 풀 수 없습니다. 푸는 중에는 지금 페이스로 몇 문항이 밀리는지 보입니다.',
+  },
+  {
+    tag: '짚기',
+    title: '어디서 무너졌는지 남습니다',
+    body: '유형별 정답률, 문항별 소요 시간, 손도 못 댄 문항이 회차마다 남습니다. 틀린 문항에는 내가 고른 오답 하나를 짚는 문장이 붙습니다.',
+  },
+  {
+    tag: '다시 보기',
+    title: '틀린 문항은 날을 두고 다시 냅니다',
+    body: '틀린 문항은 복습 탭에 모입니다. 복습에서 푼 것은 회차 기록에 넣지 않아, 회차끼리 비교가 흐려지지 않습니다.',
+  },
+];
+
+const areas = ['의사소통', '수리', '문제해결', '정보', '자원관리', '조직이해', '기술', '직업윤리', '대인관계', '자기개발'];
+
+const steps = ['틀림', '3일 뒤', '7일 뒤', '21일 뒤', '뗌'];
+
+const shots = [
+  { file: 'run.png', alt: '푸는 중 화면. 밀린 문항 수와 남은 시간' },
+  { file: 'report.png', alt: '회차 리포트 화면. 유형별 정답률과 문항별 시간' },
+  { file: 'why.png', alt: '이 오답 화면. 고른 오답을 짚는 문장' },
+  { file: 'trend.png', alt: '추세 화면. 회차마다 정답률과 미착수 변화' },
+  { file: 'traps.png', alt: '되풀이되는 함정 화면. 같은 오답을 모은 목록' },
+];
+---
+
+<Layout
+  title="데일리 NCS · 공기업 NCS 필기 문제풀이 앱 · 로직크래프트"
+  description="데일리 NCS는 공기업 NCS 필기시험을 한 회차씩 재는 문제풀이 앱입니다. 직업기초능력 10영역, 유형별 정답률과 문항별 시간을 남깁니다. 광고와 로그인이 없고 오프라인으로 풉니다."
+>
+  <!-- HERO -->
+  <section class="edu-hero">
+    <div class="wrap edu-hero-inner">
+      <div class="edu-hero-copy">
+        <img class="edu-hero-icon" src="/icons/dailyncs.png" alt="데일리 NCS 앱 아이콘" width="88" height="88" loading="eager" />
+        <p class="edu-eyebrow">PRODUCT · 데일리 NCS</p>
+        <h1>공기업 NCS 필기,<br />오늘 상태부터 잽니다.</h1>
+        <p class="edu-lede">
+          한 회차를 풀면 몇 개 맞았는지보다 어디서 무너졌는지가 남습니다.
+          문항은 매번 새로 만들어 외워서 풀 수 없습니다.
+        </p>
+        <ul class="edu-badges">
+          <li>광고 없음</li>
+          <li>로그인 없음</li>
+          <li>오프라인 동작</li>
+          <li>3회차 무료</li>
+        </ul>
+        <StoreButtons ios="https://apps.apple.com/kr/app/id6801173685" play="https://play.google.com/store/apps/details?id=kr.logiccraft.dailyncs" />
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE AXES -->
+  <section class="wrap edu-areas">
+    <p class="edu-eyebrow">한 회차를 푸는 방식</p>
+    <h2>재기 · 짚기 · 다시 보기</h2>
+    <div class="sf-axes">
+      {axes.map((a) => (
+        <div class="sf-axis">
+          <p class="sf-axis-tag">{a.tag}</p>
+          <h3>{a.title}</h3>
+          <p>{a.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="wrap edu-areas sf-tech">
+    <p class="edu-eyebrow">NCS 직업기초능력</p>
+    <h2>10개 영역을 다룹니다</h2>
+    <ul class="edu-chips">
+      {areas.map((t) => (
+        <li><span class="edu-dot"></span>{t}</li>
+      ))}
+    </ul>
+    <p class="sf-note">시험 범위에 맞춰 과목을 골라 담습니다. 한 과목만 풀어도 됩니다. 읽기 지문 228편은 직접 썼습니다.</p>
+  </section>
+
+  <!-- REVIEW STEPS -->
+  <section class="wrap edu-areas sf-ranks">
+    <p class="edu-eyebrow">복습 간격</p>
+    <h2>3일, 7일, 21일 뒤에 다시</h2>
+    <div class="sf-rank-row">
+      {steps.map((r, i) => (
+        <>
+          {i > 0 && <span class="sf-arrow">→</span>}
+          <span class="sf-rank">{r}</span>
+        </>
+      ))}
+    </div>
+    <p class="sf-note">한 번 맞혔다고 넘어가지 않습니다. 세 번을 통과하면 뗀 것으로 봅니다.</p>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="wrap edu-areas dn-screens">
+    <p class="edu-eyebrow">앱 화면</p>
+    <h2>회차가 끝나면 남는 것</h2>
+    <div class="dn-shot-row">
+      {shots.map((s) => (
+        <img src={`${S}/${s.file}`} alt={s.alt} width="646" height="1400" loading="lazy" />
+      ))}
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="wrap edu-closing">
+    <ul class="edu-notes">
+      <li>기록은 기기 안에만 저장되고 서버로 올라가지 않습니다. 앱을 지우면 기록도 함께 사라집니다.</li>
+      <li>3회차까지 무료로 풀고, 회차 리포트와 복습도 그대로 씁니다. 앱 내 구입 한 번으로 회차 제한이 풀리고 누적 분석, 약점 회차, 백업 코드가 열립니다.</li>
+      <li>문항은 NCS 출제 유형을 분석해 직접 만든 학습용 창작물입니다. 기출문제는 싣지 않았습니다. 시험 주관 기관이나 채용 기관과 제휴 관계가 없고, 합격을 보장하지 않습니다.</li>
+    </ul>
+    <nav class="edu-links" aria-label="문서 및 탐색">
+      <span class="edu-doclinks">
+        <a href="/apps/dailyncs/support">고객 지원 · FAQ</a>
+        <a href="/apps/dailyncs/privacy">개인정보 처리방침</a>
+        <a href="/apps/dailyncs/terms">이용약관</a>
+      </span>
+      <a href="/apps" class="edu-back">← 제품 목록</a>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  /* ---- hero (full-bleed dark, editorial ink) ---- */
+  .edu-hero {
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .edu-hero-inner {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .edu-hero-copy { max-width: 640px; }
+  .edu-hero-icon {
+    width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 1.1rem;
+    display: block; box-shadow: 0 20px 44px -18px rgba(0,0,0,.6);
+  }
+  .edu-eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
+    letter-spacing: 0.08em; color: var(--muted); margin: 0;
+  }
+  .edu-hero-copy h1 {
+    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
+    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
+  }
+  .edu-lede { color: var(--muted); margin: 1.1rem auto 0; line-height: 1.8; max-width: 46ch; }
+  .edu-badges {
+    list-style: none; padding: 0; margin: 1.5rem 0 0;
+    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  }
+  .edu-badges li {
+    font-size: 0.82rem; color: var(--ink-soft);
+    background: #fff; border: 1px solid var(--line);
+    padding: 0.34rem 0.72rem; border-radius: 999px;
+  }
+  .edu-soon {
+    margin: 1.4rem 0 0; font-size: 0.86rem; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.01em;
+  }
+
+  /* ---- section headers ---- */
+  .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
+  .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+  .edu-areas h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 1.3rem; }
+
+  /* ---- three axes cards ---- */
+  .sf-axes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem); text-align: left;
+  }
+  .sf-axis {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 1.4rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .sf-axis-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+    letter-spacing: 0.06em; color: #3f7a5f; margin: 0;
+  }
+  .sf-axis h3 { font-size: 1.08rem; margin: 0.45rem 0 0.6rem; line-height: 1.35; }
+  .sf-axis p { color: var(--sub); line-height: 1.75; margin: 0; font-size: 0.94rem; }
+
+  /* ---- technique chips ---- */
+  .sf-tech { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .edu-chips {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem;
+  }
+  .edu-chips li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.5rem 0.95rem;
+    font-size: 0.92rem; color: var(--ink-soft); box-shadow: var(--shadow-sm);
+  }
+  .edu-dot { width: 9px; height: 9px; border-radius: 999px; flex: none; background: #3f7a5f; }
+  .sf-more { color: var(--muted); font-style: italic; }
+
+  /* ---- ranks ---- */
+  .sf-ranks { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .sf-rank-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 0.5rem 0.7rem;
+  }
+  .sf-rank {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.5rem 1rem;
+    font-size: 0.95rem; font-weight: 600; color: var(--ink-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .sf-arrow { color: #3f7a5f; font-weight: 700; }
+  .sf-note { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin: 1.2rem auto 0; max-width: 54ch; }
+
+  /* ---- closing ---- */
+  .edu-closing {
+    padding-block: clamp(2rem, 4vw, 2.6rem) 4rem;
+    max-width: 720px;
+    border-top: 1px solid var(--line);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .edu-notes {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.55rem; max-width: 66ch;
+  }
+  .edu-notes li {
+    position: relative; padding-left: 0.95rem;
+    color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+  }
+  .edu-notes li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 4px; height: 4px; border-radius: 999px; background: var(--line-strong);
+  }
+  .edu-links {
+    margin-top: 1.6rem; padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.6rem 1rem; font-size: 0.9rem;
+  }
+  .edu-doclinks { display: flex; flex-wrap: wrap; align-items: center; }
+  .edu-links a {
+    color: var(--muted); text-decoration: none; white-space: nowrap;
+    transition: color .15s ease;
+  }
+  .edu-links a:hover { color: #3f7a5f; }
+  .edu-doclinks a { padding: 0 0.85rem; border-right: 1px solid var(--line-strong); }
+  .edu-doclinks a:first-child { padding-left: 0; }
+  .edu-doclinks a:last-child { border-right: 0; }
+  .edu-back { margin-left: auto; color: var(--ink-soft); font-weight: 500; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 860px) {
+    .sf-axes { grid-template-columns: 1fr; }
+  }
+
+  /* ---- screens ---- */
+  .dn-screens { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .dn-shot-row {
+    display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 0.6rem;
+    scroll-snap-type: x mandatory; justify-content: safe center;
+  }
+  .dn-shot-row img {
+    flex: none; width: 200px; height: auto; border-radius: 16px;
+    border: 1px solid var(--line-strong); scroll-snap-align: center;
+  }
+</style>

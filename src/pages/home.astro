@@ -9,22 +9,6 @@ import Layout from '../layouts/Layout.astro';
   <!-- ============ CAMPUS · 출품작 ============ -->
   <section class="h-sec" id="campus">
     <div class="wrap h-cards">
-      <div class="h-card reveal">
-        <div class="map">
-          <video
-            src="/campus-flyover.mp4"
-            poster="/campus-flyover-poster.jpg"
-            autoplay muted loop playsinline preload="none"
-            aria-label="시너지언 캠퍼스 전경 — 가운데 광장의 나무집을 중심으로 북쪽 빌리지, 서쪽 학교와 과목, 동쪽 성장의 호 다섯 하우스, 남쪽 일상 제품관이 놓인 섬을 위에서 둘러보는 영상"
-          ></video>
-        </div>
-        <div class="body">
-          <span class="badge">웹 · 구독제</span>
-          <h2>걸어서 둘러보는<br />배움의 캠퍼스</h2>
-          <button class="btn btn-primary" type="button" id="campus-enter">캠퍼스 입장하기 <span class="arr">→</span></button>
-        </div>
-      </div>
-
       <!-- NASA Space Apps 2026 출품작. 게임 본체는 Railway, 사이트에서는 /moon 에 화면 가득 띄운다. -->
       <div class="h-card reveal">
         <a class="map" href="/moon/">
@@ -50,7 +34,65 @@ import Layout from '../layouts/Layout.astro';
         <div class="body">
           <span class="badge">제주 AI·빅데이터 챌린지 2026 출품작 · 웹 · 무료</span>
           <h2>제주 동네 병원 지도</h2>
-          <a class="btn btn-primary" href="/jeju/">지도 열기 <span class="arr">→</span></a>
+          <div class="h-btns">
+            <a class="btn btn-primary" href="https://youtu.be/kQYqFop9hrY" target="_blank" rel="noopener">영상 보기 <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="/jeju/">지도 열기 <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta 글로벌 AI 개발자 해커톤 2026 출품작 StepCards. 그림은 데모 영상(84초) 장면. 버튼: 데모 영상(YouTube 쇼츠) 먼저, 앱(Railway) 다음. -->
+      <div class="h-card reveal">
+        <a class="map" href="https://youtu.be/WUuhKDdM5CM" target="_blank" rel="noopener">
+          <img src="/stepcards-card.jpg" alt="StepCards 따라 하기 화면. 왼쪽은 냅킨 접기 시범 영상, 오른쪽은 지금 단계의 그림 카드와 Fold the right top corner down 문장" width="1060" height="660" loading="lazy" />
+        </a>
+        <div class="body">
+          <span class="badge">Meta 글로벌 AI 개발자 해커톤 2026 출품작 · 웹</span>
+          <h2>시범 영상 하나로<br />단계별 그림 카드 만들기</h2>
+          <div class="h-btns">
+            <a class="btn btn-primary" href="https://youtu.be/WUuhKDdM5CM" target="_blank" rel="noopener">영상 보기 <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="https://stepcards-production.up.railway.app" target="_blank" rel="noopener">앱 열기 <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SaveTax 해커톤 2026. 사진은 대회 시상 광장의 명예의 전당(공개 순위). -->
+      <div class="h-card reveal">
+        <a class="map" href="/home/savetax">
+          <img src="/savetax/hall.jpg" alt="SaveTax 해커톤 시상 광장의 명예의 전당. 9위 칸에 레전드상황발생이 적혀 있다" width="1400" height="667" loading="lazy" />
+        </a>
+        <div class="body">
+          <span class="badge">SaveTax 해커톤 2026 · 9위</span>
+          <h2>조달 데이터 105만 행에서<br />비싸게 산 물건 찾기</h2>
+          <a class="btn btn-primary" href="/home/savetax">탐색 과정 보기 <span class="arr">→</span></a>
+        </div>
+      </div>
+
+      <!-- 디지털 챔피언: 서울서진학교 디지털소양교육 주간(2026-10-26~30) 배포판. 링크는 앱스크립트 웹앱(exec, 학교에서 쓴 주소). -->
+      <div class="h-card reveal">
+        <a class="map fit" href="https://script.google.com/macros/s/AKfycbzWSFN-R-s5sritC5g5whA3dC3fiCRwfPFN6qJBUUrA-dvz-BxVC-G1Vu1ZdN5waoDP/exec" target="_blank" rel="noopener">
+          <img src="/dchamp-card.jpg" alt="2026 서진 AI 디지털소양교육 주간 첫 화면. 학년과 반, 번호를 누르고 터치·마우스·키보드 중 하나를 골라 단계별로 연습한다" width="1280" height="800" loading="lazy" />
+        </a>
+        <div class="body">
+          <span class="badge">서울서진학교 디지털소양교육 주간 2026 · 웹</span>
+          <h2>디지털 챔피언<br />터치·마우스·키보드 단계별 연습</h2>
+          <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbzWSFN-R-s5sritC5g5whA3dC3fiCRwfPFN6qJBUUrA-dvz-BxVC-G1Vu1ZdN5waoDP/exec" target="_blank" rel="noopener">열어 보기 <span class="arr">→</span></a>
+        </div>
+      </div>
+
+      <div class="h-card reveal">
+        <div class="map">
+          <video
+            src="/campus-flyover.mp4"
+            poster="/campus-flyover-poster.jpg"
+            autoplay muted loop playsinline preload="none"
+            aria-label="시너지언 캠퍼스 전경 — 가운데 광장의 나무집을 중심으로 북쪽 빌리지, 서쪽 학교와 과목, 동쪽 성장의 호 다섯 하우스, 남쪽 일상 제품관이 놓인 섬을 위에서 둘러보는 영상"
+          ></video>
+        </div>
+        <div class="body">
+          <span class="badge">웹 · 구독제</span>
+          <h2>걸어서 둘러보는<br />배움의 캠퍼스</h2>
+          <button class="btn btn-primary" type="button" id="campus-enter">캠퍼스 입장하기 <span class="arr">→</span></button>
         </div>
       </div>
     </div>
@@ -90,6 +132,27 @@ import Layout from '../layouts/Layout.astro';
     })();
   </script>
 
+  <!-- ============ DATA · 데이터 분석 대회 ============
+       순위·팀 수: 2026-12-04 DACON 최종 리더보드 확인(팀명 레전드상황발생). 최종 결과가 기록 안 된 대회는 넣지 않는다. -->
+  <section class="h-sec" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="d-title reveal">데이터 분석</h2>
+      <ul class="d-list">
+        {[
+          { h: '/home/blackbox', t: '블랙박스 영상에서 고의 사고 가려내기', k: '데이콘 · 블랙박스 고의사고 분석', r: '319팀 중 41위 · 0.64653' },
+          { h: '/home/narajangteo', t: '나라장터 공고에서 법령 위반 찾기', k: '데이콘 · 나라장터 법령위반 모니터링', r: '606팀 중 74위 · 0.72825' },
+          { h: '/home/deepvoice', t: 'AI로 만든 가짜 목소리 가려내기', k: '데이콘 · 딥보이스 탐지', r: '480팀 중 140위 · 0.78626' },
+        ].map((d) => (
+          <li><a class="d-row reveal" href={d.h}>
+            <span class="d-k">{d.k}</span>
+            <h3>{d.t}</h3>
+            <span class="d-r">{d.r} <span class="arr">→</span></span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- ============ BOOK ============ -->
   <section class="h-sec" style="padding-top:0">
     <div class="wrap">
@@ -119,6 +182,24 @@ import Layout from '../layouts/Layout.astro';
   .h-card .body { padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
   .h-card .badge { font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: var(--blue-tint); color: var(--blue-deep); }
   .h-card h2 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 850; line-height: 1.3; }
+
+
+  .h-card .map.fit { background: #eef3ef; }
+  .h-card .map.fit img { object-fit: contain; }
+
+  .h-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  /* btn-ghost 는 어두운 구역용(흰 글씨) — 흰 카드 위에서는 어둡게 되돌린다. */
+  .h-btns .btn-ghost { background: rgba(10,20,50,.05); color: var(--ink); border-color: rgba(10,20,50,.16); }
+  .h-btns .btn-ghost:hover { background: rgba(10,20,50,.1); border-color: rgba(10,20,50,.28); }
+
+  .d-title { font-size: clamp(24px, 2.6vw, 32px); font-weight: 850; margin-bottom: 18px; }
+  .d-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .d-row { color: inherit; text-decoration: none; transition: transform .2s; display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: center; background: #fff; border-radius: var(--radius-lg); padding: 20px 26px; box-shadow: var(--shadow-lg); }
+  .d-row:hover { transform: translateY(-2px); }
+  .d-row .d-k { grid-column: 1 / -1; font-size: 12px; font-weight: 800; color: var(--blue-deep); }
+  .d-row h3 { font-size: clamp(17px, 1.8vw, 20px); font-weight: 800; margin: 0; }
+  .d-row .d-r { font-size: 14px; color: var(--sub); text-align: right; }
+  @media (max-width: 700px) { .d-row { grid-template-columns: 1fr; } .d-row .d-r { text-align: left; } }
 
   .h-book { display: flex; gap: 24px; align-items: center; background: var(--ink); color: #fff; border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px); transition: transform .2s; }
   .h-book:hover { transform: translateY(-3px); }
