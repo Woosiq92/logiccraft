@@ -6,8 +6,12 @@ import { products } from '../data/products.js';
    웹·Mac 도구는 목록에서만 빠지고 /apps/<slug>/ 착지 페이지는 남아 있다. */
 const storeApps = products.filter((p) => p.type === 'app' && (p.ios || p.play) && p.section !== 'series');
 const os = (p) => [p.ios && 'iOS', p.play && 'Android'].filter(Boolean).join(' · ');
+/* 배움 앱은 쓰는 목적으로 세 묶음 (2026-12-04 사용자 지시) */
+const pick = (slugs) => slugs.map((s) => storeApps.find((p) => p.slug === s)).filter(Boolean);
 const cats = [
-  { label: '배움', items: storeApps.filter((p) => p.section === 'edu') },
+  { label: '취업 시험', items: pick(['psattriage', 'dailyncs', 'matrixiq']) },
+  { label: '자격·임용', items: pick(['certnote', 'eduessay', 'imyong-interview']) },
+  { label: '사고력', items: pick(['robotrail', 'science-club', 'topbattle', 'sentence-forge', 'knowledgetree']) },
   { label: '일상', items: storeApps.filter((p) => p.section === 'daily') },
 ];
 const stages = [

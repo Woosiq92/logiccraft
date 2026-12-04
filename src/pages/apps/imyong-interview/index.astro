@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
 
-// 앱 출시 전: 스토어 주소가 생기면 아래 두 값을 채우고 StoreButtons 로 바꾼다
+const IOS = 'https://apps.apple.com/kr/app/id6841316117'; // App Store 출시(2026-12). Google Play 는 출시되면 StoreButtons 에 play 추가
 // 웹 맛보기(둘러보기: 시도 → 일정·형식 → 실전 화면 → 시책 → 시책 문항). 꼬리표로 어느 단추에서 왔는지 센다
 const TRY = 'https://doemutgi-production.up.railway.app/t/site';
 const TRY_BOTTOM = 'https://doemutgi-production.up.railway.app/t/site_bottom';
@@ -71,7 +72,7 @@ const features = [
         </p>
         <div class="imy-cta">
           <a class="imy-web" href={TRY}>웹에서 3분 맛보기</a>
-          <span class="imy-soon">App Store · Google Play 출시 준비 중</span>
+          <StoreButtons ios={IOS} />
         </div>
         <ul class="imy-badges">
           <li>가입 없음</li>
@@ -140,7 +141,7 @@ const features = [
   <section class="wrap imy-closing">
     <div class="imy-cta imy-cta-bottom">
       <a class="imy-web" href={TRY_BOTTOM}>웹에서 3분 맛보기</a>
-      <span class="imy-soon">App Store · Google Play 출시 준비 중</span>
+      <StoreButtons ios={IOS} />
     </div>
     <ul class="imy-notes">
       <li>이 앱은 임용 2차 연습 앱이에요. 교육청이나 정부와 관계없고, 앱의 정보는 공식 정보가 아니에요. 정확한 일정과 규칙은 각 시도교육청 공고를 확인해 주세요.</li>
@@ -320,12 +321,11 @@ const features = [
     border-radius: 999px; background: #B88B5A; color: #1B201E; font-weight: 800; text-decoration: none;
   }
   .imy-web:hover { filter: brightness(1.06); }
-  .imy-soon { font-size: 0.88rem; color: #cfe0d6; }
   .imy-chips li { padding: 0.45rem 0.9rem; }
   /* ---- 가격 ---- */
   .imy-price { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-block: clamp(2rem, 4vw, 3rem) 0; }
   .imy-plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 1.4rem 1.5rem; }
   .imy-plan h2 { font-size: 1.3rem; margin: 0.35rem 0 0.6rem; }
   .imy-plan p:last-child { color: var(--sub); line-height: 1.75; margin: 0; }
-  @media (max-width: 860px) { .imy-price { grid-template-columns: 1fr; } .imy-soon { width: 100%; text-align: center; } }
+  @media (max-width: 860px) { .imy-price { grid-template-columns: 1fr; } }
 </style>
