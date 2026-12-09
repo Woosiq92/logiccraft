@@ -32,7 +32,6 @@ const flags = [
 
   <section class="picks">
     <div class="wrap">
-      <p class="eyebrow">대표 제품</p>
       <div class="pk-grid">
         {flags.map((f) => (
           <a class={`pk reveal ${f.tone}`} href={`/apps/${f.slug}/`}>
@@ -70,7 +69,7 @@ const flags = [
   .yt { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; min-height: 44px; background: rgba(42,38,32,.8); color: #fff; border-radius: 999px; padding: 8px 16px 8px 8px; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); }
   .yt b { width: 28px; height: 28px; border-radius: 50%; background: #ff3b30; display: grid; place-items: center; font-size: 11px; }
   .picks { padding: 0 0 clamp(56px, 7vw, 96px); }
-  .pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+  .pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .pk { position: relative; overflow: hidden; border-radius: var(--radius-lg); min-height: 400px; padding: clamp(24px, 3vw, 36px); color: #fff; display: block; transition: transform .25s; }
   .pk:hover { transform: translateY(-4px); }
   .pk.blue { background: radial-gradient(120% 90% at 0% 0%, #6a86ff 0%, #4665e8 45%, #3148c2 100%); }
