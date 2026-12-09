@@ -12,11 +12,14 @@ const pick = (slugs) => slugs.map((s) => storeApps.find((p) => p.slug === s)).fi
 const cats = [
   { label: '취업 시험', items: pick(['psattriage', 'dailyncs', 'matrixiq']) },
   { label: '자격·임용', items: pick(['certnote', 'eduessay', 'imyong-interview']) },
-  { label: '사고력', items: pick(['robotrail', 'science-club', 'topbattle', 'sentence-forge', 'knowledgetree']) },
+  { label: '사고력', items: pick(['robotrail', 'science-club', 'topbattle', 'sentence-forge']) },
   { label: '일상', items: storeApps.filter((p) => p.section === 'daily') },
 ];
-/* 대표 제품 = 슥터디 (2026-12-09 사용자 지시). 목록 묶음에서는 빼서 두 번 나오지 않게 한다. */
-const flag = storeApps.find((p) => p.slug === 'etymo-swipe');
+/* 대표 제품 = 슥터디 + 지식나무 키우기 (2026-12-09 사용자 지시). 목록 묶음에서는 빼서 두 번 나오지 않게 한다. */
+const flags = [
+  { slug: 'etymo-swipe', lede: '넘기며 외우는 암기 카드.', meta: '11과목 · 카드 2만 3천여 장', shot: '/screens/etymo-swipe/card.jpg', w: 1200, h: 2601 },
+  { slug: 'knowledgetree', lede: '읽을수록 자라는 세계수.', meta: '12개 분야 · 위키백과 문서', shot: '/screens/knowledgetree/card.jpg', w: 646, h: 1400 },
+].map((f) => ({ ...f, ...storeApps.find((p) => p.slug === f.slug) }));
 const stages = [
   { name: 'Wonder', age: '3–6세', verb: '궁금해하기', color: 'var(--st-wonder)', icon: 'wonder', href: '/apps/wonder/' },
   { name: 'Build', age: '6–9세', verb: '만들기', color: 'var(--st-build)', icon: 'build', href: '/apps/build/' },
@@ -40,23 +43,25 @@ const stages = [
   </section>
 
   <!-- ============ 대표 제품 ============ -->
-  <section class="section" id="flagship">
+  <section class="section f-sec" id="flagship">
     <div class="wrap">
-      <div class="f-card reveal">
-        <div class="f-body">
-          <p class="eyebrow">대표 제품</p>
-          <div class="f-name">
-            <img src={`/icons/${flag.icon}.png`} alt="" width="64" height="64" />
-            <h2>{flag.name}</h2>
+      <p class="eyebrow">대표 제품</p>
+      <div class="f-grid">
+        {flags.map((f) => (
+          <div class="f-card reveal">
+            <div class="f-name">
+              <img src={`/icons/${f.icon}.png`} alt="" width="64" height="64" />
+              <h2>{f.name}</h2>
+            </div>
+            <p class="f-lede">{f.lede}</p>
+            <p class="f-meta">{f.meta}</p>
+            <StoreButtons ios={f.ios} play={f.play} />
+            <a class="f-more" href={`/apps/${f.slug}/`}>소개 보기 <span aria-hidden="true">→</span></a>
+            <div class="f-phone" aria-hidden="true">
+              <img src={f.shot} alt="" width={f.w} height={f.h} loading="lazy" />
+            </div>
           </div>
-          <p class="f-lede">넘기며 외우는 암기 카드.</p>
-          <p class="f-meta">11과목 · 카드 2만 3천여 장</p>
-          <StoreButtons ios={flag.ios} play={flag.play} />
-          <a class="f-more" href={`/apps/${flag.slug}/`}>소개 보기 <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="f-phone" aria-hidden="true">
-          <img src="/screens/etymo-swipe/card.jpg" alt="" width="1200" height="2601" loading="lazy" />
-        </div>
+        ))}
       </div>
     </div>
   </section>
@@ -154,17 +159,19 @@ const stages = [
   .h-step.live .s { background: var(--ink); color: #fff; }
   .h-step:not(.live) { background: rgba(255,255,255,.55); box-shadow: none; border: 2px dashed var(--line); }
   .h-step:not(.live) .dot { opacity: .55; }
-  .f-card { background: #fff; border-radius: var(--radius); border: 1px solid var(--line); display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 64px) 0; overflow: hidden; }
-  .f-body { padding-bottom: clamp(28px, 4vw, 52px); }
-  .f-name { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
-  .f-name img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
-  .f-name h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.1; }
-  .f-lede { font-size: clamp(19px, 2vw, 23px); font-weight: 700; color: var(--ink); margin: 18px 0 4px; }
+  .page-hero { padding-bottom: clamp(16px, 2vw, 24px); }
+  .f-sec { padding-top: clamp(4px, 1vw, 12px); }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .f-card { background: #fff; border-radius: var(--radius); border: 1px solid var(--line); padding: clamp(20px, 2.6vw, 32px) clamp(20px, 2.6vw, 32px) 0; overflow: hidden; display: flex; flex-direction: column; }
+  .f-name { display: flex; align-items: center; gap: 12px; }
+  .f-name img { width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+  .f-name h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
+  .f-lede { font-size: clamp(17px, 1.6vw, 19px); font-weight: 700; color: var(--ink); margin: 14px 0 4px; }
   .f-meta { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0; }
-  .f-more { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--ink); padding: 10px 0; }
+  .f-more { align-self: flex-start; margin-top: 14px; font-size: 15px; font-weight: 700; color: var(--ink); padding: 10px 0; }
   .f-more:hover { text-decoration: underline; }
-  .f-phone { align-self: end; justify-self: center; width: min(280px, 100%); }
-  .f-phone img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; object-position: top; border: 8px solid #1d1b18; border-bottom: 0; border-radius: 36px 36px 0 0; }
+  .f-phone { margin-top: auto; padding-top: 18px; align-self: center; width: min(200px, 70%); }
+  .f-phone img { display: block; width: 100%; height: 250px; object-fit: cover; object-position: top; border: 8px solid #1d1b18; border-bottom: 0; border-radius: 34px 34px 0 0; }
   .a-subh { font-size: 15px; font-weight: 800; color: var(--muted); margin: 0 0 14px; letter-spacing: 0; }
   .a-apps + .a-subh { margin-top: 28px; }
   .a-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -182,9 +189,8 @@ const stages = [
     .h-step .s { margin: 0 0 0 auto; }
     .h-step .verb { display: none; }
     .a-apps { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .f-card { grid-template-columns: 1fr; }
-    .f-phone { width: min(240px, 70%); }
-    .f-phone img { max-height: 320px; }
+    .f-grid { grid-template-columns: 1fr; }
+    .f-phone img { height: 220px; }
   }
   @media (max-width: 600px) {
     .a-apps { grid-template-columns: 1fr; gap: 8px; }
