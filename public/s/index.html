@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>슥터디 세트</title>
+<!-- 사이트 /s/index.html 로 둔다. 앱이 없을 때 세트 주소(https://logiccraft.co.kr/s/#v1.…)가 여는 페이지.
+     # 뒤(deflate-raw JSON {n:이름, k:[카드키]})를 이 기기에서만 풀어 이름·장수를 보인다. 바깥 요청 없음. 만든 곳: etymo-swipe docs/design/17 -->
+<style>
+  :root { color-scheme: light dark; --fg: #1a1a1a; --sub: #666; --bg: #fff; --line: #ddd; --primary: #3a5bd9; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f2f2f2; --sub: #aaa; --bg: #121212; --line: #333; --primary: #7d97ff; } }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; }
+  main { width: 100%; max-width: 360px; padding: 32px 24px; box-sizing: border-box; text-align: center; }
+  .app { margin: 0 0 24px; color: var(--sub); font-size: 0.95rem; }
+  h1 { margin: 0 0 8px; font-size: 1.5rem; overflow-wrap: anywhere; }
+  .n { margin: 0 0 32px; color: var(--sub); }
+  a { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 12px; border-radius: 12px;
+    border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-weight: 600; }
+  a.main { background: var(--primary); border-color: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <p class="app">슥터디</p>
+  <h1 id="name">선생님 세트</h1>
+  <p class="n" id="count"></p>
+  <a id="ios" href="https://apps.apple.com/kr/app/id6832435104">App Store</a>
+  <a id="play" href="https://play.google.com/store/apps/details?id=kr.logiccraft.etymoswipe">Google Play</a>
+</main>
+<script>
+(function () {
+  // 휴대폰 종류에 맞는 단추를 위로(색만 바꾼다)
+  var ua = navigator.userAgent;
+  document.getElementById(/android/i.test(ua) ? 'play' : 'ios').className = 'main';
+  var m = /^#v1\.([A-Za-z0-9_-]+)$/.exec(location.hash);
+  if (!m || typeof DecompressionStream === 'undefined') return;
+  try {
+    var s = atob(m[1].replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((m[1].length + 3) % 4));
+    var bytes = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+    new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text().then(function (t) {
+      var d = JSON.parse(t);
+      if (!d || !Array.isArray(d.k) || !d.k.length || d.k.length > 100) return;
+      var n = typeof d.n === 'string' ? d.n.replace(/\s+/g, ' ').trim() : '';
+      if (n && n.length <= 20 && !/[<>"'&`]/.test(n)) document.getElementById('name').textContent = n;   // textContent 라 글자 그대로
+      document.getElementById('count').textContent = d.k.length + '장';
+    }).catch(function () {});
+  } catch (e) { /* 깨진 주소: 기본 글자 그대로 */ }
+})();
+</script>
+</body>
+</html>

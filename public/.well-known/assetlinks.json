@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.logiccraft.etymoswipe",
+      "sha256_cert_fingerprints": ["41:E7:8A:5A:5E:ED:B7:4B:00:8B:5F:CF:25:A3:EC:89:3A:64:DA:F7:E6:3C:17:4A:DA:A4:5B:92:32:12:45:07"]
+    }
+  }
+]

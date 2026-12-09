@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["29QM4J2ZHC.kr.logiccraft.etymoswipe"],
+        "components": [{ "/": "/s/*", "comment": "슥터디 선생님 세트" }],
+        "appID": "29QM4J2ZHC.kr.logiccraft.etymoswipe",
+        "paths": ["/s/*"]
+      }
+    ]
+  }
+}
