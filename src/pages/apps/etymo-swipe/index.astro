@@ -5,22 +5,16 @@ import StoreButtons from '../../../components/StoreButtons.astro';
 const IOS = 'https://apps.apple.com/kr/app/id6832435104';
 const PLAY = 'https://play.google.com/store/apps/details?id=kr.logiccraft.etymoswipe';
 
-const axes = [
-  {
-    tag: '영단어',
-    title: '어근 조각으로 나눠 봅니다',
-    body: '영단어 4,009개 가운데 어근이 있는 1,384개는 조각으로 나눠 보여 줍니다. transport는 trans(가로질러)와 port(나르다)로 나뉩니다.',
-  },
-  {
-    tag: '일본어',
-    title: '가나부터 JLPT까지',
-    body: 'N5 앞에 가나 단계가 있습니다. 그다음은 JLPT 단어·문형·독해·청해 카드입니다.',
-  },
-  {
-    tag: '육아',
-    title: '문항마다 근거 기관을 적었습니다',
-    body: '육아 카드는 문항마다 내용의 근거가 된 기관을 함께 보여 줍니다.',
-  },
+const S = '/screens/etymo-swipe';
+const shots = [
+  { f: '2-en', t: '영단어', d: '어근 조각으로 나눠 봅니다' },
+  { f: '3-ko', t: '한자어', d: '한 글자씩 뜻을 봅니다' },
+  { f: '4-ja', t: '일본어', d: '가나부터 JLPT까지' },
+  { f: '5-math', t: '수학', d: '중학 수학부터 미적분까지' },
+  { f: '6-sci', t: '과학', d: '퀴즈로 확인합니다' },
+  { f: '7-gk', t: '상식', d: '한국사·세계사·지리' },
+  { f: '8-flag', t: '국기', d: '나라·수도·대륙' },
+  { f: '1-home', t: '과목 선택', d: '첫 화면에서 고릅니다' },
 ];
 
 const subjects = ['영단어', '한자어', '일본어', '수학', '과학', '정보', 'AI', '정치', '상식', '국기', '육아'];
@@ -34,53 +28,54 @@ const plus = ['퀴즈·복습 제한 없음', '단어장 폴더 개수 제한 �
   description="슥터디는 영단어·한자어·일본어·수학·과학·정보·AI·정치·상식·국기·육아 11과목, 카드 2만 3천여 장을 넘기며 외우는 암기 카드 앱입니다. 회원가입과 광고가 없고, 기록은 기기 안에만 저장됩니다."
 >
   <!-- HERO -->
-  <section class="edu-hero">
-    <div class="wrap edu-hero-inner">
-      <div class="edu-hero-copy">
-        <img class="edu-hero-icon" src="/icons/etymo-swipe.png" alt="슥터디 앱 아이콘" width="88" height="88" loading="eager" />
-        <p class="edu-eyebrow">PRODUCT · 슥터디</p>
+  <section class="ph-hero">
+    <div class="wrap ph-hero-inner">
+      <div class="ph-copy">
+        <div class="ph-name">
+          <img src="/icons/etymo-swipe.png" alt="슥터디 앱 아이콘" width="56" height="56" loading="eager" />
+          <span><b>슥터디</b><small>iOS · Android</small></span>
+        </div>
         <h1>넘기며 외우는<br />암기 카드.</h1>
-        <p class="edu-lede">
-          11과목, 카드 2만 3천여 장. 영단어 어근부터 일본어·과학·육아까지.
-        </p>
-        <ul class="edu-badges">
+        <p class="ph-lede">11과목, 카드 2만 3천여 장.</p>
+        <StoreButtons ios={IOS} play={PLAY} />
+        <ul class="ph-badges">
           <li>광고 없음</li>
           <li>회원가입 없음</li>
           <li>기록은 기기 안에만</li>
         </ul>
-        <StoreButtons ios={IOS} play={PLAY} />
+      </div>
+      <div class="ph-stack" aria-hidden="true">
+        <img class="ph-phone ph-back l" src={`${S}/2-en.jpg`} alt="" width="645" height="1398" loading="eager" />
+        <img class="ph-phone ph-back r" src={`${S}/5-math.jpg`} alt="" width="645" height="1398" loading="eager" />
+        <img class="ph-phone ph-front" src={`${S}/1-home.jpg`} alt="" width="645" height="1398" loading="eager" />
       </div>
     </div>
   </section>
 
-  <!-- THREE AXES -->
-  <section class="wrap edu-areas">
-    <p class="edu-eyebrow">영단어 · 일본어 · 육아</p>
-    <h2>카드 한 장에 하나씩</h2>
-    <div class="sf-axes">
-      {axes.map((a) => (
-        <div class="sf-axis">
-          <p class="sf-axis-tag">{a.tag}</p>
-          <h3>{a.title}</h3>
-          <p>{a.body}</p>
-        </div>
+  <!-- SCREENS -->
+  <section class="wrap ph-shots">
+    <h2>과목마다 다른 카드</h2>
+    <div class="ph-shot-row">
+      {shots.map((s) => (
+        <figure>
+          <img class="ph-phone" src={`${S}/${s.f}.jpg`} alt={`슥터디 ${s.t} 화면`} width="645" height="1398" loading="lazy" />
+          <figcaption><b>{s.t}</b>{s.d}</figcaption>
+        </figure>
       ))}
     </div>
   </section>
 
   <!-- SUBJECTS -->
   <section class="wrap edu-areas sf-ranks">
-    <p class="edu-eyebrow">과목</p>
     <h2>11과목</h2>
     <div class="sf-rank-row">
       {subjects.map((s) => <span class="sf-rank">{s}</span>)}
     </div>
-    <p class="sf-note">정치는 교과서에 나오는 개념만 다룹니다.</p>
+    <p class="sf-note">육아 카드는 문항마다 근거 기관을 적었습니다. 정치는 교과서에 나오는 개념만 다룹니다.</p>
   </section>
 
   <!-- PLANS -->
   <section class="wrap edu-areas">
-    <p class="edu-eyebrow">무료 · 심화 이용권</p>
     <h2>카드는 모두 무료</h2>
     <div class="sf-axes suk-plans">
       <div class="sf-axis suk-plan">
@@ -114,52 +109,71 @@ const plus = ['퀴즈·복습 제한 없음', '단어장 폴더 개수 제한 �
 </Layout>
 
 <style>
-  /* ---- hero (full-bleed dark, editorial ink) ---- */
-  .edu-hero {
-    background: var(--paper);
-    color: var(--ink);
+  /* ---- hero: copy + phone stack ---- */
+  .ph-hero {
+    background:
+      radial-gradient(60% 70% at 78% 45%, var(--blue-tint) 0%, transparent 70%),
+      var(--paper);
     overflow: hidden;
   }
-  .edu-hero-inner {
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  .ph-hero-inner {
+    display: grid; grid-template-columns: 1.05fr 1fr; align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
   }
-  .edu-hero-copy { max-width: 640px; }
-  .edu-hero-icon {
-    width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 1.1rem;
-    display: block; box-shadow: 0 20px 44px -18px rgba(0,0,0,.6);
+  .ph-name { display: flex; align-items: center; gap: 0.8rem; }
+  .ph-name img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 12px 26px -14px rgba(0,0,0,.55); }
+  .ph-name span { display: flex; flex-direction: column; line-height: 1.25; }
+  .ph-name b { font-size: 1.1rem; color: var(--ink); }
+  .ph-name small { font-size: 0.82rem; color: var(--muted); }
+  .ph-copy h1 {
+    font-size: clamp(2.3rem, 5.6vw, 3.6rem); margin: 1.4rem 0 0;
+    line-height: 1.12; letter-spacing: -0.03em; color: var(--ink);
+    word-break: keep-all;
   }
-  .edu-eyebrow {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
-    letter-spacing: 0.08em; color: var(--muted); margin: 0;
+  .ph-lede { font-size: 1.15rem; color: var(--ink-soft); margin: 1rem 0 0; }
+  .ph-copy :global(.dl) { justify-content: flex-start; }
+  .ph-badges {
+    list-style: none; padding: 0; margin: 1.3rem 0 0;
+    display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
   }
-  .edu-hero-copy h1 {
-    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
-    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
+  .ph-badges li { font-size: 0.86rem; color: var(--muted); }
+  .ph-badges li::before { content: '✓ '; color: var(--blue); font-weight: 700; }
+
+  .ph-phone {
+    display: block; width: 100%; height: auto;
+    border: 7px solid #24201b; border-radius: 30px; background: #fff;
+    box-shadow: 0 30px 60px -30px rgba(42,38,32,.55);
   }
-  .edu-lede { color: var(--muted); margin: 1.1rem auto 0; line-height: 1.8; max-width: 46ch; }
-  .edu-badges {
-    list-style: none; padding: 0; margin: 1.5rem 0 0;
-    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  .ph-stack { position: relative; height: clamp(420px, 46vw, 560px); }
+  .ph-stack .ph-phone { position: absolute; top: 50%; left: 50%; width: clamp(190px, 21vw, 250px); }
+  .ph-front { transform: translate(-50%, -50%); z-index: 2; }
+  .ph-back { opacity: 0.96; }
+  .ph-back.l { transform: translate(-112%, -46%) rotate(-7deg) scale(.86); }
+  .ph-back.r { transform: translate(12%, -46%) rotate(7deg) scale(.86); }
+
+  /* ---- screens gallery ---- */
+  .ph-shots { padding-block: clamp(2.5rem, 5vw, 4rem) 1rem; text-align: center; }
+  .ph-shots h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 0 0 1.8rem; }
+  .ph-shot-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.4rem, 3vw, 2.4rem) clamp(1rem, 2.5vw, 2rem);
+    max-width: 1040px; margin: 0 auto;
   }
-  .edu-badges li {
-    font-size: 0.82rem; color: var(--ink-soft);
-    background: #fff; border: 1px solid var(--line);
-    padding: 0.34rem 0.72rem; border-radius: 999px;
+  .ph-shot-row figure { margin: 0; }
+  .ph-shot-row .ph-phone { border-width: 6px; border-radius: 26px; box-shadow: 0 18px 36px -24px rgba(42,38,32,.5); }
+  .ph-shot-row figcaption {
+    margin-top: 0.8rem; font-size: 0.86rem; color: var(--muted);
+    display: flex; flex-direction: column; gap: 0.15rem; word-break: keep-all;
   }
-  .edu-soon {
-    margin: 1.4rem 0 0; font-size: 0.86rem; font-weight: 600;
-    color: var(--muted); letter-spacing: 0.01em;
-  }
+  .ph-shot-row figcaption b { font-size: 0.98rem; color: var(--ink); }
 
   /* ---- section headers ---- */
   .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
   .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
   .edu-areas h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 1.3rem; }
 
-  /* ---- three axes cards ---- */
+  /* ---- plan cards ---- */
   .sf-axes {
     display: grid; grid-template-columns: repeat(3, 1fr);
     gap: clamp(1rem, 2.5vw, 1.5rem); text-align: left;
@@ -170,10 +184,9 @@ const plus = ['퀴즈·복습 제한 없음', '단어장 폴더 개수 제한 �
   }
   .sf-axis-tag {
     font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
-    letter-spacing: 0.06em; color: #3f7a5f; margin: 0;
+    letter-spacing: 0.06em; color: var(--blue); margin: 0;
   }
   .sf-axis h3 { font-size: 1.08rem; margin: 0.45rem 0 0.6rem; line-height: 1.35; }
-  .sf-axis p { color: var(--sub); line-height: 1.75; margin: 0; font-size: 0.94rem; }
 
   /* ---- ranks ---- */
   .sf-ranks { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
@@ -233,5 +246,19 @@ const plus = ['퀴즈·복습 제한 없음', '단어장 폴더 개수 제한 �
   /* ---- responsive ---- */
   @media (max-width: 860px) {
     .sf-axes, .suk-plans { grid-template-columns: 1fr; }
+    .ph-hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .ph-name, .ph-badges { justify-content: center; }
+    .ph-name span { text-align: left; }
+    .ph-copy :global(.dl) { justify-content: center; }
+    .ph-copy :global(.dl-wrap) { align-items: center; }
+    .ph-stack { height: 400px; }
+    .ph-stack .ph-phone { width: 172px; }
+    .ph-shot-row {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 0.6rem;
+      scrollbar-width: none;
+    }
+    .ph-shot-row::-webkit-scrollbar { display: none; }
+    .ph-shot-row figure { flex: none; width: 58vw; max-width: 240px; scroll-snap-align: center; }
   }
 </style>
