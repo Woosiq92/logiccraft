@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import StoreButtons from '../../../components/StoreButtons.astro';
+import ProductHero from '../../../components/ProductHero.astro';
+import ProductShots from '../../../components/ProductShots.astro';
 
 const IOS = 'https://apps.apple.com/kr/app/id6841316117'; // App Store 출시(2026-12). Google Play 는 출시되면 StoreButtons 에 play 추가
 // 웹 맛보기(둘러보기: 시도 → 일정·형식 → 실전 화면 → 시책 → 시책 문항). 꼬리표로 어느 단추에서 왔는지 센다
@@ -10,49 +12,13 @@ const S = '/screens/imyong-interview';
 
 const regions = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
 
-const features = [
-  {
-    img: `${S}/2-guide.webp`,
-    alt: '2차 안내 화면 — 서울 교과 기준 심층면접·수업실연·실기 구성과 준비 순서',
-    tag: '2차 안내',
-    title: '내 시도의 2차가 한눈에 보여요',
-    body: '시도와 과목군을 고르면 심층면접, 수업실연, 실기가 각각 몇 분인지 바로 나와요. 준비 순서 세 단계는 앱 기능으로 바로 이어져요.',
-  },
-  {
-    img: `${S}/3-prep.webp`,
-    alt: '구상실 화면 — 1번·2번 구상형 탭과 펜 밑줄',
-    tag: '구상실',
-    title: '문제지에 펜으로 쓰며 구상해요',
-    body: '시험장처럼 문제지를 받아 정해진 시간 동안 구상해요. 문항은 탭으로 한 장씩 넘기고, 손가락이나 펜슬로 밑줄을 그을 수 있어요.',
-  },
-  {
-    img: `${S}/4-room.webp`,
-    alt: '면접실 화면 — 면접관 세 명과 남은 시간 시계',
-    tag: '면접실',
-    title: '시계가 도는 면접실에서 답해요',
-    body: '답변 시간이 흐르는 동안 문항마다 말하고 다음 문항으로 넘겨요. 녹음은 이 기기에만 남아요.',
-  },
-  {
-    img: `${S}/5-result2.webp`,
-    alt: '결과 화면 — 점검표와 AI 점검 표시',
-    tag: '결과',
-    title: '무엇부터 고칠지 하나를 짚어 줘요',
-    body: '시간 배분, 요구한 개수를 빠뜨렸는지, 결론을 먼저 말했는지를 보고 고칠 것 하나를 골라 줘요. 평생 이용권이 있으면 AI가 채점 포인트마다 지켰는지와 근거가 된 말을 보여 줘요.',
-  },
-  {
-    img: `${S}/6-mine.webp`,
-    alt: '내 답안 화면 — 말한 답이 날짜별로 모인 모습',
-    tag: '내 답안',
-    title: '말한 답이 문항별로 쌓여요',
-    body: '실전과 연습에서 말한 답이 저절로 문항 아래에 모여요. 마음에 드는 답을 가져와 고쳐 두고, 시험 전에 다시 읽어요.',
-  },
-  {
-    img: `${S}/7-pair.webp`,
-    alt: '짝 면접관 화면 — 친구 폰에 지금 문항과 남은 시간',
-    tag: '짝 면접관',
-    title: '스터디 친구 폰이 면접관이 돼요',
-    body: '대기실에서 받은 번호 4자리를 친구가 넣으면, 친구 폰에 지금 단계와 남은 시간, 읽어 줄 질문이 나와요. 친구가 누른 점검표는 결과에 바로 붙어요.',
-  },
+const shots = [
+  { f: '2-guide', t: '2차 안내', d: '내 시도의 2차가 한눈에', alt: '2차 안내 화면 — 서울 교과 기준 심층면접·수업실연·실기 구성과 준비 순서' },
+  { f: '3-prep', t: '구상실', d: '문제지에 펜으로 쓰며 구상', alt: '구상실 화면 — 1번·2번 구상형 탭과 펜 밑줄' },
+  { f: '4-room', t: '면접실', d: '시계가 도는 면접실에서 답해요', alt: '면접실 화면 — 면접관 세 명과 남은 시간 시계' },
+  { f: '5-result2', t: '결과', d: '고칠 것 하나를 짚어 줘요', alt: '결과 화면 — 점검표와 AI 점검 표시' },
+  { f: '6-mine', t: '내 답안', d: '말한 답이 문항별로 쌓여요', alt: '내 답안 화면 — 말한 답이 날짜별로 모인 모습' },
+  { f: '7-pair', t: '짝 면접관', d: '친구 폰이 면접관이 돼요', alt: '짝 면접관 화면 — 친구 폰에 지금 문항과 남은 시간' },
 ];
 ---
 
@@ -61,31 +27,15 @@ const features = [
   description="임용 2차 심층면접과 수업실연을 17개 시도 형식 그대로 연습하는 앱. 대기실부터 면접실까지 실전처럼 치르고, 끝나면 고칠 것 하나를 짚어 줘요. 혼자 하는 연습은 무료."
   image="/og/imyong-interview.png"
 >
-  <section class="imy-hero">
-    <div class="wrap imy-hero-inner">
-      <div class="imy-hero-copy">
-        <p class="imy-eyebrow">PRODUCT · 교논 트레이너</p>
-        <h1>임용 2차,<br />시험장 그대로 연습해요.</h1>
-        <p class="imy-lede">
-          17개 시도 교육청 공고에 맞춘 구상·답변 시간으로 심층면접과 수업실연을 실전처럼 치러요.
-          끝나면 무엇부터 고칠지 하나를 짚어 드려요. 우리 교육청 시책 정리와 그 시책으로 만든 면접 문항도 들어 있어요.
-        </p>
-        <div class="imy-cta">
-          <a class="imy-web" href={TRY}>웹에서 3분 맛보기</a>
-          <StoreButtons ios={IOS} />
-        </div>
-        <ul class="imy-badges">
-          <li>가입 없음</li>
-          <li>혼자 하는 연습 무료</li>
-          <li>녹음은 기기에만</li>
-          <li>17개 시도 시책 정리</li>
-        </ul>
-      </div>
-      <div class="imy-hero-shot">
-        <img src={`${S}/1-home.webp`} alt="교논 트레이너 : 임용 면접·수업실연 홈 화면 — 수업실연과 심층면접 카드" loading="eager" width="300" height="652" />
-      </div>
-    </div>
-  </section>
+  <ProductHero
+    icon="/icons/imyong-interview.png" name="교논 트레이너 : 임용 면접·수업실연" platforms="iOS"
+    lede="심층면접과 수업실연을 실전처럼 치러요."
+    ios={IOS}
+    badges={['가입 없음', '혼자 하는 연습 무료', '녹음은 기기에만', '17개 시도 시책 정리']}
+    shots={[`${S}/1-home.webp`, `${S}/4-room.webp`, `${S}/5-result2.webp`]}
+  >임용 2차,<br />시험장 그대로 연습해요.
+    <a slot="after-buttons" class="imy-web imy-hero-web" href={TRY}>웹에서 3분 맛보기</a>
+  </ProductHero>
 
   <section class="wrap imy-loop">
     <p class="imy-eyebrow warm">실전 한 회는 이렇게</p>
@@ -101,20 +51,10 @@ const features = [
     <p class="imy-loop-note">고칠 것을 확인한 문항은 바로 다시 말해 보고, 지난번과 나란히 비교해요.</p>
   </section>
 
-  <section class="wrap imy-features">
-    {features.map((f, i) => (
-      <div class:list={['imy-feature', { flip: i % 2 === 1 }]}>
-        <div class="imy-f-shot">
-          <img src={f.img} alt={f.alt} loading="lazy" width="270" height="587" />
-        </div>
-        <div class="imy-f-copy">
-          <p class="imy-f-tag">{f.tag}</p>
-          <h2>{f.title}</h2>
-          <p>{f.body}</p>
-        </div>
-      </div>
-    ))}
-  </section>
+  <ProductShots
+    title="화면 둘러보기"
+    shots={shots.map((s) => ({ src: `${S}/${s.f}.webp`, t: s.t, d: s.d, alt: s.alt }))}
+  />
 
   <section class="wrap imy-areas">
     <p class="imy-eyebrow warm">17개 시도 형식</p>
@@ -159,45 +99,14 @@ const features = [
 </Layout>
 
 <style>
-  /* ---- hero (full-bleed dark) ---- */
-  .imy-hero {
-    background: radial-gradient(120% 120% at 78% 8%, #2b4d41 0%, #1F3D33 42%, #13281f 80%);
-    color: #fff;
-    overflow: hidden;
-  }
-  .imy-hero-inner {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(1.5rem, 5vw, 4rem);
-    align-items: center;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  }
+  /* ---- section headers ---- */
   .imy-eyebrow {
     font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
     letter-spacing: 0.08em; color: #d9b98f; margin: 0;
   }
   .imy-eyebrow.warm { color: var(--clay); }
-  .imy-hero-copy h1 {
-    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
-    line-height: 1.18; letter-spacing: -0.02em; color: #fff;
-  }
-  .imy-lede { color: #cfe0d6; margin: 1.1rem 0 1.6rem; line-height: 1.8; max-width: 40ch; }
   .imy-cta { display: flex; }
-  .imy-badges {
-    list-style: none; padding: 0; margin: 1.5rem 0 0;
-    display: flex; flex-wrap: wrap; gap: 0.5rem;
-  }
-  .imy-badges li {
-    font-size: 0.82rem; color: #dfe9e3;
-    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
-    padding: 0.34rem 0.72rem; border-radius: 999px;
-  }
-  .imy-hero-shot { display: flex; justify-content: center; }
-  .imy-hero-shot img {
-    width: 100%; max-width: 290px; height: auto; display: block;
-    border-radius: 34px; border: 1px solid rgba(255,255,255,.12);
-    box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
-  }
+  .imy-hero-web { margin-top: 0.9rem; }
 
   /* ---- core loop ---- */
   .imy-loop { text-align: center; padding-block: clamp(2.5rem, 5vw, 3.5rem) 1rem; }
@@ -222,27 +131,11 @@ const features = [
   .imy-arrow { display: grid; place-items: center; color: var(--clay); font-size: 1.3rem; }
   .imy-loop-note { color: var(--muted); font-size: 0.92rem; margin: 1.3rem 0 0; }
 
-  /* ---- features ---- */
-  .imy-features { padding-block: 0.5rem; }
-  .imy-feature {
-    display: grid; grid-template-columns: 0.9fr 1.1fr;
-    gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center;
-    padding: 2.6rem 0;
-  }
-  .imy-feature + .imy-feature { border-top: 1px solid var(--line); }
-  .imy-feature.flip .imy-f-shot { order: 2; }
-  .imy-f-shot { display: flex; justify-content: center; }
-  .imy-f-shot img {
-    width: 100%; max-width: 260px; height: auto; display: block;
-    border-radius: 30px; border: 1px solid var(--line-strong);
-    box-shadow: var(--shadow-md);
-  }
+  /* ---- plan tag ---- */
   .imy-f-tag {
     font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
     letter-spacing: 0.06em; color: var(--clay); margin: 0;
   }
-  .imy-f-copy h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 0.7rem; line-height: 1.3; }
-  .imy-f-copy p { color: var(--sub); line-height: 1.8; margin: 0; max-width: 460px; }
 
   /* ---- areas ---- */
   .imy-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
@@ -298,17 +191,6 @@ const features = [
 
   /* ---- responsive ---- */
   @media (max-width: 860px) {
-    .imy-hero-inner { grid-template-columns: 1fr; }
-    .imy-hero-shot { order: -1; }
-    .imy-hero-shot img { max-width: 230px; }
-    .imy-hero-copy { text-align: center; }
-    .imy-lede { margin-inline: auto; }
-    .imy-badges { justify-content: center; }
-    .imy-cta { justify-content: center; }
-    .imy-feature, .imy-feature.flip { grid-template-columns: 1fr; }
-    .imy-feature.flip .imy-f-shot { order: 0; }
-    .imy-f-copy { text-align: center; }
-    .imy-f-copy p { margin-inline: auto; }
     .imy-steps { flex-direction: column; align-items: center; }
     .imy-step { width: 100%; max-width: 360px; }
     .imy-arrow { transform: rotate(90deg); }

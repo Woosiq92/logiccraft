@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import StoreButtons from '../../../components/StoreButtons.astro';
+import ProductHero from '../../../components/ProductHero.astro';
 
 const S = '/screens/dailyncs';
 
@@ -40,26 +40,12 @@ const shots = [
   description="데일리 NCS는 공기업 NCS 필기시험을 한 회차씩 재는 문제풀이 앱입니다. 직업기초능력 10영역, 유형별 정답률과 문항별 시간을 남깁니다. 광고와 로그인이 없고 오프라인으로 풉니다."
 >
   <!-- HERO -->
-  <section class="edu-hero">
-    <div class="wrap edu-hero-inner">
-      <div class="edu-hero-copy">
-        <img class="edu-hero-icon" src="/icons/dailyncs.png" alt="데일리 NCS 앱 아이콘" width="88" height="88" loading="eager" />
-        <p class="edu-eyebrow">PRODUCT · 데일리 NCS</p>
-        <h1>공기업 NCS 필기,<br />오늘 상태부터 잽니다.</h1>
-        <p class="edu-lede">
-          한 회차를 풀면 몇 개 맞았는지보다 어디서 무너졌는지가 남습니다.
-          문항은 매번 새로 만들어 외워서 풀 수 없습니다.
-        </p>
-        <ul class="edu-badges">
-          <li>광고 없음</li>
-          <li>로그인 없음</li>
-          <li>오프라인 동작</li>
-          <li>3회차 무료</li>
-        </ul>
-        <StoreButtons ios="https://apps.apple.com/kr/app/id6801173685" play="https://play.google.com/store/apps/details?id=kr.logiccraft.dailyncs" />
-      </div>
-    </div>
-  </section>
+  <ProductHero
+    icon="/icons/dailyncs.png" name="데일리 NCS" lede="어디서 무너졌는지가 남습니다."
+    ios="https://apps.apple.com/kr/app/id6801173685" play="https://play.google.com/store/apps/details?id=kr.logiccraft.dailyncs"
+    badges={['광고 없음', '로그인 없음', '오프라인 동작', '3회차 무료']}
+    shots={[`${S}/h-home.jpg`, `${S}/h-trend.jpg`, `${S}/h-cumulative.jpg`]}
+  >공기업 NCS 필기,<br />오늘 상태부터 잽니다.</ProductHero>
 
   <!-- THREE AXES -->
   <section class="wrap edu-areas">
@@ -133,46 +119,6 @@ const shots = [
 </Layout>
 
 <style>
-  /* ---- hero (full-bleed dark, editorial ink) ---- */
-  .edu-hero {
-    background: var(--paper);
-    color: var(--ink);
-    overflow: hidden;
-  }
-  .edu-hero-inner {
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  }
-  .edu-hero-copy { max-width: 640px; }
-  .edu-hero-icon {
-    width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 1.1rem;
-    display: block; box-shadow: 0 20px 44px -18px rgba(0,0,0,.6);
-  }
-  .edu-eyebrow {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
-    letter-spacing: 0.08em; color: var(--muted); margin: 0;
-  }
-  .edu-hero-copy h1 {
-    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
-    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
-  }
-  .edu-lede { color: var(--muted); margin: 1.1rem auto 0; line-height: 1.8; max-width: 46ch; }
-  .edu-badges {
-    list-style: none; padding: 0; margin: 1.5rem 0 0;
-    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
-  }
-  .edu-badges li {
-    font-size: 0.82rem; color: var(--ink-soft);
-    background: #fff; border: 1px solid var(--line);
-    padding: 0.34rem 0.72rem; border-radius: 999px;
-  }
-  .edu-soon {
-    margin: 1.4rem 0 0; font-size: 0.86rem; font-weight: 600;
-    color: var(--muted); letter-spacing: 0.01em;
-  }
-
   /* ---- section headers ---- */
   .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
   .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }

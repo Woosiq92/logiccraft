@@ -1,0 +1,77 @@
+---
+// 앱 상세 첫 화면 — 왼쪽 이름·제목·다운로드, 오른쪽 폰 3장 겹침. (2026-12-09 슥터디 틀)
+// shots = [가운데, 왼쪽, 오른쪽] 이미지 주소. 하나만 주면 가운데 한 장만 놓인다.
+import StoreButtons from './StoreButtons.astro';
+const {
+  icon, name, platforms = 'iOS · Android', lede = '', ios = null, play = null,
+  badges = [], shots = [], accent = 'var(--blue)', tint = 'var(--blue-tint)',
+} = Astro.props;
+const [front, left, right] = shots;
+---
+<section class="ph-hero" style={`--ph-accent:${accent};--ph-tint:${tint}`}>
+  <div class="wrap ph-hero-inner">
+    <div class="ph-copy">
+      <div class="ph-name">
+        <img src={icon} alt={`${name} 앱 아이콘`} width="56" height="56" loading="eager" />
+        <span><b>{name}</b><small>{platforms}</small></span>
+      </div>
+      <h1><slot /></h1>
+      {lede && <p class="ph-lede">{lede}</p>}
+      {(ios || play) && <StoreButtons ios={ios} play={play} />}
+      <slot name="after-buttons" />
+      {badges.length > 0 && <ul class="ph-badges">{badges.map((b) => <li>{b}</li>)}</ul>}
+    </div>
+    <div class="ph-stack" aria-hidden="true">
+      {left && <img class="ph-phone ph-back l" src={left} alt="" loading="eager" />}
+      {right && <img class="ph-phone ph-back r" src={right} alt="" loading="eager" />}
+      {front && <img class="ph-phone ph-front" src={front} alt="" loading="eager" />}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph-hero {
+    background: radial-gradient(60% 70% at 78% 45%, var(--ph-tint) 0%, transparent 70%), var(--paper);
+    overflow: hidden;
+  }
+  .ph-hero-inner {
+    display: grid; grid-template-columns: 1.05fr 1fr; align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .ph-name { display: flex; align-items: center; gap: 0.8rem; }
+  .ph-name img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 12px 26px -14px rgba(0,0,0,.55); }
+  .ph-name span { display: flex; flex-direction: column; line-height: 1.25; text-align: left; }
+  .ph-name b { font-size: 1.1rem; color: var(--ink); }
+  .ph-name small { font-size: 0.82rem; color: var(--muted); }
+  h1 {
+    font-size: clamp(2.1rem, 4.2vw, 3.2rem); margin: 1.4rem 0 0;
+    line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); word-break: keep-all;
+  }
+  .ph-lede { font-size: 1.15rem; color: var(--ink-soft); margin: 1rem 0 0; word-break: keep-all; }
+  .ph-copy :global(.dl) { justify-content: flex-start; }
+  .ph-badges { list-style: none; padding: 0; margin: 1.3rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
+  .ph-badges li { font-size: 0.86rem; color: var(--muted); }
+  .ph-badges li::before { content: '✓ '; color: var(--ph-accent); font-weight: 700; }
+
+  .ph-phone {
+    display: block; width: 100%; height: auto;
+    border: 7px solid #24201b; border-radius: 30px; background: #fff;
+    box-shadow: 0 30px 60px -30px rgba(42,38,32,.55);
+  }
+  .ph-stack { position: relative; height: clamp(420px, 46vw, 560px); }
+  .ph-stack .ph-phone { position: absolute; top: 50%; left: 50%; width: clamp(190px, 21vw, 250px); }
+  .ph-front { transform: translate(-50%, -50%); z-index: 2; }
+  .ph-back { opacity: 0.96; }
+  .ph-back.l { transform: translate(-112%, -46%) rotate(-7deg) scale(.86); }
+  .ph-back.r { transform: translate(12%, -46%) rotate(7deg) scale(.86); }
+
+  @media (max-width: 860px) {
+    .ph-hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .ph-name, .ph-badges { justify-content: center; }
+    .ph-copy :global(.dl) { justify-content: center; }
+    .ph-copy :global(.dl-wrap) { align-items: center; }
+    .ph-stack { height: 400px; }
+    .ph-stack .ph-phone { width: 172px; }
+  }
+</style>

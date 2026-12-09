@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import StoreButtons from '../../../components/StoreButtons.astro';
+import ProductHero from '../../../components/ProductHero.astro';
+import ProductShots from '../../../components/ProductShots.astro';
 
 const stores = [
   { name: 'App Store', url: 'https://apps.apple.com/kr/app/id6780302277' },
@@ -17,36 +18,11 @@ const areas = [
   { name: '바른말 (맞춤법)', c: '#c26b6b' },
 ];
 
-// 화면 + 짧은 설명 (이미지·텍스트를 번갈아 배치)
-const features = [
-  {
-    img: `${S}/battle.png`,
-    alt: '배틀 화면 — 3D 팽이 대결과 하단 학습 퀴즈(5×4=?)',
-    tag: '배틀',
-    title: '문제를 맞힐수록 강한 일격',
-    body: '전투는 Three.js 3D로 펼쳐집니다. 화면 아래 퀴즈를 빠르고 정확하게 맞힐수록 더 센 일격이 나가고, 상대 팽이의 체력을 0으로 만들면 이깁니다. 공부가 그대로 전투력이 됩니다.',
-  },
-  {
-    img: `${S}/adventure.png`,
-    alt: '모험 맵 화면 — 구구단 숲 단계별 스테이지와 별점',
-    tag: '모험 맵',
-    title: '과목마다 이어지는 모험 맵',
-    body: '과목마다 약 100개 스테이지로 이어지는 모험 맵을 따라가며 단계적으로 실력을 쌓습니다. 상대 팽이의 타입 상성(불리·유리)을 보고 어떤 팽이로 싸울지 골라 도전합니다.',
-  },
-  {
-    img: `${S}/collection.png`,
-    alt: '컬렉션 화면 — 보유 팽이 9/26, 등급과 레벨',
-    tag: '컬렉션',
-    title: '팽이를 키우고 진화시키기',
-    body: '팽이는 쓸수록 경험치가 쌓여 레벨이 오르고 일정 단계마다 모습이 더 화려하게 진화합니다. 26종을 전부 무료로 얻을 수 있고, 공격·방어·콤보·균형 네 타입의 상성으로 전략을 짭니다.',
-  },
-  {
-    img: `${S}/showcase.png`,
-    alt: '전시장 화면 — 대표 팽이, 전적, 플레이로 모으는 칭호',
-    tag: '전시장',
-    title: '전적과 칭호가 쌓입니다',
-    body: '대표 팽이와 이름을 꾸미고, 승수·연승 같은 전적을 한눈에 봅니다. 새내기·수집가·오과목 탐험가 같은 칭호를 플레이로 모으며, 모든 기록은 기기 안에 저장됩니다.',
-  },
+const shots = [
+  { f: 'battle', t: '배틀', d: '맞힐수록 강한 일격', alt: '배틀 화면 — 3D 팽이 대결과 하단 학습 퀴즈(5×4=?)' },
+  { f: 'adventure', t: '모험 맵', d: '과목마다 이어지는 맵', alt: '모험 맵 화면 — 구구단 숲 단계별 스테이지와 별점' },
+  { f: 'collection', t: '컬렉션', d: '팽이를 키우고 진화', alt: '컬렉션 화면 — 보유 팽이 9/26, 등급과 레벨' },
+  { f: 'showcase', t: '전시장', d: '전적과 칭호가 쌓입니다', alt: '전시장 화면 — 대표 팽이, 전적, 플레이로 모으는 칭호' },
 ];
 ---
 
@@ -55,32 +31,14 @@ const features = [
   description="브레인블레이드는 팽이 배틀과 학습 퀴즈를 합친 두뇌 게임입니다. 문제를 빠르고 정확하게 맞힐수록 강한 일격이 나갑니다. 구구단·영단어·한자·세계·바른말 다섯 과목을 무료로 즐길 수 있습니다."
   image="/og/topbattle.png"
 >
-  <!-- HERO (full-bleed dark band) -->
-  <section class="edu-hero">
-    <div class="wrap edu-hero-inner">
-      <div class="edu-hero-copy">
-        <p class="edu-eyebrow">PRODUCT · 브레인블레이드</p>
-        <h1>공부가 곧<br />전투력이 되는 게임.</h1>
-        <p class="edu-lede">
-          팽이 배틀과 학습 퀴즈를 하나로 합친 두뇌 게임입니다.
-          문제를 빠르고 정확하게 맞힐수록 더 센 일격이 나가고,
-          상대 팽이의 체력을 0으로 만들면 이깁니다.
-        </p>
-        <div class="edu-cta">
-          <StoreButtons ios={stores[0].url} play={stores[1].url} />
-        </div>
-        <ul class="edu-badges">
-          <li>무료로 다 즐기기</li>
-          <li>로그인 없음</li>
-          <li>확률형(가챠) 없음</li>
-          <li>안전한 친구 대전</li>
-        </ul>
-      </div>
-      <div class="edu-hero-shot">
-        <img src={`${S}/home.png`} alt="브레인블레이드 홈 화면 — 대표 팽이와 다섯 과목, 플레이 버튼" loading="eager" width="300" height="600" />
-      </div>
-    </div>
-  </section>
+  <!-- HERO -->
+  <ProductHero
+    icon="/icons/topbattle.png" name="브레인블레이드" lede="팽이 배틀과 학습 퀴즈를 합친 두뇌 게임."
+    ios={stores[0].url} play={stores[1].url}
+    accent="var(--clay)" tint="var(--clay-soft)"
+    badges={['무료로 다 즐기기', '로그인 없음', '확률형(가챠) 없음', '안전한 친구 대전']}
+    shots={[`${S}/home.png`, `${S}/battle.png`, `${S}/collection.png`]}
+  >공부가 곧<br />전투력이 되는 게임.</ProductHero>
 
   <!-- CORE LOOP -->
   <section class="wrap edu-loop">
@@ -95,21 +53,11 @@ const features = [
     <p class="edu-loop-note">공부가 그대로 전투력이 되니, 아이가 스스로 문제를 풀고 싶어집니다.</p>
   </section>
 
-  <!-- FEATURES (image + text, alternating) -->
-  <section class="wrap edu-features">
-    {features.map((f, i) => (
-      <div class:list={['edu-feature', { flip: i % 2 === 1 }]}>
-        <div class="edu-f-shot">
-          <img src={f.img} alt={f.alt} loading="lazy" width="270" height="540" />
-        </div>
-        <div class="edu-f-copy">
-          <p class="edu-f-tag">{f.tag}</p>
-          <h2>{f.title}</h2>
-          <p>{f.body}</p>
-        </div>
-      </div>
-    ))}
-  </section>
+  <!-- SCREENS -->
+  <ProductShots
+    title="화면 둘러보기"
+    shots={shots.map((s) => ({ src: `${S}/${s.f}.png`, t: s.t, d: s.d, alt: s.alt }))}
+  />
 
   <!-- 5 SUBJECTS -->
   <section class="wrap edu-areas">
@@ -140,45 +88,11 @@ const features = [
 </Layout>
 
 <style>
-  /* ---- hero (full-bleed dark) ---- */
-  .edu-hero {
-    background: var(--paper);
-    color: var(--ink);
-    overflow: hidden;
-  }
-  .edu-hero-inner {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(1.5rem, 5vw, 4rem);
-    align-items: center;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  }
   .edu-eyebrow {
     font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
     letter-spacing: 0.08em; color: var(--muted); margin: 0;
   }
   .edu-eyebrow.warm { color: var(--clay); }
-  .edu-hero-copy h1 {
-    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
-    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
-  }
-  .edu-lede { color: var(--muted); margin: 1.1rem 0 1.6rem; line-height: 1.8; max-width: 40ch; }
-  .edu-cta { display: flex; }
-  .edu-badges {
-    list-style: none; padding: 0; margin: 1.5rem 0 0;
-    display: flex; flex-wrap: wrap; gap: 0.5rem;
-  }
-  .edu-badges li {
-    font-size: 0.82rem; color: var(--ink-soft);
-    background: #fff; border: 1px solid var(--line);
-    padding: 0.34rem 0.72rem; border-radius: 999px;
-  }
-  .edu-hero-shot { display: flex; justify-content: center; }
-  .edu-hero-shot img {
-    width: 100%; max-width: 290px; height: auto; display: block;
-    border-radius: 34px; border: 1px solid var(--line);
-    box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
-  }
 
   /* ---- core loop ---- */
   .edu-loop { text-align: center; padding-block: clamp(2.5rem, 5vw, 3.5rem) 1rem; }
@@ -202,28 +116,6 @@ const features = [
   .edu-step span:last-child { font-size: 0.85rem; color: var(--muted); }
   .edu-arrow { display: grid; place-items: center; color: var(--clay); font-size: 1.3rem; }
   .edu-loop-note { color: var(--muted); font-size: 0.92rem; margin: 1.3rem 0 0; }
-
-  /* ---- features ---- */
-  .edu-features { padding-block: 0.5rem; }
-  .edu-feature {
-    display: grid; grid-template-columns: 0.9fr 1.1fr;
-    gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center;
-    padding: 2.6rem 0;
-  }
-  .edu-feature + .edu-feature { border-top: 1px solid var(--line); }
-  .edu-feature.flip .edu-f-shot { order: 2; }
-  .edu-f-shot { display: flex; justify-content: center; }
-  .edu-f-shot img {
-    width: 100%; max-width: 260px; height: auto; display: block;
-    border-radius: 30px; border: 1px solid var(--line-strong);
-    box-shadow: var(--shadow-md);
-  }
-  .edu-f-tag {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
-    letter-spacing: 0.06em; color: var(--clay); margin: 0;
-  }
-  .edu-f-copy h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 0.7rem; line-height: 1.3; }
-  .edu-f-copy p { color: var(--sub); line-height: 1.8; margin: 0; max-width: 460px; }
 
   /* ---- areas ---- */
   .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
@@ -278,17 +170,6 @@ const features = [
 
   /* ---- responsive ---- */
   @media (max-width: 860px) {
-    .edu-hero-inner { grid-template-columns: 1fr; }
-    .edu-hero-shot { order: -1; }
-    .edu-hero-shot img { max-width: 230px; }
-    .edu-hero-copy { text-align: center; }
-    .edu-lede { margin-inline: auto; }
-    .edu-badges { justify-content: center; }
-    .edu-cta { justify-content: center; }
-    .edu-feature, .edu-feature.flip { grid-template-columns: 1fr; }
-    .edu-feature.flip .edu-f-shot { order: 0; }
-    .edu-f-copy { text-align: center; }
-    .edu-f-copy p { margin-inline: auto; }
     .edu-steps { flex-direction: column; align-items: center; }
     .edu-step { width: 100%; max-width: 360px; }
     .edu-arrow { transform: rotate(90deg); }

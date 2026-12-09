@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import StoreButtons from '../../../components/StoreButtons.astro';
+import ProductHero from '../../../components/ProductHero.astro';
+import ProductShots from '../../../components/ProductShots.astro';
 
 const IOS = 'https://apps.apple.com/kr/app/id6832435104';
 const PLAY = 'https://play.google.com/store/apps/details?id=kr.logiccraft.etymoswipe';
@@ -28,42 +29,18 @@ const plus = ['퀴즈·복습 제한 없음', '단어장 폴더 개수 제한 �
   description="슥터디는 영단어·한자어·일본어·수학·과학·정보·AI·정치·상식·국기·육아 11과목, 카드 2만 3천여 장을 넘기며 외우는 암기 카드 앱입니다. 회원가입과 광고가 없고, 기록은 기기 안에만 저장됩니다."
 >
   <!-- HERO -->
-  <section class="ph-hero">
-    <div class="wrap ph-hero-inner">
-      <div class="ph-copy">
-        <div class="ph-name">
-          <img src="/icons/etymo-swipe.png" alt="슥터디 앱 아이콘" width="56" height="56" loading="eager" />
-          <span><b>슥터디</b><small>iOS · Android</small></span>
-        </div>
-        <h1>넘기며 외우는<br />암기 카드.</h1>
-        <p class="ph-lede">11과목, 카드 2만 3천여 장.</p>
-        <StoreButtons ios={IOS} play={PLAY} />
-        <ul class="ph-badges">
-          <li>광고 없음</li>
-          <li>회원가입 없음</li>
-          <li>기록은 기기 안에만</li>
-        </ul>
-      </div>
-      <div class="ph-stack" aria-hidden="true">
-        <img class="ph-phone ph-back l" src={`${S}/2-en.jpg`} alt="" width="645" height="1398" loading="eager" />
-        <img class="ph-phone ph-back r" src={`${S}/5-math.jpg`} alt="" width="645" height="1398" loading="eager" />
-        <img class="ph-phone ph-front" src={`${S}/1-home.jpg`} alt="" width="645" height="1398" loading="eager" />
-      </div>
-    </div>
-  </section>
+  <ProductHero
+    icon="/icons/etymo-swipe.png" name="슥터디" lede="11과목, 카드 2만 3천여 장."
+    ios={IOS} play={PLAY}
+    badges={['광고 없음', '회원가입 없음', '기록은 기기 안에만']}
+    shots={[`${S}/1-home.jpg`, `${S}/2-en.jpg`, `${S}/5-math.jpg`]}
+  >넘기며 외우는<br />암기 카드.</ProductHero>
 
   <!-- SCREENS -->
-  <section class="wrap ph-shots">
-    <h2>과목마다 다른 카드</h2>
-    <div class="ph-shot-row">
-      {shots.map((s) => (
-        <figure>
-          <img class="ph-phone" src={`${S}/${s.f}.jpg`} alt={`슥터디 ${s.t} 화면`} width="645" height="1398" loading="lazy" />
-          <figcaption><b>{s.t}</b>{s.d}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
+  <ProductShots
+    title="과목마다 다른 카드"
+    shots={shots.map((s) => ({ src: `${S}/${s.f}.jpg`, t: s.t, d: s.d, alt: `슥터디 ${s.t} 화면` }))}
+  />
 
   <!-- SUBJECTS -->
   <section class="wrap edu-areas sf-ranks">
@@ -109,65 +86,6 @@ const plus = ['퀴즈·복습 제한 없음', '단어장 폴더 개수 제한 �
 </Layout>
 
 <style>
-  /* ---- hero: copy + phone stack ---- */
-  .ph-hero {
-    background:
-      radial-gradient(60% 70% at 78% 45%, var(--blue-tint) 0%, transparent 70%),
-      var(--paper);
-    overflow: hidden;
-  }
-  .ph-hero-inner {
-    display: grid; grid-template-columns: 1.05fr 1fr; align-items: center;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
-  }
-  .ph-name { display: flex; align-items: center; gap: 0.8rem; }
-  .ph-name img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 12px 26px -14px rgba(0,0,0,.55); }
-  .ph-name span { display: flex; flex-direction: column; line-height: 1.25; }
-  .ph-name b { font-size: 1.1rem; color: var(--ink); }
-  .ph-name small { font-size: 0.82rem; color: var(--muted); }
-  .ph-copy h1 {
-    font-size: clamp(2.3rem, 5.6vw, 3.6rem); margin: 1.4rem 0 0;
-    line-height: 1.12; letter-spacing: -0.03em; color: var(--ink);
-    word-break: keep-all;
-  }
-  .ph-lede { font-size: 1.15rem; color: var(--ink-soft); margin: 1rem 0 0; }
-  .ph-copy :global(.dl) { justify-content: flex-start; }
-  .ph-badges {
-    list-style: none; padding: 0; margin: 1.3rem 0 0;
-    display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
-  }
-  .ph-badges li { font-size: 0.86rem; color: var(--muted); }
-  .ph-badges li::before { content: '✓ '; color: var(--blue); font-weight: 700; }
-
-  .ph-phone {
-    display: block; width: 100%; height: auto;
-    border: 7px solid #24201b; border-radius: 30px; background: #fff;
-    box-shadow: 0 30px 60px -30px rgba(42,38,32,.55);
-  }
-  .ph-stack { position: relative; height: clamp(420px, 46vw, 560px); }
-  .ph-stack .ph-phone { position: absolute; top: 50%; left: 50%; width: clamp(190px, 21vw, 250px); }
-  .ph-front { transform: translate(-50%, -50%); z-index: 2; }
-  .ph-back { opacity: 0.96; }
-  .ph-back.l { transform: translate(-112%, -46%) rotate(-7deg) scale(.86); }
-  .ph-back.r { transform: translate(12%, -46%) rotate(7deg) scale(.86); }
-
-  /* ---- screens gallery ---- */
-  .ph-shots { padding-block: clamp(2.5rem, 5vw, 4rem) 1rem; text-align: center; }
-  .ph-shots h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 0 0 1.8rem; }
-  .ph-shot-row {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: clamp(1.4rem, 3vw, 2.4rem) clamp(1rem, 2.5vw, 2rem);
-    max-width: 1040px; margin: 0 auto;
-  }
-  .ph-shot-row figure { margin: 0; }
-  .ph-shot-row .ph-phone { border-width: 6px; border-radius: 26px; box-shadow: 0 18px 36px -24px rgba(42,38,32,.5); }
-  .ph-shot-row figcaption {
-    margin-top: 0.8rem; font-size: 0.86rem; color: var(--muted);
-    display: flex; flex-direction: column; gap: 0.15rem; word-break: keep-all;
-  }
-  .ph-shot-row figcaption b { font-size: 0.98rem; color: var(--ink); }
-
   /* ---- section headers ---- */
   .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
   .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
@@ -246,19 +164,5 @@ const plus = ['퀴즈·복습 제한 없음', '단어장 폴더 개수 제한 �
   /* ---- responsive ---- */
   @media (max-width: 860px) {
     .sf-axes, .suk-plans { grid-template-columns: 1fr; }
-    .ph-hero-inner { grid-template-columns: 1fr; text-align: center; }
-    .ph-name, .ph-badges { justify-content: center; }
-    .ph-name span { text-align: left; }
-    .ph-copy :global(.dl) { justify-content: center; }
-    .ph-copy :global(.dl-wrap) { align-items: center; }
-    .ph-stack { height: 400px; }
-    .ph-stack .ph-phone { width: 172px; }
-    .ph-shot-row {
-      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-      margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 0.6rem;
-      scrollbar-width: none;
-    }
-    .ph-shot-row::-webkit-scrollbar { display: none; }
-    .ph-shot-row figure { flex: none; width: 58vw; max-width: 240px; scroll-snap-align: center; }
   }
 </style>

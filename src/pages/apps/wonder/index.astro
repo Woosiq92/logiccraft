@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import StoreButtons from '../../../components/StoreButtons.astro';
+import ProductHero from '../../../components/ProductHero.astro';
+import ProductShots from '../../../components/ProductShots.astro';
 
 const stores = [
   { name: 'App Store', url: 'https://apps.apple.com/kr/app/id6774041352' },
@@ -16,36 +17,11 @@ const themes = [
   { name: '만들기', c: '#7c74d6' },
 ];
 
-// 화면 + 짧은 설명 (이미지·텍스트를 번갈아 배치)
-const features = [
-  {
-    img: `${S}/play.png`,
-    alt: '놀이 화면 — “같은 햇빛 아래인데 왜 그늘만 시원할까?” 질문과 아이 말 담기',
-    tag: '물어보기 · 담기',
-    title: '오늘의 놀이를 열고, 아이 말을 담습니다',
-    body: '“같은 햇빛 아래인데 왜 그늘만 시원할까?”처럼 질문 하나를 함께 물어봅니다. 아이가 한 말을 부모가 적거나 말로 적기로 담고, 정답이 없어 그냥 넘겨도 됩니다. 나루와 느티가 곁에서 함께 생각합니다.',
-  },
-  {
-    img: `${S}/seeds.png`,
-    alt: '씨앗 화면 — 108가지 놀이, 일상·자연·이야기·상상·만들기 테마와 준비물 필터',
-    tag: '씨앗 고르기',
-    title: '108가지 놀이 씨앗에서 오늘 하나를',
-    body: '일상 · 자연 · 이야기·상상 · 만들기 네 테마에서 오늘의 놀이를 고릅니다. 준비물 없이 · 준비물 있는 · 안 해본 것으로 걸러, 지금 상황에 맞는 씨앗 하나를 심습니다.',
-  },
-  {
-    img: `${S}/garden.png`,
-    alt: '정원 화면 — 함께한 날들 달력과 테마별 진척, 모아서 공유·인쇄 앨범',
-    tag: '정원에 쌓기',
-    title: '함께한 날들이 정원에 남습니다',
-    body: '매일 심은 씨앗이 달력과 지도에 흔적으로 남습니다. 테마별로 얼마나 가꿨는지 한눈에 보고, 모아서 공유하거나 인쇄 앨범으로 남길 수 있습니다.',
-  },
-  {
-    img: `${S}/growth.png`,
-    alt: '자람 화면 — 왜·만약·연결·해보기 네 가지 생각의 결과 수료증까지의 여정',
-    tag: '자람 보기',
-    title: '점수가 아니라, 함께 자라는 결',
-    body: '왜 · 만약 · 연결 · 해보기 네 가지 생각의 결로 무엇을 많이 나눴는지 보여줍니다. 점수를 매기지 않고, 놀이를 다 해보면 수료증에 닿는 여정으로 보여 줍니다.',
-  },
+const shots = [
+  { f: 'play', t: '물어보기 · 담기', d: '아이 말을 담습니다', alt: '놀이 화면 — “같은 햇빛 아래인데 왜 그늘만 시원할까?” 질문과 아이 말 담기' },
+  { f: 'seeds', t: '씨앗 고르기', d: '108가지 놀이 씨앗', alt: '씨앗 화면 — 108가지 놀이, 일상·자연·이야기·상상·만들기 테마와 준비물 필터' },
+  { f: 'garden', t: '정원에 쌓기', d: '함께한 날들이 남습니다', alt: '정원 화면 — 함께한 날들 달력과 테마별 진척, 모아서 공유·인쇄 앨범' },
+  { f: 'growth', t: '자람 보기', d: '점수 대신 생각의 결', alt: '자람 화면 — 왜·만약·연결·해보기 네 가지 생각의 결과 수료증까지의 여정' },
 ];
 ---
 
@@ -54,32 +30,14 @@ const features = [
   description="Synergeion Wonder는 3~6세 아이와 부모가 매일 한 가지 생각 놀이를 함께 나누는 앱입니다. 광고·AI 없이 무료로 시작하고, 모든 기록은 부모 기기에만 저장됩니다. 정답이 아니라 좋은 질문을 함께 나누는 습관을 돕습니다."
   image="/og/wonder.png"
 >
-  <!-- HERO (full-bleed dark band) -->
-  <section class="edu-hero">
-    <div class="wrap edu-hero-inner">
-      <div class="edu-hero-copy">
-        <p class="edu-eyebrow">SYNERGEION · Wonder</p>
-        <h1>매일 씨앗 한 알,<br />부모도 자랍니다.</h1>
-        <p class="edu-lede">
-          3~6세 아이와 부모가 매일 작은 생각 놀이 하나를 함께 나누는 앱.
-          똑똑하게 만들어 주겠다 약속하는 대신, “왜 그럴까?”, “만약에?” 같은
-          좋은 질문을 함께 주고받는 습관을 돕습니다.
-        </p>
-        <div class="edu-cta">
-          <StoreButtons ios={stores[0].url} play={stores[1].url} />
-        </div>
-        <ul class="edu-badges">
-          <li>3~6세</li>
-          <li>광고 · AI 없음</li>
-          <li>한 번만 결제 (구독 없음)</li>
-          <li>기기에만 저장</li>
-        </ul>
-      </div>
-      <div class="edu-hero-shot">
-        <img src={`${S}/home.png`} alt="Wonder 오늘 화면 — 오늘의 놀이 씨앗과 나루·느티랑 같이 놀기" loading="eager" width="300" height="650" />
-      </div>
-    </div>
-  </section>
+  <!-- HERO -->
+  <ProductHero
+    icon="/icons/wonder.png" name="Synergeion Wonder" lede="3~6세 아이와 부모가 함께 나누는 생각 놀이."
+    ios={stores[0].url} play={stores[1].url}
+    accent="var(--clay)" tint="var(--clay-soft)"
+    badges={['3~6세', '광고 · AI 없음', '한 번만 결제 (구독 없음)', '기기에만 저장']}
+    shots={[`${S}/home.png`, `${S}/play.png`, `${S}/garden.png`]}
+  >매일 씨앗 한 알,<br />부모도 자랍니다.</ProductHero>
 
   <!-- CORE LOOP -->
   <section class="wrap edu-loop">
@@ -94,21 +52,11 @@ const features = [
     <p class="edu-loop-note">정답을 채점하거나 점수를 매기지 않습니다. 한 번에 길게가 아니라 매일 조금씩 쌓습니다.</p>
   </section>
 
-  <!-- FEATURES (image + text, alternating) -->
-  <section class="wrap edu-features">
-    {features.map((f, i) => (
-      <div class:list={['edu-feature', { flip: i % 2 === 1 }]}>
-        <div class="edu-f-shot">
-          <img src={f.img} alt={f.alt} loading="lazy" width="270" height="585" />
-        </div>
-        <div class="edu-f-copy">
-          <p class="edu-f-tag">{f.tag}</p>
-          <h2>{f.title}</h2>
-          <p>{f.body}</p>
-        </div>
-      </div>
-    ))}
-  </section>
+  <!-- SCREENS -->
+  <ProductShots
+    title="화면 둘러보기"
+    shots={shots.map((s) => ({ src: `${S}/${s.f}.png`, t: s.t, d: s.d, alt: s.alt }))}
+  />
 
   <!-- THEMES -->
   <section class="wrap edu-areas">
@@ -141,45 +89,11 @@ const features = [
 </Layout>
 
 <style>
-  /* ---- hero (full-bleed dark) ---- */
-  .edu-hero {
-    background: var(--paper);
-    color: var(--ink);
-    overflow: hidden;
-  }
-  .edu-hero-inner {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(1.5rem, 5vw, 4rem);
-    align-items: center;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  }
   .edu-eyebrow {
     font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
     letter-spacing: 0.08em; color: var(--muted); margin: 0;
   }
   .edu-eyebrow.warm { color: var(--clay); }
-  .edu-hero-copy h1 {
-    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
-    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
-  }
-  .edu-lede { color: var(--muted); margin: 1.1rem 0 1.6rem; line-height: 1.8; max-width: 40ch; }
-  .edu-cta { display: flex; }
-  .edu-badges {
-    list-style: none; padding: 0; margin: 1.5rem 0 0;
-    display: flex; flex-wrap: wrap; gap: 0.5rem;
-  }
-  .edu-badges li {
-    font-size: 0.82rem; color: var(--ink-soft);
-    background: #fff; border: 1px solid var(--line);
-    padding: 0.34rem 0.72rem; border-radius: 999px;
-  }
-  .edu-hero-shot { display: flex; justify-content: center; }
-  .edu-hero-shot img {
-    width: 100%; max-width: 290px; height: auto; display: block;
-    border-radius: 34px; border: 1px solid var(--line);
-    box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
-  }
 
   /* ---- core loop ---- */
   .edu-loop { text-align: center; padding-block: clamp(2.5rem, 5vw, 3.5rem) 1rem; }
@@ -203,28 +117,6 @@ const features = [
   .edu-step span:last-child { font-size: 0.85rem; color: var(--muted); }
   .edu-arrow { display: grid; place-items: center; color: var(--clay); font-size: 1.3rem; }
   .edu-loop-note { color: var(--muted); font-size: 0.92rem; margin: 1.3rem 0 0; }
-
-  /* ---- features ---- */
-  .edu-features { padding-block: 0.5rem; }
-  .edu-feature {
-    display: grid; grid-template-columns: 0.9fr 1.1fr;
-    gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center;
-    padding: 2.6rem 0;
-  }
-  .edu-feature + .edu-feature { border-top: 1px solid var(--line); }
-  .edu-feature.flip .edu-f-shot { order: 2; }
-  .edu-f-shot { display: flex; justify-content: center; }
-  .edu-f-shot img {
-    width: 100%; max-width: 260px; height: auto; display: block;
-    border-radius: 30px; border: 1px solid var(--line-strong);
-    box-shadow: var(--shadow-md);
-  }
-  .edu-f-tag {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
-    letter-spacing: 0.06em; color: var(--clay); margin: 0;
-  }
-  .edu-f-copy h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 0.7rem; line-height: 1.3; }
-  .edu-f-copy p { color: var(--sub); line-height: 1.8; margin: 0; max-width: 460px; }
 
   /* ---- areas ---- */
   .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
@@ -279,17 +171,6 @@ const features = [
 
   /* ---- responsive ---- */
   @media (max-width: 860px) {
-    .edu-hero-inner { grid-template-columns: 1fr; }
-    .edu-hero-shot { order: -1; }
-    .edu-hero-shot img { max-width: 230px; }
-    .edu-hero-copy { text-align: center; }
-    .edu-lede { margin-inline: auto; }
-    .edu-badges { justify-content: center; }
-    .edu-cta { justify-content: center; }
-    .edu-feature, .edu-feature.flip { grid-template-columns: 1fr; }
-    .edu-feature.flip .edu-f-shot { order: 0; }
-    .edu-f-copy { text-align: center; }
-    .edu-f-copy p { margin-inline: auto; }
     .edu-steps { flex-direction: column; align-items: center; }
     .edu-step { width: 100%; max-width: 360px; }
     .edu-arrow { transform: rotate(90deg); }

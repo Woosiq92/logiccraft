@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import StoreButtons from '../../../components/StoreButtons.astro';
+import ProductHero from '../../../components/ProductHero.astro';
+import ProductShots from '../../../components/ProductShots.astro';
 
 const S = '/screens/knowledgetree';
 
@@ -38,24 +39,14 @@ const stages = ['씨앗', '새싹', '묘목', '…', '고목', '세계수'];
   description="지식나무 키우기는 위키백과 핵심 문서 4만 1천여 개 중 하나를 랜덤으로 읽고, 다 읽을 때마다 3D 나무에 잎이 하나 맺히는 교양 앱입니다. 회원가입과 광고가 없고, 기록은 기기 안에만 저장됩니다."
 >
   <!-- HERO -->
-  <section class="edu-hero">
-    <div class="wrap edu-hero-inner">
-      <div class="edu-hero-copy">
-        <img class="edu-hero-icon" src="/icons/knowledgetree.png" alt="지식나무 키우기 앱 아이콘" width="88" height="88" loading="eager" />
-        <p class="edu-eyebrow">PRODUCT · 지식나무 키우기</p>
-        <h1>읽을수록 자라는<br />세계수.</h1>
-        <p class="edu-lede">
-          위키백과 문서 하나를 끝까지 읽으면 내 나무에 잎이 하나 맺힙니다.
-        </p>
-        <ul class="edu-badges">
-          <li>무료 · 광고 없음</li>
-          <li>회원가입 없음</li>
-          <li>기록은 기기 안에만</li>
-        </ul>
-        <StoreButtons ios="https://apps.apple.com/kr/app/id6839470364" />
-      </div>
-    </div>
-  </section>
+  <ProductHero
+    icon="/icons/knowledgetree.png" name="지식나무 키우기" platforms="iOS"
+    lede="문서 하나를 끝까지 읽으면 잎이 하나."
+    ios="https://apps.apple.com/kr/app/id6839470364"
+    badges={['무료 · 광고 없음', '회원가입 없음', '기록은 기기 안에만']}
+    shots={[`${S}/1-home.png`, `${S}/2-read.png`, `${S}/3-tree.png`]}
+    accent="#3f7a5f" tint="#e3efe6"
+  >읽을수록 자라는<br />세계수.</ProductHero>
 
   <!-- THREE AXES -->
   <section class="wrap edu-areas">
@@ -73,18 +64,10 @@ const stages = ['씨앗', '새싹', '묘목', '…', '고목', '세계수'];
   </section>
 
   <!-- SCREENSHOTS -->
-  <section class="wrap edu-areas kt-shots">
-    <p class="edu-eyebrow">앱 화면</p>
-    <h2>화면 둘러보기</h2>
-    <div class="kt-shot-row">
-      {shots.map((s) => (
-        <figure>
-          <img src={s.src} alt={`지식나무 키우기 ${s.cap} 화면`} width="646" height="1400" loading="lazy" />
-          <figcaption>{s.cap}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
+  <ProductShots
+    title="화면 둘러보기"
+    shots={shots.map((s) => ({ src: s.src, t: s.cap, alt: `지식나무 키우기 ${s.cap} 화면` }))}
+  />
 
   <!-- STAGES -->
   <section class="wrap edu-areas sf-ranks">
@@ -119,46 +102,6 @@ const stages = ['씨앗', '새싹', '묘목', '…', '고목', '세계수'];
 </Layout>
 
 <style>
-  /* ---- hero (full-bleed dark, editorial ink) ---- */
-  .edu-hero {
-    background: var(--paper);
-    color: var(--ink);
-    overflow: hidden;
-  }
-  .edu-hero-inner {
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  }
-  .edu-hero-copy { max-width: 640px; }
-  .edu-hero-icon {
-    width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 1.1rem;
-    display: block; box-shadow: 0 20px 44px -18px rgba(0,0,0,.6);
-  }
-  .edu-eyebrow {
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
-    letter-spacing: 0.08em; color: var(--muted); margin: 0;
-  }
-  .edu-hero-copy h1 {
-    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
-    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
-  }
-  .edu-lede { color: var(--muted); margin: 1.1rem auto 0; line-height: 1.8; max-width: 46ch; }
-  .edu-badges {
-    list-style: none; padding: 0; margin: 1.5rem 0 0;
-    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
-  }
-  .edu-badges li {
-    font-size: 0.82rem; color: var(--ink-soft);
-    background: #fff; border: 1px solid var(--line);
-    padding: 0.34rem 0.72rem; border-radius: 999px;
-  }
-  .edu-soon {
-    margin: 1.4rem 0 0; font-size: 0.86rem; font-weight: 600;
-    color: var(--muted); letter-spacing: 0.01em;
-  }
-
   /* ---- section headers ---- */
   .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
   .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
@@ -179,20 +122,6 @@ const stages = ['씨앗', '새싹', '묘목', '…', '고목', '세계수'];
   }
   .sf-axis h3 { font-size: 1.08rem; margin: 0.45rem 0 0.6rem; line-height: 1.35; }
   .sf-axis p { color: var(--sub); line-height: 1.75; margin: 0; font-size: 0.94rem; }
-
-  /* ---- screenshots ---- */
-  .kt-shots { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
-  .kt-shot-row {
-    display: flex; gap: clamp(0.8rem, 2vw, 1.2rem);
-    overflow-x: auto; scroll-snap-type: x mandatory;
-    padding-bottom: 0.6rem; justify-content: safe center;
-  }
-  .kt-shot-row figure { margin: 0; flex: none; scroll-snap-align: center; }
-  .kt-shot-row img {
-    display: block; width: clamp(160px, 18vw, 200px); height: auto;
-    border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  }
-  .kt-shot-row figcaption { margin-top: 0.55rem; font-size: 0.86rem; color: var(--muted); }
 
   /* ---- ranks ---- */
   .sf-ranks { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
