@@ -17,10 +17,12 @@ const areas = [
 ];
 
 const shots = [
-  { f: 'play', t: '핵심 플레이', d: '명령 블록으로 로봇 이동', alt: '플레이 화면 — 3D 그리드 위 로봇과 앞으로·왼쪽 돌기·오른쪽 돌기 명령 블록' },
-  { f: 'learn', t: '학습', d: '캠페인 112판', alt: '학습 모드 화면 — 명령 시뮬레이션 112판, 연속 클리어·누적 별·챌린지 메달' },
-  { f: 'assess', t: '측정', d: '3개 영역 36문제', alt: '측정 화면 — 3개 인지 영역, 총 36문제, 영역별 도전 시작' },
-  { f: 'profile', t: '내 정보', d: '트랙별 점수', alt: '내 정보 화면 — 나의 트로피 진열대, 트랙별 점수 3트랙 가중 합산' },
+  { f: '06-play', t: '플레이', d: '명령 블록으로 로봇 이동', alt: '플레이 화면 — 3D 판 위 로봇과 앞으로·왼쪽 돌기·오른쪽 돌기 명령 블록, 색 조건' },
+  { f: '02-learn', t: '학습', d: '캠페인 10단계 108판', alt: '학습 화면 — 로봇의 길 10단계, 명령 시뮬레이션·코드 분석·시각 작업 기억 탭' },
+  { f: '07-daily', t: '오늘의 한 판', d: '날마다 모두 같은 판', alt: '오늘의 한 판 화면 — 날마다 바뀌는 판 하나' },
+  { f: '04-assess', t: '측정', d: '3개 영역 36문제', alt: '측정 화면 — 측정 점수와 시뮬레이션·패턴 인식·추상화 영역별 점수' },
+  { f: '05-profile', t: '내 정보', d: '약점 분석과 도전 메달', alt: '내 정보 화면 — 종합 점수, 정밀 약점 분석, 도전 메달' },
+  { f: '01-home', t: '홈', d: '트랙별 사고력 현황', alt: '홈 화면 — 이어서 풀기, 오늘의 한 판, 사고력 현황' },
 ];
 ---
 
@@ -34,8 +36,8 @@ const shots = [
     icon="/icons/robotrail.png" name="RoboTrail" lede="명령 블록으로 로봇을 움직이는 퍼즐 앱."
     ios={stores[0].url} play={stores[1].url}
     accent="var(--clay)" tint="var(--clay-soft)"
-    badges={['오프라인 학습·측정', '로그인 없음', '한국어 · 영어', '콘텐츠 무료']}
-    shots={[`${S}/home.png`, `${S}/play.png`, `${S}/learn.png`]}
+    badges={['광고 없음 · 모두 무료', '오프라인 동작', '로그인 없음', '한국어 · 영어']}
+    shots={[`${S}/01-home.jpg`, `${S}/06-play.jpg`, `${S}/02-learn.jpg`]}
   >코드는 아직,<br />사고력은 먼저.</ProductHero>
 
   <!-- CORE LOOP -->
@@ -54,7 +56,7 @@ const shots = [
   <!-- SCREENS -->
   <ProductShots
     title="화면 둘러보기"
-    shots={shots.map((s) => ({ src: `${S}/${s.f}.png`, t: s.t, d: s.d, alt: s.alt }))}
+    shots={shots.map((s) => ({ src: `${S}/${s.f}.jpg`, t: s.t, d: s.d, alt: s.alt }))}
   />
 
   <!-- 3 TRACKS -->
@@ -71,7 +73,7 @@ const shots = [
   <!-- CLOSING NOTE -->
   <section class="wrap edu-closing">
     <ul class="edu-notes">
-      <li>학습·측정은 오프라인으로 즐기고, 데일리 챌린지·게시판만 인터넷을 씁니다. 한국어·영어를 즉시 전환할 수 있습니다.</li>
+      <li>학습·측정·오늘의 한 판 모두 인터넷 없이 풉니다. 한국어·영어를 바로 바꿀 수 있습니다.</li>
       <li>회원가입 없이 시작하며, 진행 기록은 기기에 저장돼 기기를 바꾸거나 앱을 지우면 사라질 수 있습니다.</li>
     </ul>
     <nav class="edu-links" aria-label="문서 및 탐색">

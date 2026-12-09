@@ -2,7 +2,7 @@
 // 앱 화면 모음 — 컴퓨터는 4칸 격자, 휴대폰은 옆으로 넘기기. (2026-12-09 슥터디 틀)
 // shots = [{ src, t: 짧은 이름, d: 한 줄 설명(생략 가능), alt }]
 const { title = '', shots = [] } = Astro.props;
-const cols = Math.min(4, shots.length);
+const cols = shots.length === 6 ? 3 : Math.min(4, shots.length);
 ---
 <section class="wrap ph-shots">
   {title && <h2>{title}</h2>}
@@ -20,12 +20,12 @@ const cols = Math.min(4, shots.length);
   .ph-shots { padding-block: clamp(2.5rem, 5vw, 4rem) 1rem; text-align: center; }
   h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 0 0 1.8rem; word-break: keep-all; }
   .ph-shot-row {
-    display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 240px));
-    justify-content: center;
-    gap: clamp(1.4rem, 3vw, 2.4rem) clamp(1rem, 2.5vw, 2rem);
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: clamp(1.4rem, 3vw, 2.4rem) 2rem;
+    max-width: calc(var(--cols) * 240px + (var(--cols) - 1) * 2rem);
     margin: 0 auto;
   }
-  figure { margin: 0; }
+  figure { margin: 0; width: 240px; }
   .ph-phone {
     display: block; width: 100%; height: auto;
     border: 6px solid #24201b; border-radius: 26px; background: #fff;
@@ -40,7 +40,7 @@ const cols = Math.min(4, shots.length);
     .ph-shot-row {
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
       margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 0.6rem;
-      scrollbar-width: none; justify-content: flex-start;
+      scrollbar-width: none; justify-content: flex-start; flex-wrap: nowrap; max-width: none; gap: 1rem;
     }
     .ph-shot-row::-webkit-scrollbar { display: none; }
     figure { flex: none; width: 58vw; max-width: 240px; scroll-snap-align: center; }
