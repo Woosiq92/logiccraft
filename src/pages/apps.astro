@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { products } from '../data/products.js';
+import StoreButtons from '../components/StoreButtons.astro';
 
 /* 목록 = 스토어(App Store·Google Play)에서 서비스 중인 앱만 (2026-12-02 사용자 지시).
    웹·Mac 도구는 목록에서만 빠지고 /apps/<slug>/ 착지 페이지는 남아 있다. */
@@ -12,9 +13,10 @@ const cats = [
   { label: '취업 시험', items: pick(['psattriage', 'dailyncs', 'matrixiq']) },
   { label: '자격·임용', items: pick(['certnote', 'eduessay', 'imyong-interview']) },
   { label: '사고력', items: pick(['robotrail', 'science-club', 'topbattle', 'sentence-forge', 'knowledgetree']) },
-  { label: '암기·어학', items: pick(['etymo-swipe']) },
   { label: '일상', items: storeApps.filter((p) => p.section === 'daily') },
 ];
+/* 대표 제품 = 슥터디 (2026-12-09 사용자 지시). 목록 묶음에서는 빼서 두 번 나오지 않게 한다. */
+const flag = storeApps.find((p) => p.slug === 'etymo-swipe');
 const stages = [
   { name: 'Wonder', age: '3–6세', verb: '궁금해하기', color: 'var(--st-wonder)', icon: 'wonder', href: '/apps/wonder/' },
   { name: 'Build', age: '6–9세', verb: '만들기', color: 'var(--st-build)', icon: 'build', href: '/apps/build/' },
@@ -34,6 +36,28 @@ const stages = [
     <div class="wrap">
       <p class="eyebrow on-dark">PRODUCTS · 전체 제품</p>
       <h1>서비스 중인 앱</h1>
+    </div>
+  </section>
+
+  <!-- ============ 대표 제품 ============ -->
+  <section class="section" id="flagship">
+    <div class="wrap">
+      <div class="f-card reveal">
+        <div class="f-body">
+          <p class="eyebrow">대표 제품</p>
+          <div class="f-name">
+            <img src={`/icons/${flag.icon}.png`} alt="" width="64" height="64" />
+            <h2>{flag.name}</h2>
+          </div>
+          <p class="f-lede">넘기며 외우는 암기 카드.</p>
+          <p class="f-meta">11과목 · 카드 2만 3천여 장</p>
+          <StoreButtons ios={flag.ios} play={flag.play} />
+          <a class="f-more" href={`/apps/${flag.slug}/`}>소개 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="f-phone" aria-hidden="true">
+          <img src="/screens/etymo-swipe/card.jpg" alt="" width="1200" height="2601" loading="lazy" />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -130,6 +154,17 @@ const stages = [
   .h-step.live .s { background: var(--ink); color: #fff; }
   .h-step:not(.live) { background: rgba(255,255,255,.55); box-shadow: none; border: 2px dashed var(--line); }
   .h-step:not(.live) .dot { opacity: .55; }
+  .f-card { background: #fff; border-radius: var(--radius); border: 1px solid var(--line); display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 64px) 0; overflow: hidden; }
+  .f-body { padding-bottom: clamp(28px, 4vw, 52px); }
+  .f-name { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+  .f-name img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+  .f-name h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.1; }
+  .f-lede { font-size: clamp(19px, 2vw, 23px); font-weight: 700; color: var(--ink); margin: 18px 0 4px; }
+  .f-meta { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0; }
+  .f-more { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--ink); padding: 10px 0; }
+  .f-more:hover { text-decoration: underline; }
+  .f-phone { align-self: end; justify-self: center; width: min(280px, 100%); }
+  .f-phone img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; object-position: top; border: 8px solid #1d1b18; border-bottom: 0; border-radius: 36px 36px 0 0; }
   .a-subh { font-size: 15px; font-weight: 800; color: var(--muted); margin: 0 0 14px; letter-spacing: 0; }
   .a-apps + .a-subh { margin-top: 28px; }
   .a-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -147,6 +182,9 @@ const stages = [
     .h-step .s { margin: 0 0 0 auto; }
     .h-step .verb { display: none; }
     .a-apps { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .f-card { grid-template-columns: 1fr; }
+    .f-phone { width: min(240px, 70%); }
+    .f-phone img { max-height: 320px; }
   }
   @media (max-width: 600px) {
     .a-apps { grid-template-columns: 1fr; gap: 8px; }
