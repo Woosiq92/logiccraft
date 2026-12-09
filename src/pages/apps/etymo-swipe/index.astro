@@ -1,0 +1,237 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
+
+const IOS = 'https://apps.apple.com/kr/app/id6832435104';
+const PLAY = 'https://play.google.com/store/apps/details?id=kr.logiccraft.etymoswipe';
+
+const axes = [
+  {
+    tag: '영단어',
+    title: '어근 조각으로 나눠 봅니다',
+    body: '영단어 4,009개 가운데 어근이 있는 1,384개는 조각으로 나눠 보여 줍니다. transport는 trans(가로질러)와 port(나르다)로 나뉩니다.',
+  },
+  {
+    tag: '일본어',
+    title: '가나부터 JLPT까지',
+    body: 'N5 앞에 가나 단계가 있습니다. 그다음은 JLPT 단어·문형·독해·청해 카드입니다.',
+  },
+  {
+    tag: '육아',
+    title: '문항마다 근거 기관을 적었습니다',
+    body: '육아 카드는 문항마다 내용의 근거가 된 기관을 함께 보여 줍니다.',
+  },
+];
+
+const subjects = ['영단어', '한자어', '일본어', '수학', '과학', '정보', 'AI', '정치', '상식', '국기', '육아'];
+
+const free = ['모든 카드', '일본어 독해·청해', '어근 묶음', '단어 저장', '백업', '퀴즈 하루 10문제', '복습 하루 10장', '단어장 폴더 1개'];
+const plus = ['퀴즈·복습 제한 없음', '단어장 폴더 개수 제한 없음', '저장한 단어 전체 내보내기', '이야기 팩'];
+---
+
+<Layout
+  title="슥터디 - 넘기며 외우는 암기 카드 · 로직크래프트"
+  description="슥터디는 영단어·한자어·일본어·수학·과학·정보·AI·정치·상식·국기·육아 11과목, 카드 2만 3천여 장을 넘기며 외우는 암기 카드 앱입니다. 회원가입과 광고가 없고, 기록은 기기 안에만 저장됩니다."
+>
+  <!-- HERO -->
+  <section class="edu-hero">
+    <div class="wrap edu-hero-inner">
+      <div class="edu-hero-copy">
+        <img class="edu-hero-icon" src="/icons/etymo-swipe.png" alt="슥터디 앱 아이콘" width="88" height="88" loading="eager" />
+        <p class="edu-eyebrow">PRODUCT · 슥터디</p>
+        <h1>넘기며 외우는<br />암기 카드.</h1>
+        <p class="edu-lede">
+          11과목, 카드 2만 3천여 장. 영단어 어근부터 일본어·과학·육아까지.
+        </p>
+        <ul class="edu-badges">
+          <li>광고 없음</li>
+          <li>회원가입 없음</li>
+          <li>기록은 기기 안에만</li>
+        </ul>
+        <StoreButtons ios={IOS} play={PLAY} />
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE AXES -->
+  <section class="wrap edu-areas">
+    <p class="edu-eyebrow">영단어 · 일본어 · 육아</p>
+    <h2>카드 한 장에 하나씩</h2>
+    <div class="sf-axes">
+      {axes.map((a) => (
+        <div class="sf-axis">
+          <p class="sf-axis-tag">{a.tag}</p>
+          <h3>{a.title}</h3>
+          <p>{a.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="wrap edu-areas sf-ranks">
+    <p class="edu-eyebrow">과목</p>
+    <h2>11과목</h2>
+    <div class="sf-rank-row">
+      {subjects.map((s) => <span class="sf-rank">{s}</span>)}
+    </div>
+    <p class="sf-note">정치는 교과서에 나오는 개념만 다룹니다.</p>
+  </section>
+
+  <!-- PLANS -->
+  <section class="wrap edu-areas">
+    <p class="edu-eyebrow">무료 · 심화 이용권</p>
+    <h2>카드는 모두 무료</h2>
+    <div class="sf-axes suk-plans">
+      <div class="sf-axis suk-plan">
+        <p class="sf-axis-tag">무료</p>
+        <h3>결제 없이 쓰는 것</h3>
+        <ul>{free.map((f) => <li>{f}</li>)}</ul>
+      </div>
+      <div class="sf-axis suk-plan">
+        <p class="sf-axis-tag">심화 이용권</p>
+        <h3>한 번 결제, 정기 결제 없음</h3>
+        <ul>{plus.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="wrap edu-closing">
+    <ul class="edu-notes">
+      <li>회원가입이 없습니다. 기록은 기기 안에만 저장됩니다.</li>
+      <li>광고가 없습니다.</li>
+    </ul>
+    <nav class="edu-links" aria-label="문서 및 탐색">
+      <span class="edu-doclinks">
+        <a href="/apps/etymo-swipe/support">고객 지원</a>
+        <a href="/apps/etymo-swipe/terms">이용약관</a>
+        <a href="/apps/etymo-swipe/privacy">개인정보 처리방침</a>
+      </span>
+      <a href="/apps" class="edu-back">← 제품 목록</a>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  /* ---- hero (full-bleed dark, editorial ink) ---- */
+  .edu-hero {
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .edu-hero-inner {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .edu-hero-copy { max-width: 640px; }
+  .edu-hero-icon {
+    width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 1.1rem;
+    display: block; box-shadow: 0 20px 44px -18px rgba(0,0,0,.6);
+  }
+  .edu-eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
+    letter-spacing: 0.08em; color: var(--muted); margin: 0;
+  }
+  .edu-hero-copy h1 {
+    font-size: clamp(2rem, 5.2vw, 3rem); margin: 0.5rem 0 0;
+    line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
+  }
+  .edu-lede { color: var(--muted); margin: 1.1rem auto 0; line-height: 1.8; max-width: 46ch; }
+  .edu-badges {
+    list-style: none; padding: 0; margin: 1.5rem 0 0;
+    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  }
+  .edu-badges li {
+    font-size: 0.82rem; color: var(--ink-soft);
+    background: #fff; border: 1px solid var(--line);
+    padding: 0.34rem 0.72rem; border-radius: 999px;
+  }
+  .edu-soon {
+    margin: 1.4rem 0 0; font-size: 0.86rem; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.01em;
+  }
+
+  /* ---- section headers ---- */
+  .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
+  .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+  .edu-areas h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 1.3rem; }
+
+  /* ---- three axes cards ---- */
+  .sf-axes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem); text-align: left;
+  }
+  .sf-axis {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 1.4rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .sf-axis-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+    letter-spacing: 0.06em; color: #3f7a5f; margin: 0;
+  }
+  .sf-axis h3 { font-size: 1.08rem; margin: 0.45rem 0 0.6rem; line-height: 1.35; }
+  .sf-axis p { color: var(--sub); line-height: 1.75; margin: 0; font-size: 0.94rem; }
+
+  /* ---- ranks ---- */
+  .sf-ranks { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .sf-rank-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 0.5rem 0.7rem;
+  }
+  .sf-rank {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.5rem 1rem;
+    font-size: 0.95rem; font-weight: 600; color: var(--ink-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .sf-arrow { color: #3f7a5f; font-weight: 700; }
+  .sf-note { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin: 1.2rem auto 0; max-width: 54ch; }
+
+  /* ---- plans ---- */
+  .suk-plans { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
+  .suk-plan ul { margin: 0; padding-left: 1.1rem; color: var(--sub); font-size: 0.94rem; line-height: 1.75; }
+
+  /* ---- closing ---- */
+  .edu-closing {
+    padding-block: clamp(2rem, 4vw, 2.6rem) 4rem;
+    max-width: 720px;
+    border-top: 1px solid var(--line);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .edu-notes {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.55rem; max-width: 66ch;
+  }
+  .edu-notes li {
+    position: relative; padding-left: 0.95rem;
+    color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+  }
+  .edu-notes li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 4px; height: 4px; border-radius: 999px; background: var(--line-strong);
+  }
+  .edu-links {
+    margin-top: 1.6rem; padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.6rem 1rem; font-size: 0.9rem;
+  }
+  .edu-doclinks { display: flex; flex-wrap: wrap; align-items: center; }
+  .edu-links a {
+    color: var(--muted); text-decoration: none; white-space: nowrap;
+    transition: color .15s ease;
+  }
+  .edu-links a:hover { color: #3f7a5f; }
+  .edu-doclinks a { padding: 0 0.85rem; border-right: 1px solid var(--line-strong); }
+  .edu-doclinks a:first-child { padding-left: 0; }
+  .edu-doclinks a:last-child { border-right: 0; }
+  .edu-back { margin-left: auto; color: var(--ink-soft); font-weight: 500; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 860px) {
+    .sf-axes, .suk-plans { grid-template-columns: 1fr; }
+  }
+</style>
