@@ -133,17 +133,19 @@ import Layout from '../layouts/Layout.astro';
   </script>
 
   <!-- ============ DATA · 데이터 분석 대회 ============
-       순위·팀 수: 2026-12-04 DACON 최종 리더보드 확인(팀명 레전드상황발생). 최종 결과가 기록 안 된 대회는 넣지 않는다. -->
+       순위·팀 수: 2026-12-04 DACON 최종 리더보드 확인(팀명 레전드상황발생). 최종 결과가 기록 안 된 대회는 넣지 않는다.
+       케글 Biohub: 순위·팀 수·은메달은 2026-12-09 사용자 지시 문구 그대로(공개 리더보드 기록 120/2,879), 글이 없어 대회 페이지로 연결. -->
   <section class="h-sec" style="padding-top:0">
     <div class="wrap">
       <h2 class="d-title reveal">데이터 분석</h2>
       <ul class="d-list">
         {[
+          { h: 'https://www.kaggle.com/competitions/biohub-cell-tracking-during-development', x: true, t: '현미경 영상에서 세포 움직임 따라가기', k: '케글 · Biohub 세포 추적', r: '120위/2,879팀 · 은메달' },
           { h: '/home/blackbox', t: '블랙박스 영상에서 고의 사고 가려내기', k: '데이콘 · 블랙박스 고의사고 분석', r: '319팀 중 41위 · 0.64653' },
           { h: '/home/narajangteo', t: '나라장터 공고에서 법령 위반 찾기', k: '데이콘 · 나라장터 법령위반 모니터링', r: '606팀 중 74위 · 0.72825' },
           { h: '/home/deepvoice', t: 'AI로 만든 가짜 목소리 가려내기', k: '데이콘 · 딥보이스 탐지', r: '480팀 중 140위 · 0.78626' },
         ].map((d) => (
-          <li><a class="d-row reveal" href={d.h}>
+          <li><a class="d-row reveal" href={d.h} {...(d.x ? { target: '_blank', rel: 'noopener' } : {})}>
             <span class="d-k">{d.k}</span>
             <h3>{d.t}</h3>
             <span class="d-r">{d.r} <span class="arr">→</span></span>
