@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Roots: learn Korean words through hanja</title>
+<meta name="description" content="50 hanja roots that unlock everyday Korean words. Free sample cards in English and Vietnamese.">
+<meta property="og:title" content="Korean Roots: learn Korean words through hanja">
+<meta property="og:description" content="50 hanja roots that unlock everyday Korean words. Free sample cards in English and Vietnamese.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#173a8a;--deep:#0f275f;--red:#e5402f;--yel:#f4c430;--bg:light-dark(#ffffff,#0d1426);--ink:light-dark(#111a2e,#eef2fb);--soft:light-dark(#5b6478,#a9b3c9);--card:light-dark(#f2f5fb,#16203a);--line:light-dark(#dbe2ef,#26324f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.hz{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-weight:900}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-weight:800;font-size:18px;text-decoration:none}
+.brand span{color:var(--yel)}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.lang button{font:600 14px/1 inherit;font-family:inherit;color:#fff;background:none;border:0;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-.01em}
+.lead{font-size:17px;max-width:34em;color:#dfe6f7;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:var(--yel);color:#1a1a1a}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.demo{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--deep);border-radius:24px;padding:28px}
+.demo .big{font-size:clamp(96px,14vw,150px);line-height:1;color:#fff}
+.demo .snd{font-size:15px;color:#c9d4f0;margin-top:6px;text-align:center}
+.demo ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.demo li{background:rgba(255,255,255,.08);border-left:4px solid var(--yel);border-radius:10px;padding:10px 14px}
+.demo li b{font-size:20px;margin-right:8px}
+.demo li i{font-style:normal;color:#c9d4f0;font-size:14px}
+.demo li .hz{font-weight:600;color:#fff;margin-right:8px}
+.demo li .hz em{font-style:normal;color:var(--yel)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;color:#dfe6f7;font-size:14px}
+.stats b{display:block;font-size:30px;color:#fff;line-height:1.1}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px}
+.sub{color:var(--soft);margin:0 0 24px;max-width:46em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:600 14px/1 inherit;font-family:inherit;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.root{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:18px 10px 14px;cursor:pointer;color:var(--ink);font-family:inherit;text-align:center}
+.root:hover{border-color:var(--line)}
+.root[aria-expanded=true]{border-color:var(--blue);background:var(--bg)}
+.root .hz{font-size:54px;line-height:1.1}
+.root .s{font-weight:700}
+.root .s small{font-weight:400;color:var(--soft);margin-left:4px}
+.root .m{font-size:14px;color:var(--soft)}
+.panel{grid-column:1/-1;background:var(--bg);border:2px solid var(--blue);border-radius:18px;padding:20px;display:grid;gap:12px}
+.panel h3{margin:0;font-size:18px}
+.word{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.word .k{font-size:24px;font-weight:800}
+.word .k .hz{font-size:18px;font-weight:600;margin-left:8px;color:var(--soft)}
+.word .k .hz em{font-style:normal;color:var(--red)}
+.word .g{font-size:16px}
+.word .v{grid-column:2;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;margin-right:8px;vertical-align:1px}
+.tag.s{background:#d9f2e3;color:#145a32}.tag.c{background:#fdf0c4;color:#6b4e00}.tag.f{background:#fde0dc;color:#9b1c0f}
+.join{background:var(--deep);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.join p{color:#dfe6f7}
+form{display:grid;gap:12px;background:rgba(255,255,255,.06);border-radius:18px;padding:22px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select{font:16px inherit;font-family:inherit;min-height:48px;border-radius:10px;border:1px solid #3a4c7f;background:#0b1d49;color:#fff;padding:0 12px}
+.msg{min-height:1.5em;margin:0;font-weight:600}
+.fine{font-size:13px;color:#a9b6d8}
+footer{padding:28px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:820px){.hero .wrap,.join .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-top:36px;gap:28px}}
+@media(max-width:480px){.demo{grid-template-columns:minmax(0,1fr);text-align:left}.demo .big{text-align:center}.word{grid-template-columns:minmax(0,1fr)}.word .v{grid-column:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top">Korean <span>Roots</span></a>
+ <div class="lang" role="group" aria-label="Language">
+  <button type="button" id="l-en" aria-pressed="true">English</button>
+  <button type="button" id="l-vi" aria-pressed="false">Tiếng Việt</button>
+ </div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <div>
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="cta">
+   <a class="btn main" href="#join" data-t="cta1"></a>
+   <a class="btn ghost" href="#roots" data-t="cta2"></a>
+  </div>
+  <div class="stats">
+   <div><b>50</b><span data-t="st1"></span></div>
+   <div><b>150</b><span data-t="st2"></span></div>
+   <div id="st3"></div>
+  </div>
+ </div>
+ <div class="demo" aria-hidden="true">
+  <div><div class="big hz">學</div><div class="snd" id="demo-snd"></div></div>
+  <ul id="demo-list"></ul>
+ </div>
+</div></div>
+
+<section id="roots"><div class="wrap">
+ <h2 data-t="h2"></h2>
+ <p class="sub" data-t="sub"></p>
+ <div class="bar" id="filters" hidden></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="join" id="join"><div class="wrap">
+ <div>
+  <h2 data-t="jh"></h2>
+  <p data-t="jp"></p>
+ </div>
+ <form id="form" novalidate>
+  <label><span data-t="fe"></span><input id="email" type="email" autocomplete="email" required></label>
+  <label><span data-t="fl"></span>
+   <select id="level">
+    <option value="beginner" data-t="o1"></option>
+    <option value="intermediate" data-t="o2" selected></option>
+    <option value="advanced" data-t="o3"></option>
+    <option value="topik" data-t="o4"></option>
+   </select>
+  </label>
+  <button class="btn main" type="submit" data-t="fb"></button>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="fine" data-t="fine"></p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>© 2026 LogicCraft</span>
+ <a href="https://logiccraft.co.kr/">logiccraft.co.kr</a>
+</div></footer>
+
+<script src="roots.js"></script>
+<script>
+{
+const API = "https://script.google.com/macros/s/AKfycbzxzeZNfmVfPwOH3hzZQ39pYrolNmtehm3eCsz72ojTKWrcgRz1_BuoGXc8EP_Rc-JmBA/exec";
+const T = {
+ en: {
+  h1: "Learn one hanja. Read a family of Korean words.",
+  lead: "More than half of the words in the standard Korean dictionary come from Chinese characters. Learn the root 學 (hak, study) once, and 학생, 대학 and 과학 stop being three separate words to memorize.",
+  cta1: "Join the waitlist", cta2: "Browse 50 roots",
+  st1: "roots", st2: "everyday words",
+  h2: "50 roots, free to try",
+  sub: "Tap a character to see the words it builds. The root is marked in each word.",
+  jh: "Want the full app?",
+  jp: "We're building a swipe-card app for intermediate learners and TOPIK II: hundreds of roots, the words they build, and quick review. Leave your email and we'll write once when it launches.",
+  fe: "Email", fl: "Your Korean level",
+  o1: "Beginner", o2: "Intermediate", o3: "Advanced", o4: "Preparing for TOPIK",
+  fb: "Notify me", fine: "One email at launch. No spam, and we never share your address.",
+  ok: "You're on the list. Thanks.", bad: "Please check your email address.", err: "Something went wrong. Please try again.",
+  root: "Root", words: "Words with"
+ },
+ vi: {
+  h1: "Học một chữ Hán. Hiểu cả loạt từ tiếng Hàn.",
+  lead: "Rất nhiều từ tiếng Hàn có gốc Hán, giống như từ Hán Việt. Biết 學 đọc là \"học\" thì 학생 (học sinh), 대학 (đại học), 과학 (khoa học) là gần như đoán ngay được nghĩa.",
+  cta1: "Đăng ký nhận tin", cta2: "Xem 50 chữ gốc",
+  st1: "chữ gốc", st2: "từ thông dụng",
+  st3: "từ dễ nhầm: âm Hán Việt giống mà nghĩa khác",
+  h2: "50 chữ gốc, dùng thử miễn phí",
+  sub: "Chạm vào một chữ để xem các từ tiếng Hàn và âm Hán Việt. Chú ý những từ dễ nhầm: 방문 (訪問) có âm Hán Việt là \"phỏng vấn\" nhưng nghĩa là \"thăm, đến thăm\".",
+  jh: "Bạn muốn dùng bản đầy đủ?",
+  jp: "Chúng tôi đang làm ứng dụng flashcard cho người học trình độ trung cấp và ôn TOPIK II: hàng trăm chữ gốc, các từ ghép từ chúng và chế độ ôn tập nhanh. Để lại email, chúng tôi sẽ chỉ báo một lần khi ứng dụng ra mắt.",
+  fe: "Email", fl: "Trình độ tiếng Hàn",
+  o1: "Mới bắt đầu", o2: "Trung cấp", o3: "Cao cấp", o4: "Đang ôn thi TOPIK",
+  fb: "Báo cho tôi", fine: "Chỉ một email khi ra mắt. Không spam, không chia sẻ email của bạn cho bên khác.",
+  ok: "Đăng ký thành công. Cảm ơn bạn!", bad: "Vui lòng kiểm tra lại email.", err: "Có lỗi xảy ra. Vui lòng thử lại.",
+  root: "Chữ gốc", words: "Từ chứa chữ",
+  fa: "Tất cả", fs: "Giống tiếng Việt", ff: "Từ dễ nhầm",
+  ms: "Giống tiếng Việt", mc: "Gần giống", mf: "Dễ nhầm"
+ }
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R = window.ROOTS || [];
+const nF = R.reduce((a, r) => a + r.w.filter(w => w.m === "f").length, 0);
+let lang = "en", open = -1, filter = "all", opened = 0;
+try { const s = localStorage.getItem("kroots-lang"); if (s === "vi" || s === "en") lang = s; else if ((navigator.language || "").startsWith("vi")) lang = "vi"; } catch (e) {}
+const ref = (new URLSearchParams(location.search).get("ref") || document.referrer || "").slice(0, 200);
+const mark = (h, root) => [...h].map(c => c === root ? "<em>" + esc(c) + "</em>" : esc(c)).join("");
+
+function send(data) {
+ return fetch(API, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+}
+
+function wordRow(w, r) {
+ const t = T[lang];
+ const vi = lang === "vi"
+  ? `<div class="v"><span class="tag ${w.m}">${esc(t["m" + w.m])}</span>Hán Việt: <b>${esc(w.hv)}</b></div>` : "";
+ return `<div class="word"><div class="k">${esc(w.k)}<span class="hz">${mark(w.h, r.h)}</span></div><div class="g">${esc(lang === "vi" ? w.vi : w.en)}</div>${vi}</div>`;
+}
+
+function visible(r) {
+ if (lang !== "vi" || filter === "all") return true;
+ return r.w.some(w => w.m === filter);
+}
+
+function render() {
+ const t = T[lang];
+ document.documentElement.lang = lang;
+ document.querySelectorAll("[data-t]").forEach(el => { const k = el.dataset.t; if (t[k] != null) el.textContent = t[k]; });
+ document.getElementById("st3").innerHTML = lang === "vi" ? `<b>${nF}</b><span>${esc(t.st3)}</span>` : "";
+ document.getElementById("l-en").setAttribute("aria-pressed", lang === "en");
+ document.getElementById("l-vi").setAttribute("aria-pressed", lang === "vi");
+ const r0 = R[0];
+ document.getElementById("demo-snd").textContent = lang === "vi" ? r0.ko + " · " + r0.hv : r0.ko + " · " + r0.en;
+ document.getElementById("demo-list").innerHTML = r0.w.map(w =>
+  `<li><b>${esc(w.k)}</b><span class="hz">${mark(w.h, r0.h)}</span><i>${esc(lang === "vi" ? w.hv : w.en)}</i></li>`).join("");
+ const fb = document.getElementById("filters");
+ fb.hidden = lang !== "vi";
+ if (lang === "vi") fb.innerHTML = [["all", t.fa], ["s", t.fs], ["f", t.ff]].map(([k, l]) =>
+  `<button type="button" class="chip" data-f="${k}" aria-pressed="${filter === k}">${esc(l)}</button>`).join("");
+ const cards = [];
+ R.forEach((r, i) => {
+  if (!visible(r)) return;
+  const meta = lang === "vi" ? `<span class="s">${esc(r.ko)}<small>${esc(r.hv)}</small></span><span class="m">${esc(r.vi)}</span>`
+   : `<span class="s">${esc(r.ko)}</span><span class="m">${esc(r.en)}</span>`;
+  cards.push(`<button type="button" class="root" data-i="${i}" aria-expanded="${open === i}"><span class="hz">${esc(r.h)}</span>${meta}</button>`);
+  if (open === i) {
+   const ws = lang === "vi" && filter !== "all" ? r.w.filter(w => w.m === filter) : r.w;
+   cards.push(`<div class="panel"><h3>${esc(t.words)} ${esc(r.h)} (${esc(r.ko)}${lang === "vi" ? " · " + esc(r.hv) : ""})</h3>${ws.map(w => wordRow(w, r)).join("")}</div>`);
+  }
+ });
+ document.getElementById("grid").innerHTML = cards.join("");
+}
+
+function placePanel() {
+ // Move the open panel to the end of the card's row so the grid stays tidy.
+ const grid = document.getElementById("grid"), panel = grid.querySelector(".panel"), card = grid.querySelector('.root[aria-expanded="true"]');
+ if (!panel || !card) return;
+ const top = card.offsetTop; let last = card, n = card.nextElementSibling;
+ while (n) { if (n.classList.contains("root")) { if (n.offsetTop !== top) break; last = n; } n = n.nextElementSibling; }
+ last.after(panel);
+}
+
+document.getElementById("grid").addEventListener("click", e => {
+ const b = e.target.closest(".root"); if (!b) return;
+ const i = +b.dataset.i;
+ if (open !== i) opened++;
+ open = open === i ? -1 : i;
+ render(); placePanel();
+ const c = document.querySelector('.root[aria-expanded="true"]'); if (c) c.focus({ preventScroll: true });
+});
+document.getElementById("filters").addEventListener("click", e => {
+ const b = e.target.closest(".chip"); if (!b) return;
+ filter = b.dataset.f; open = -1; render();
+});
+function setLang(l) { lang = l; filter = "all"; try { localStorage.setItem("kroots-lang", l); } catch (e) {} render(); placePanel(); }
+document.getElementById("l-en").addEventListener("click", () => setLang("en"));
+document.getElementById("l-vi").addEventListener("click", () => setLang("vi"));
+addEventListener("resize", placePanel);
+
+document.getElementById("form").addEventListener("submit", async e => {
+ e.preventDefault();
+ const t = T[lang], msg = document.getElementById("msg"), email = document.getElementById("email").value.trim();
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = t.bad; return; }
+ const btn = e.target.querySelector("button"); btn.disabled = true;
+ try {
+  await send({ t: "signup", email, level: document.getElementById("level").value, lang, ref, opened: String(opened) });
+  msg.textContent = t.ok; e.target.reset();
+ } catch (err) { msg.textContent = t.err; }
+ btn.disabled = false;
+});
+
+render();
+try { if (!sessionStorage.getItem("kroots-v")) { sessionStorage.setItem("kroots-v", "1"); send({ t: "visit", lang, ref }).catch(() => {}); } } catch (e) {}
+}
+</script>
+</body>
+</html>
