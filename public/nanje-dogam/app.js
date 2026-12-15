@@ -606,8 +606,9 @@
     document.getElementById('screen-title').textContent = title;
     // 웹에서는 탭 제목이 곧 위치 표시이자 공유 시 미리보기 제목이 된다
     document.title = (r.view === 'today' ? '난제도감 — 아직 풀리지 않은 수학 난제' : title + ' · 난제도감');
+    var keep = r.view === 'p' && here === was ? window.scrollY : 0;   // 같은 문제 안에서 노트 탭·관심 표시를 누르면 보던 자리 그대로
     document.getElementById('app').innerHTML = body;
-    window.scrollTo(0, r.view === 'g' && was.charAt(0) === 'p' ? listPos[here] || 0 : 0);
+    window.scrollTo(0, r.view === 'g' && was.charAt(0) === 'p' ? listPos[here] || 0 : keep);
     was = here;
 
     var back = document.getElementById('back');
