@@ -9,11 +9,14 @@
   var EMBED = /[?&]in=app\b/.test(location.search);
   if (EMBED) document.documentElement.classList.add('embed');
   var P = window.PROBLEMS, M = window.META, IDX = window.INDEX_CORPUS;
-  var state = load();
-  if (!state.read) state.read = {};
-  if (!state.fav) state.fav = {};
-  if (!state.notes) state.notes = {};
-  if (!state.filter) state.filter = { field: '', status: '', entry: '', q: '' };
+  var state = fill(load());
+  function fill(s) {
+    if (!s.read) s.read = {};
+    if (!s.fav) s.fav = {};
+    if (!s.notes) s.notes = {};
+    if (!s.filter) s.filter = { field: '', status: '', entry: '', q: '' };
+    return s;
+  }
 
   function load() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
@@ -22,7 +25,19 @@
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
     catch (e) { console.warn('save 실패(용량?):', e.message); }
+    toHost({ nanje: 'save', data: JSON.stringify(state) });
   }
+  // 슥터디 안에서는 기록을 슥터디가 보관한다. iOS 는 앱 안에 끼운 다른 사이트의 localStorage·IndexedDB 를 앱을 끄면 지운다.
+  // 'ready' 를 보내면 슥터디가 보관하던 것을 'state' 로 준다. 받기 전에는 보내지 않는다(빈 기록으로 덮지 않게)
+  var host = '';
+  function toHost(m) { if (host) window.parent.postMessage(m, host); }
+  if (EMBED) window.addEventListener('message', function (e) {
+    if (host || e.source !== window.parent || !/^(capacitor|https?):\/\/localhost(:\d+)?$/.test(e.origin) || !e.data || e.data.nanje !== 'state') return;
+    host = e.origin;
+    try { if (e.data.data) state = fill(JSON.parse(e.data.data)); } catch (er) { console.warn('기록 읽기 실패:', er.message); }
+    window.Pad.useHost(toHost, e.data.ink || {});
+    render();
+  });
 
   // ︎ = 텍스트 표현 선택자. 없으면 iOS 가 ☀·✎·☺ 를 컬러 이모지로 바꿔 버려서
   // 탭바만 원색으로 튄다(크롬에서는 재현되지 않아 시뮬레이터에서야 보였다).

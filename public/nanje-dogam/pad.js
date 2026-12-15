@@ -36,6 +36,8 @@
       });
     });
   }
+  var toHost = function () {};   // 슥터디 안이면 app.js 가 useHost 로 바꾼다
+  function useHost(fn, ink) { toHost = fn; Object.keys(ink).forEach(function (id) { inkCache[id] = ink[id]; }); }
   var inkCache = {};   // pid → 획 배열. render() 가 화면을 통째로 다시 그려도 깜빡이지 않게.
   function inkGet(pid) {
     if (inkCache[pid]) return Promise.resolve(inkCache[pid]);
@@ -45,6 +47,7 @@
   }
   function inkPut(pid, strokes) {
     inkCache[pid] = strokes;
+    toHost({ nanje: 'ink', id: pid, data: strokes });
     return idb('readwrite', function (s) { s.put(strokes, pid); })
       .catch(function (e) { console.warn('손글씨 저장 실패:', e && e.message); });
   }
@@ -371,8 +374,9 @@
 
   function clearAll() {
     inkCache = {};
+    toHost({ nanje: 'inkclear' });
     return idb('readwrite', function (s) { s.clear(); }).catch(function () {});
   }
 
-  window.Pad = { section: section, bind: bind, clearAll: clearAll, CALC: CALC };
+  window.Pad = { section: section, bind: bind, clearAll: clearAll, useHost: useHost, CALC: CALC };
 })();
