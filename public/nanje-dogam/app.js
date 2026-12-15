@@ -89,14 +89,15 @@
   function screenToday() {
     var p = todayPick();
     var f = M.fields[p.field];
-    var recent = P.filter(function (x) { return x.status === 'disputed'; });
+    var recent = P.filter(function (x) { return x.status === 'disputed'; })
+      .sort(function (a, b) { return (b.claimed || '').localeCompare(a.claimed || ''); }); // claimed = 최근 주장 공개일
     var h = '';
 
     h += '<section class="hero" style="--c:' + f.color + '">'
       + '<div class="hero-label">오늘의 난제</div>'
       + '<h2>' + esc(p.ko) + '</h2>'
       + '<p class="hero-one">' + esc(p.oneline) + '</p>'
-      + '<div class="hero-meta">' + yearText(p.posed) + ' 제기 · ' + ageOf(p) + '년째 미해결</div>'
+      + '<div class="hero-meta">' + yearText(p.posed) + ' 제기 · ' + (p.status === 'disputed' ? '해결 주장 검증 중' : ageOf(p) + '년째 미해결') + '</div>'
       + '<a class="btn" href="#/p/' + p.id + '">펼쳐 보기</a>'
       // 넓은 화면에서 히어로 오른쪽이 비어 보인다. 분야 기호를 워터마크로 깔아 채운다(장식 전용).
       + '<span class="hero-glyph" aria-hidden="true">' + f.icon + '</span>'
@@ -114,7 +115,8 @@
     if (recent.length) {
       h += '<h2 class="sec">검증이 진행 중인 주장</h2>'
         + '<p class="note">해결됐다는 발표가 나왔지만 학계 확인이 끝나지 않은 문제입니다. 결론이 뒤집힌 전례가 많아 따로 모아둡니다.</p>';
-      h += cards(recent);
+      h += cards(recent.slice(0, 5));
+      if (recent.length > 5) h += '<p><a class="btn ghost" id="alldisp" href="#/dex">' + recent.length + '편 모두 보기</a></p>';
     }
 
     h += '<h2 class="sec">가장 오래 버티는 중</h2><div class="rankwrap">';
@@ -134,6 +136,7 @@
       if (fl.field && p.field !== fl.field) return false;
       if (fl.status === 'open' && !isOpen(p)) return false;
       if (fl.status === 'solved' && isOpen(p)) return false;
+      if (fl.status === 'disputed' && p.status !== 'disputed') return false;
       if (fl.entry && p.entry > +fl.entry) return false;
       if (fl.q) {
         var q = fl.q.toLowerCase();
@@ -152,6 +155,7 @@
     h += '<div class="chiprow">'
       + '<button class="fchip' + (fl.status || fl.entry ? '' : ' on') + '" data-s="">상태 전체</button>'
       + '<button class="fchip' + (fl.status === 'open' ? ' on' : '') + '" data-s="open">미해결</button>'
+      + '<button class="fchip' + (fl.status === 'disputed' ? ' on' : '') + '" data-s="disputed">검증 중</button>'
       + '<button class="fchip' + (fl.status === 'solved' ? ' on' : '') + '" data-s="solved">해결됨</button>'
       + '<button class="fchip' + (fl.entry === '2' ? ' on' : '') + '" data-e="2">진술이 쉬운 것만</button>'
       + '</div></div>';
@@ -162,7 +166,7 @@
     // 색인 코퍼스 — 정독 코퍼스와 층을 시각적으로 분리
     var ilist = IDX.filter(function (x) {
       if (fl.field && x.field !== fl.field) return false;
-      if (fl.status === 'solved' || fl.entry) return false;
+      if (fl.status === 'solved' || fl.status === 'disputed' || fl.entry) return false;
       if (fl.q && (x.ko + ' ' + x.en).toLowerCase().indexOf(fl.q.toLowerCase()) < 0) return false;
       return true;
     });
@@ -176,6 +180,12 @@
         }).join('') + '</div>';
     }
     return h;
+  }
+
+  // '모두 보기'는 다른 필터를 풀고 검증 중만 켠 도감으로 보낸다
+  function bindToday() {
+    var a = document.getElementById('alldisp');
+    if (a) a.addEventListener('click', function () { state.filter = { field: '', status: 'disputed', entry: '', q: '' }; save(); });
   }
 
   function bindDex() {
@@ -209,6 +219,8 @@
     equiv:       { pre: '사실상 같은 문제', arrow: '=' },
     related:     { pre: '관련', arrow: '·' },
   };
+
+  var SUBLABEL = { solved: '풀림', open: '미해결', disputed: '검증 중' };
 
   function screenProblem(id) {
     var p = byId(id);
@@ -256,6 +268,24 @@
     h += '</div>';
 
     h += '<h3 class="dsec">왜 어려운가</h3><div class="layer">' + esc(p.whyHard) + '</div>';
+
+    /* 이 난제 안에 든 더 작은 문제들. 풀린 것과 남은 것을 나란히 둔다.
+       개수 비율(3개 중 2개 풀림)은 보여 주지 않는다. 연표 아래 진행률을 뺀 것과 같은 이유다. */
+    if (p.sub && p.sub.length) {
+      h += '<h3 class="dsec">안에 든 작은 문제</h3><ul class="subs">';
+      p.sub.forEach(function (x) {
+        var tag = SUBLABEL[x.s] || x.s;
+        h += '<li class="subq s-' + x.s + '"><span class="subst">' + tag
+          + (x.y ? ' · ' + yearText(x.y) : '') + (x.who ? ' · ' + esc(x.who) : '') + '</span>'
+          + '<p>' + esc(x.q) + '</p>'
+          + (x.note ? '<em>' + esc(x.note) + '</em>' : '')
+          + (x.src ? '<a href="' + esc(x.src) + '" target="_blank" rel="noopener">출처</a>' : '')
+          + '</li>';
+      });
+      h += '</ul>';
+    }
+
+    h += window.Pad.section(p, state);
     h += '</div><aside class="drail">';
 
     if (p.timeline && p.timeline.length) {
@@ -302,6 +332,7 @@
       if (state.fav[id]) delete state.fav[id]; else state.fav[id] = 1;
       save(); render();
     });
+    window.Pad.bind(byId(id), state, save, render);
   }
 
   // ── 화면: 컬렉션 ──
@@ -452,6 +483,7 @@
     if (r) r.addEventListener('click', function () {
       if (r.getAttribute('data-armed')) {
         state = { read: {}, fav: {}, notes: {}, filter: { field: '', status: '', entry: '', q: '' } };
+        window.Pad.clearAll();   // 손글씨 획은 IndexedDB 에 따로 있다
         save(); location.hash = '#/today'; render();
       } else {
         r.setAttribute('data-armed', '1');
@@ -531,6 +563,7 @@
     }).join('');
     document.getElementById('sidebar').innerHTML = sidebar(activeTab);
 
+    if (r.view === 'today') bindToday();
     if (r.view === 'dex') bindDex();
     if (r.view === 'p') bindProblem(r.arg);
     if (r.view === 'lesson') bindLesson();
