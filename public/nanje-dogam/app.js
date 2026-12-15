@@ -1,10 +1,13 @@
 /* 난제도감 — 화면 로직 (zero-build 바닐라).
- * 라우팅: location.hash. #/today #/dex #/map #/lesson #/me #/p/<id> #/c/<collection>
+ * 라우팅: location.hash. #/today #/dex #/map #/lesson #/me #/p/<id> #/c/<collection> #/g/<solved|disputed|open>
+ * 주소에 ?in=app 이 붙으면 다른 앱(슥터디 수학)의 화면 안이다. 탭바·상단바를 감추고 뒤로 가기는 그 앱이 맡는다.
  */
 (function () {
   'use strict';
 
   var STORE_KEY = 'nanje-dogam/state';
+  var EMBED = /[?&]in=app\b/.test(location.search);
+  if (EMBED) document.documentElement.classList.add('embed');
   var P = window.PROBLEMS, M = window.META, IDX = window.INDEX_CORPUS;
   var state = load();
   if (!state.read) state.read = {};
@@ -69,6 +72,17 @@
     var f = M.fields[p.field];
     return '<span class="chip fld" style="--c:' + f.color + '">' + f.icon + ' ' + esc(f.label) + '</span>';
   }
+  // 세 갈래(#/g/). 연속체 가설은 '답을 정할 수 없음'까지 증명돼 끝난 문제라 풀린 쪽에 둔다.
+  var GROUPS = [
+    { id: 'solved', label: '풀린 문제', has: function (p) { return p.status === 'solved' || p.status === 'independent'; },
+      sort: function (a, b) { return (a.status === 'independent') - (b.status === 'independent') || a.entry - b.entry; } },
+    { id: 'disputed', label: '검증 중', has: function (p) { return p.status === 'disputed'; }, sort: byClaimed },
+    { id: 'open', label: '안 풀린 문제', has: function (p) { return p.status === 'open' || p.status === 'partial'; },
+      sort: function (a, b) { return a.entry - b.entry; } },
+  ];
+  function groupList(g) { return P.filter(g.has).sort(g.sort); }
+  function byClaimed(a, b) { return (b.claimed || '').localeCompare(a.claimed || ''); } // claimed = 최근 주장 공개일
+
   function cards(list) { return '<div class="cardgrid">' + list.map(card).join('') + '</div>'; }
 
   function card(p) {
@@ -78,6 +92,7 @@
       + '<div class="pcard-top"><span class="pglyph">' + f.icon + '</span>' + statusChip(p) + readMark + '</div>'
       + '<h3>' + esc(p.ko) + '</h3>'
       + '<p>' + esc(p.oneline) + '</p>'
+      + (p.status === 'solved' ? '<p class="pcard-who">' + esc(p.solvedBy) + '</p>' : p.status === 'independent' ? '<p class="pcard-who">답을 정할 수 없음이 증명됨</p>' : '')
       // 해결된 문제는 제기 연도만 보여주면 "얼마나 버텼나"가 안 보인다. 목록에서 바로 읽히게 둘 다 적는다.
       + '<div class="pcard-foot">' + esc(f.label) + ' · ' + yearText(p.posed) + ' 제기'
       + (p.status === 'solved' && p.solved ? ' → ' + p.solved + '년 해결 <em>' + ageOf(p) + '년</em>' : '')
@@ -90,7 +105,7 @@
     var p = todayPick();
     var f = M.fields[p.field];
     var recent = P.filter(function (x) { return x.status === 'disputed'; })
-      .sort(function (a, b) { return (b.claimed || '').localeCompare(a.claimed || ''); }); // claimed = 최근 주장 공개일
+      .sort(byClaimed);
     var h = '';
 
     h += '<section class="hero" style="--c:' + f.color + '">'
@@ -102,6 +117,14 @@
       // 넓은 화면에서 히어로 오른쪽이 비어 보인다. 분야 기호를 워터마크로 깔아 채운다(장식 전용).
       + '<span class="hero-glyph" aria-hidden="true">' + f.icon + '</span>'
       + '</section>';
+
+    var solved = P.filter(function (x) { return x.status === 'solved'; }), w = solved[daySeed() % solved.length];
+    h += '<h2 class="sec">이렇게 풀렸다</h2>'
+      + '<section class="solvedbox" style="--c:' + M.fields[w.field].color + '">'
+      + '<a href="#/p/' + w.id + '"><h3>' + esc(w.ko) + '</h3><p class="sb-one">' + esc(w.oneline) + '</p>'
+      + '<p>' + esc(w.how) + '</p>'
+      + '<div class="pcard-foot">' + yearText(w.posed) + ' 제기 → ' + w.solved + '년 해결 · ' + esc(w.solvedBy) + '</div></a>'
+      + '</section><p><a class="btn ghost" href="#/g/solved">풀린 문제 모두 보기</a></p>';
 
     h += '<h2 class="sec">컬렉션</h2><div class="colgrid">';
     M.collections.forEach(function (c) {
@@ -267,6 +290,8 @@
     });
     h += '</div>';
 
+    if (p.how) h += '<h3 class="dsec">' + (p.status === 'solved' ? '어떻게 풀렸나' : '어떻게 결론이 났나') + '</h3><div class="layer">' + esc(p.how) + '</div>';
+
     h += '<h3 class="dsec">왜 어려운가</h3><div class="layer">' + esc(p.whyHard) + '</div>';
 
     /* 이 난제 안에 든 더 작은 문제들. 풀린 것과 남은 것을 나란히 둔다.
@@ -333,6 +358,21 @@
       save(); render();
     });
     window.Pad.bind(byId(id), state, save, render);
+  }
+
+  // ── 화면: 세 갈래 ──
+  function groupOf(id) { return GROUPS.filter(function (g) { return g.id === id; })[0] || GROUPS[0]; }
+  function screenGroup(id) {
+    var cur = groupOf(id);
+    return '<nav class="seg gseg">' + GROUPS.map(function (g) {
+      return '<button data-g="' + g.id + '"' + (g === cur ? ' class="on" aria-current="true"' : '') + '>' + g.label + ' <small>' + P.filter(g.has).length + '</small></button>';
+    }).join('') + '</nav>' + cards(groupList(cur));
+  }
+  function bindGroup() {
+    document.querySelectorAll('.gseg button').forEach(function (b) {
+      // 갈래 바꾸기는 뒤로 가기에 쌓지 않는다
+      b.addEventListener('click', function () { location.replace('#/g/' + b.getAttribute('data-g')); });
+    });
   }
 
   // ── 화면: 컬렉션 ──
@@ -527,17 +567,20 @@
       M.collections.forEach(function (x) { if (x.id === r.arg) c = x; });
       return c ? c.label : '컬렉션';
     }
+    if (r.view === 'g') return groupOf(r.arg).label;
     if (r.view === 'today') return '난제도감';
     var t = null;
     TABS.forEach(function (x) { if (x.id === r.view) t = x; });
     return t ? t.label : '난제도감';
   }
 
+  var listPos = {}, was = ''; // 갈래 목록에서 문제를 보고 돌아오면 보던 줄로
   function render() {
-    var r = route();
+    var r = route(), here = r.view + '/' + r.arg;
     var body;
     if (r.view === 'p') body = screenProblem(r.arg);
     else if (r.view === 'c') body = screenCollection(r.arg);
+    else if (r.view === 'g') body = screenGroup(r.arg);
     else if (r.view === 'dex') body = screenDex();
     else if (r.view === 'map') body = screenMap();
     else if (r.view === 'lesson') body = screenLesson();
@@ -549,10 +592,11 @@
     // 웹에서는 탭 제목이 곧 위치 표시이자 공유 시 미리보기 제목이 된다
     document.title = (r.view === 'today' ? '난제도감 — 아직 풀리지 않은 수학 난제' : title + ' · 난제도감');
     document.getElementById('app').innerHTML = body;
-    window.scrollTo(0, 0);
+    window.scrollTo(0, r.view === 'g' && was.charAt(0) === 'p' ? listPos[here] || 0 : 0);
+    was = here;
 
     var back = document.getElementById('back');
-    var deep = (r.view === 'p' || r.view === 'c');
+    var deep = (r.view === 'p' || r.view === 'c' || r.view === 'g');
     back.hidden = !deep;
     back.onclick = function () { history.back(); };
 
@@ -564,6 +608,7 @@
     document.getElementById('sidebar').innerHTML = sidebar(activeTab);
 
     if (r.view === 'today') bindToday();
+    if (r.view === 'g') bindGroup();
     if (r.view === 'dex') bindDex();
     if (r.view === 'p') bindProblem(r.arg);
     if (r.view === 'lesson') bindLesson();
@@ -579,6 +624,7 @@
   }
 
   window.addEventListener('hashchange', render);
+  window.addEventListener('scroll', function () { if (was.charAt(0) === 'g' && location.hash === '#/' + was) listPos[was] = window.scrollY; }, { passive: true });
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -587,4 +633,5 @@
   }
 
   render();
+  if (EMBED && window.parent !== window) window.parent.postMessage({ nanje: 'ready' }, '*'); // 감싼 앱이 '불러오는 중'을 걷는다
 })();
