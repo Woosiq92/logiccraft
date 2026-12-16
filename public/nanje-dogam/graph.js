@@ -47,7 +47,7 @@ window.NanjeGraph = (function () {
       return {
         id: p.id, p: p, deg: deg[p.id],
         x: Math.cos(a) * 120, y: Math.sin(a) * 120, vx: 0, vy: 0,
-        r: 7 + Math.min(deg[p.id], 5) * 1.6,
+        r: (7 + Math.min(deg[p.id], 5) * 1.6) * (arr.length > 60 && document.documentElement.classList.contains('mob') ? .5 : 1),
       };
     });
     var index = {};
@@ -110,7 +110,10 @@ window.NanjeGraph = (function () {
       /* 폰은 폭이 묶여 있어 늘릴 수 있는 축이 세로뿐이라 점이 많을수록 길어진다.
          넓은 화면에서는 반대로 가로가 남으므로, 세로로 길게 뽑으면 스크롤만 생기고 읽기 나빠진다. */
       var h;
-      if (w >= 720) {
+      var one = document.documentElement.classList.contains('mob');   // 폰: 남은 높이에 맞춘다
+      if (one) {
+        h = canvas.parentNode.clientHeight;
+      } else if (w >= 720) {
         h = Math.max(520, Math.min(860, Math.round(w * (nodes.length > 40 ? 0.72 : 0.56))));
       } else {
         var ratio = nodes.length > 40 ? 2.3 : (nodes.length > 20 ? 1.7 : 1.2);
@@ -225,6 +228,7 @@ window.NanjeGraph = (function () {
     function showSel() {
       if (!selEl) return;
       if (!sel) {
+        if (document.documentElement.classList.contains('mob')) { selEl.innerHTML = '<p class="note">점을 누르면 문제가 뜹니다. 속이 빈 점은 풀린 문제입니다.</p>'; return; }
         selEl.innerHTML = '<p class="note">점 ' + total + '개. 속이 빈 점은 이미 해결된 문제, '
           + '화살표는 "이쪽이 풀리면 저쪽도 풀린다"는 뜻입니다. 점을 누르면 여기에 문제가 뜹니다.'
           + (hidden > 0 ? ' 자리가 모자라 이름을 숨긴 점이 ' + hidden + '개 있습니다. '

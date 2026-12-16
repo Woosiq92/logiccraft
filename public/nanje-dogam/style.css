@@ -329,3 +329,151 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.55; color: var(--
 /* ── 다른 앱 화면 안(?in=app) ── */
 .embed .topbar, .embed .tabbar, .embed .sidebar, .embed .foot { display: none; }
 .embed body { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ═══ 폰: 한 화면에 한 내용 ═══ (html.mob 은 app.js 가 600px 미만에서 붙인다) */
+.mob { --bar: 64px; --page: calc(100vh - 56px - var(--bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+@supports (height: 1svh) { .mob { --page: calc(100svh - 56px - var(--bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom)); } }
+.mob.embed { --bar: 0px; --page: calc(100vh - env(safe-area-inset-bottom)); }
+.mob body { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom)); }
+.mob .tabbar { height: calc(var(--bar) + env(safe-area-inset-bottom)); }
+.mob #app { padding: 0 20px; }
+.mob .sec { margin: 0 0 16px; }
+
+/* 덩어리마다 화면 하나 */
+.mob.snap { scroll-snap-type: y proximity; scroll-padding-top: calc(56px + env(safe-area-inset-top)); }
+.mob .pg { min-height: var(--page); display: flex; flex-direction: column; justify-content: center; padding: 12px 0; scroll-snap-align: start; }
+.mob .hero { gap: 20px; }
+.mob .hero .btn { display: flex; margin-top: 24px; }
+.mob .pg #spans { flex: 1; }
+.mob .pg .rankwrap { display: none; }       /* 바로 위 선 그림의 맨 윗줄들과 같은 내용 */
+.mob .solvedbox .fig { max-width: none; max-height: 240px; }
+.row { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.row b { display: block; font-size: 18px; line-height: 1.4; }
+.rows { border-top: 1px solid var(--line); }
+
+/* 스크롤 없이 화면 하나 */
+.mob.fit #app { display: flex; flex-direction: column; height: var(--page); }
+.mob .filters[hidden] { display: none; }
+.findbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.findbar .seg { border: 0; gap: 16px; }
+.findbar .btn { margin: 0; min-height: 44px; padding: 0 14px; white-space: nowrap; }
+.mob .filters { padding-top: 10px; }
+.mob .gbar { margin: 0; }
+.deckwrap, .mob.fit #spans, .mob.fit .graphwrap { flex: 1; min-height: 380px; display: flex; flex-direction: column; }
+.deck { flex: 1; min-height: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -20px; }
+.deck::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; padding: 12px 20px 16px; display: flex; flex-direction: column; overflow: hidden auto; scroll-snap-align: center; scroll-snap-stop: always; content-visibility: auto; }
+.slide .fig { flex: 1; min-height: 140px; margin-bottom: 12px; }
+.slide .ask { flex: 1; display: flex; align-items: center; margin: 0; font-size: 28px; line-height: 1.5; letter-spacing: -.02em; }
+.slide h3 { margin: 2px 0 6px; font-size: 28px; line-height: 1.25; }
+.slide > p:not(.ask) { margin: 0; font-size: 18px; line-height: 1.5; }
+.slide.intro { justify-content: center; }
+.slide.intro .chead { margin: 0; }
+.slide.intro h2 { font-size: 38px; line-height: 1.2; }
+.slide.intro p { font-size: 18px; }
+.stepbar { display: flex; gap: 8px; padding: 8px 0; background: #fff; }
+.stepbar .btn { margin: 0; white-space: pre; }
+.stepbar .ghost { width: 52px; padding: 0; }
+.stepbar a.btn { flex: 1; }
+.stepbar select { flex: 1; min-width: 0; height: 48px; padding: 0 12px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #8b9097; border-radius: 6px; }
+.btn:disabled { opacity: .35; cursor: default; }
+
+.mob.fit #spans { padding-bottom: 8px; }
+.mob #spans { display: flex; flex-direction: column; }
+.mob #spsvg { flex: 1; height: auto; min-height: 220px; }
+.mob .sp-key { font-size: 14px; gap: 0 16px; }
+.mob.fit .graphwrap { display: block; }
+.mob .note.wide { display: none; }
+.mob .gsel { height: 112px; margin: 0; overflow: hidden; }
+.mob .gsel .pcard { max-width: none; }
+.mob .gsel .pcard p { margin-top: 2px; }
+.mob .gsel .pcard-foot { display: none; }
+
+/* 상세·수업: 장 하나가 화면 하나 */
+.mob .detail, .mob .lbody { min-height: calc(var(--page) - 64px); padding: 0 0 64px; }
+.mob .detail #stepbar, .mob .lbody ~ #stepbar { position: fixed; left: 0; right: 0; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); z-index: 25; padding: 8px 20px; }
+.mob .detail [data-ch], .mob .detail .lblock, .mob .detail #seg { display: none; }
+.mob .detail [data-ch].cur { display: block; }
+.mob .detail .dhead.cur { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: calc(var(--page) - 64px); }
+.mob .dhead .fig { max-height: 29vh; }
+.mob .dask { display: block; margin: 0; font-size: 19px; line-height: 1.5; }
+.mob .nofig .dask { font-size: 27px; order: -1; margin-bottom: 20px; letter-spacing: -.02em; }
+.mob .dmeta { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+.mob .dstat { margin: 0; font-size: 15px; line-height: 1.5; }
+.mob .dhead .btn { margin: 0; align-self: flex-start; }
+.mob .lbl, .mob .dsec { display: block; margin: 12px 0 0; font-size: 28px; }
+.mob .layer { font-size: 18px; line-height: 1.75; }
+.mob .subq { padding: 10px 0; }
+.mob .tl li { padding: 7px 0; }
+.mob .lhead { margin: 0 0 20px; }
+.mob .lhead h2 { font-size: 34px; }
+.mob .lhead.past, .mob .lsteps, .mob .lnav { display: none; }
+.mob .ldo h3 { font-size: 28px; }
+.mob .lnote { margin-bottom: 16px; }
+.mob .lshow > .pcard { max-width: none; }
+.mob .lshow > .pcard .fig { max-height: 30vh; }
+.mob .lshow .cardgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; }
+.mob .lshow .cardgrid .pcard h3 { font-size: 15px; margin-top: 4px; }
+.mob .lshow .cardgrid .pcard > :not(.fig):not(h3) { display: none; }
+.mob .ws { margin-top: 0; }
+.mob .wslabel { margin: 10px 0 4px; }
+.mob .wsbox { padding-top: 10px; }
+.mob .wsbox p { margin: 0; line-height: 1.5; }
+.mob .ws textarea { height: 112px; }
+
+/* 모아 보기: 그림과 이름만 */
+.mob .cardgrid .pcard > p:not(.ask), .mob .cardgrid .pcard-foot { display: none; }
+.mob .cardgrid { gap: 28px 20px; padding-top: 12px; }
+.mob .tab { padding: 8px 0 4px; line-height: 1.2; }
+.mob .mewrap .stats { margin-bottom: 40px; }
+.mob .lhead:not(.past) ~ .lbody { min-height: 0; }
+.mob .lnote { font-size: 16px; line-height: 1.55; }
+.mob .ws textarea { height: 92px; }
+.mob .ws .btn { margin-top: 10px; }
+
+/* 키가 작은 폰 */
+@media (max-height: 740px) {
+  .mob .hero { gap: 12px; }
+  .mob .hero .fig { max-height: 30vh; }
+  .mob .hero figcaption, .mob .dhead figcaption { margin-top: 6px; font-size: 14px; }
+  .mob .hero h2 { font-size: 32px; margin: 2px 0 6px; }
+  .mob .hero .btn { margin-top: 14px; }
+  .mob .hero-meta { margin-top: 8px; }
+  .mob .sec { font-size: 22px; margin-bottom: 8px; }
+  .mob #spsvg { min-height: 120px; }
+  .mob .sp-now { margin-bottom: 8px; }
+  .mob .sp-num { font-size: 44px; }
+  .mob .pg .note { margin: 0 0 10px; line-height: 1.5; }
+  .mob .pg .btn { margin-top: 10px; }
+  .mob .ccard { padding: 5px 48px 5px 0; }
+  .mob .ccard p { margin: 0; font-size: 14px; line-height: 1.4; }
+  .mob .ccard h3 { font-size: 17px; }
+  .mob .solvedbox .fig { max-height: 110px; }
+  .mob .solvedbox a { gap: 10px; }
+  .mob .solvedbox p { font-size: 16px; line-height: 1.5; margin-bottom: 4px; }
+  .mob .solvedbox .pcard-foot { margin-top: 4px; }
+  .mob .snap .row, .mob .pg .row { padding: 7px 0; }
+  .mob .pg .row:nth-child(n+5) { display: none; }
+  .mob .mewrap .stats { margin-bottom: 20px; }
+  .mob .bar { padding: 5px 0; }
+  .mob .dhead .fig { max-height: 22vh; }
+  .mob .detail .dhead.cur { gap: 8px; }
+  .mob .den { display: none; }
+  .mob .dtitle { font-size: 28px; }
+  .mob .dask { font-size: 17px; }
+  .mob .nofig .dask { font-size: 22px; margin-bottom: 8px; }
+  .mob .slide .ask, .mob .slide h3 { font-size: 24px; }
+  .mob .slide > p:not(.ask) { font-size: 16px; }
+  .mob .lbl, .mob .dsec, .mob .ldo h3 { font-size: 24px; margin-bottom: 4px; }
+  .mob .layer, .mob .lteacher { font-size: 17px; line-height: 1.6; }
+  .mob .padtools { margin: 8px 0; }
+  .mob .pad .note { margin: 6px 0 0; }
+  .mob .lhead h2 { font-size: 28px; }
+  .mob .lhead { margin-bottom: 8px; }
+  .mob .lhead p { margin-top: 2px; font-size: 16px; line-height: 1.5; }
+  .mob .lnote { font-size: 15px; margin-bottom: 8px; }
+  .mob .lshow > .pcard .fig { max-height: 24vh; }
+  .mob .lshow .cardgrid .fig { max-height: 76px; }
+  .mob .lshow .btn { margin-top: 8px; }
+  .mob .lshow .row { padding: 6px 0; }
+}
