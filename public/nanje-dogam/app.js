@@ -113,6 +113,18 @@
   // ── 버틴 시간 ── 문제 하나가 선 하나. 제기된 해에서 시작해 풀린 해(점)나 올해에서 끝난다.
   var NOW = new Date().getFullYear();
   function endOf(p) { return p.status === 'solved' ? p.solved : p.status === 'independent' ? 1963 : NOW; } // 연속체 가설: 1963년 코언
+  // 그림 목록 ↔ 버틴 시간. 도감과 세 갈래 목록이 같이 쓴다.
+  function viewSeg() {
+    var span = state.dexView === 'span';
+    return '<div class="seg" id="dexview">'
+      + '<button data-v="fig"' + (span ? '' : ' class="on" aria-current="true"') + '>그림</button>'
+      + '<button data-v="span"' + (span ? ' class="on" aria-current="true"' : '') + '>버틴 시간</button></div>';
+  }
+  function bindView() {
+    document.querySelectorAll('#dexview button').forEach(function (b) {
+      b.addEventListener('click', function () { state.dexView = b.getAttribute('data-v'); save(); render(); });
+    });
+  }
   function spansHtml() {
     return '<div class="spans" id="spans"><div class="sp-now" id="spnow"></div>'
       + '<svg id="spsvg" tabindex="0" role="slider" aria-label="문제가 버틴 시간"></svg>'
@@ -122,6 +134,7 @@
     var svg = document.getElementById('spsvg');
     if (!svg) return;
     list = list.slice().sort(function (a, b) { return a.posed - b.posed; });
+    svg.style.maxHeight = list.length * 22 + 28 + 'px';   // 몇 개 안 될 때 아래가 비지 않게
     var now = document.getElementById('spnow'), cur = 0;
     function draw() {
       var p = list[cur], W = svg.clientWidth, H = svg.clientHeight, B = 28, rh = Math.min(22, (H - B) / list.length), x1 = W * .16;
@@ -226,7 +239,7 @@
   function screenDex() {
     var fl = state.filter, list = dexList(), span = state.dexView === 'span';
     var h = '<div class="filters">';
-    h += '<input class="search" id="q" type="search" placeholder="문제 이름으로 찾기" value="' + esc(fl.q) + '" />';
+    h += '<input class="search" id="q" type="search" aria-label="문제 이름으로 찾기" placeholder="문제 이름으로 찾기" value="' + esc(fl.q) + '" />';
     h += '<div class="chiprow"><button class="fchip' + (fl.field ? '' : ' on') + '" data-f="">전체</button>';
     Object.keys(M.fields).forEach(function (k) {
       h += '<button class="fchip' + (fl.field === k ? ' on' : '') + '" data-f="' + k + '">' + esc(M.fields[k].label) + '</button>';
@@ -240,9 +253,7 @@
       + '<button class="fchip' + (fl.entry === '2' ? ' on' : '') + '" data-e="2">진술이 쉬운 것만</button>'
       + '</div></div>';
 
-    h += '<div class="dexbar"><p class="count">' + list.length + '개</p><div class="seg" id="dexview">'
-      + '<button data-v="fig"' + (span ? '' : ' class="on" aria-current="true"') + '>그림</button>'
-      + '<button data-v="span"' + (span ? ' class="on" aria-current="true"' : '') + '>버틴 시간</button></div></div>';
+    h += '<div class="dexbar"><p class="count">' + list.length + '개</p>' + viewSeg() + '</div>';
     h += list.length ? (span ? spansHtml() : cards(list)) : '<p class="empty">조건에 맞는 문제가 없습니다.</p>';
 
     // 색인 코퍼스 — 정독 코퍼스와 층을 시각적으로 분리
@@ -273,9 +284,7 @@
 
   function bindDex() {
     bindSpans(dexList());
-    document.querySelectorAll('#dexview button').forEach(function (b) {
-      b.addEventListener('click', function () { state.dexView = b.getAttribute('data-v'); save(); render(); });
-    });
+    bindView();
     var q = document.getElementById('q');
     if (q) q.addEventListener('input', function () {
       state.filter.q = q.value; save();
@@ -318,7 +327,7 @@
 
     /* 넓은 화면에서는 본문(이해 사다리·왜 어려운가)과 곁다리(연표·관계·출처)를 좌우로 나눈다.
        좁은 화면에서는 한 줄로 무너지고, 그때의 순서가 원래 읽던 순서와 같다. */
-    var h = '<article class="detail">';
+    var h = '<article class="detail' + (window.FIG.has(p.id) ? '' : ' nofig') + '">';
     h += '<header class="dhead">' + (window.FIG.has(p.id) ? '<figure>' + window.FIG.svg(p.id) + '<figcaption>' + esc(window.FIG.cap[p.id]) + '</figcaption></figure>' : '') + '<div>';
     h += '<div class="dtop">' + stateLine(p) + '</div>';
     h += '<h2 class="dtitle">' + esc(p.ko) + '</h2>';
@@ -327,7 +336,7 @@
       + (p.status === 'solved' && p.solved ? ' &nbsp;|&nbsp; ' + p.solved + '년 해결 · ' + esc(p.solvedBy) : '')
       + (p.bounty ? ' &nbsp;|&nbsp; 상금 ' + money(p.bounty) : '') + '</p>';
     h += '<p class="dstat">' + esc(s.desc) + '</p>';
-    h += '</div></header><div class="dgrid"><div class="dmain">';
+    h += '</div>' + (window.FIG.has(p.id) ? '' : '<p class="dask" aria-hidden="true">' + esc(p.oneline) + '</p>') + '</header><div class="dgrid"><div class="dmain">';
 
     /* 이해 사다리.
        좁은 화면에서는 탭으로 한 층씩 보여준다(세로 공간 절약).
@@ -428,11 +437,13 @@
   function groupOf(id) { return GROUPS.filter(function (g) { return g.id === id; })[0] || GROUPS[0]; }
   function screenGroup(id) {
     var cur = groupOf(id);
-    return '<nav class="seg gseg">' + GROUPS.map(function (g) {
+    return '<div class="gbar"><nav class="seg gseg">' + GROUPS.map(function (g) {
       return '<button data-g="' + g.id + '"' + (g === cur ? ' class="on" aria-current="true"' : '') + '>' + g.label + ' <small>' + P.filter(g.has).length + '</small></button>';
-    }).join('') + '</nav>' + cards(groupList(cur));
+    }).join('') + '</nav>' + viewSeg() + '</div>' + (state.dexView === 'span' ? spansHtml() : cards(groupList(cur)));
   }
-  function bindGroup() {
+  function bindGroup(id) {
+    bindView();
+    bindSpans(groupList(groupOf(id)));
     document.querySelectorAll('.gseg button').forEach(function (b) {
       // 갈래 바꾸기는 뒤로 가기에 쌓지 않는다
       b.addEventListener('click', function () { location.replace('#/g/' + b.getAttribute('data-g')); });
@@ -445,15 +456,15 @@
     M.collections.forEach(function (x) { if (x.id === cid) c = x; });
     if (!c) return '<p class="empty">없는 컬렉션입니다.</p>';
     var list = P.filter(function (p) { return (p.tags || []).indexOf(cid) >= 0; });
-    var h = '<div class="chead"><h2>' + esc(c.label) + '</h2><p>' + esc(c.sub) + '</p>'
-      + (c.note ? '<p class="cnote">' + esc(c.note) + '</p>' : '') + '</div>';
+    var h = '<div class="chead"><h2>' + esc(c.label) + '</h2><div><p>' + esc(c.sub) + '</p>'
+      + (c.note ? '<p class="cnote">' + esc(c.note) + '</p>' : '') + '</div></div>';
     return h + cards(list);
   }
 
   // ── 화면: 관계 지도 ──
   function screenMap() {
     var mf = state.mapField || '';
-    var h = '<p class="note">문제 하나가 풀리면 함께 풀리는 문제가 있습니다. 선은 그 관계입니다. 목록으로는 보이지 않는 구조라서 따로 그렸습니다.</p>';
+    var h = '<p class="note wide">문제 하나가 풀리면 함께 풀리는 문제가 있습니다. 선은 그 관계입니다. 목록으로는 보이지 않는 구조라서 따로 그렸습니다.</p>';
     h += '<div class="chiprow"><button class="fchip' + (mf ? '' : ' on') + '" data-mf="">전체</button>';
     Object.keys(M.fields).forEach(function (k) {
       h += '<button class="fchip' + (mf === k ? ' on' : '') + '" data-mf="' + k + '">'
@@ -475,20 +486,24 @@
   function screenLesson() {
     var L = M.lesson;
     var step = state.lessonStep || 0;
-    var h = '<div class="lhead"><h2>' + esc(L.title) + '</h2><p>' + esc(L.grade) + '</p>'
-      + '<p class="cnote">' + esc(L.goal) + '</p></div>';
+    var h = '<div class="lhead"><h2>' + esc(L.title) + '</h2><div><p>' + esc(L.grade) + '</p>'
+      + '<p class="cnote">' + esc(L.goal) + '</p></div></div>';
 
     h += '<div class="lsteps">';
     L.steps.forEach(function (s, i) {
-      h += '<button class="lstep' + (i === step ? ' on' : '') + '" data-i="' + i + '">'
+      h += '<button class="lstep' + (i === step ? ' on' : '') + '" data-i="' + i + '" style="--m:' + s.min + '">'
         + '<b>' + s.min + '분</b><span>' + esc(s.title) + '</span></button>';
     });
     h += '</div>';
 
     var s = L.steps[step];
-    h += '<div class="lbody"><h3>' + (step + 1) + '. ' + esc(s.title) + ' <em>' + s.min + '분</em></h3>'
+    h += '<div class="lbody"><div class="ldo"><h3>' + (step + 1) + '. ' + esc(s.title) + ' <em>' + s.min + '분</em></h3>'
       + '<p class="lteacher">' + esc(s.teacher) + '</p>'
-      + (s.note ? '<p class="lnote">' + esc(s.note) + '</p>' : '');
+      + (s.note ? '<p class="lnote">' + esc(s.note) + '</p>' : '')
+      + '<div class="lnav">'
+      + (step > 0 ? '<button class="btn ghost" data-go="' + (step - 1) + '">이전</button>' : '')
+      + (step < L.steps.length - 1 ? '<button class="btn" data-go="' + (step + 1) + '">다음</button>' : '')
+      + '</div></div><div class="lshow">';
 
     if (s.screen === 'worksheet') h += worksheet();
     else if (s.screen.indexOf('problem:') === 0) {
@@ -497,14 +512,11 @@
     } else if (s.screen === 'hall') {
       h += cards(P.filter(function (x) { return (x.tags || []).indexOf('hall') >= 0; }).slice(0, 3));
     } else if (s.screen === 'dex') {
-      h += '<a class="btn" href="#/dex">도감 열기</a>';
+      // 모둠이 고를 거리: 진술이 쉬운 안 풀린 문제 여섯
+      h += cards(P.filter(function (x) { return isOpen(x) && x.entry === 1 && window.FIG.has(x.id); }).slice(0, 6))
+        + '<a class="btn ghost" href="#/dex">도감 열기</a>';
     }
-    h += '</div>';
-
-    h += '<div class="lnav">'
-      + (step > 0 ? '<button class="btn ghost" data-go="' + (step - 1) + '">이전</button>' : '')
-      + (step < L.steps.length - 1 ? '<button class="btn" data-go="' + (step + 1) + '">다음</button>' : '')
-      + '</div>';
+    h += '</div></div>';
     return h;
   }
 
@@ -550,13 +562,13 @@
   function screenMe() {
     var readN = Object.keys(state.read).length;
     var favN = Object.keys(state.fav).length;
-    var h = '<div class="stats">'
+    var h = '<div class="mewrap"><div class="stats">'
       + '<div class="stat"><b>' + readN + '</b><span>펼쳐 본 문제</span></div>'
       + '<div class="stat"><b>' + P.length + '</b><span>해설이 있는 문제</span></div>'
       + '<div class="stat"><b>' + IDX.length + '</b><span>색인만 있는 문제</span></div>'
       + '</div>';
 
-    h += '<h2 class="sec">분야별</h2><div class="bars">';
+    h += '<div><h2 class="sec">분야별</h2><div class="bars">';
     Object.keys(M.fields).forEach(function (k) {
       var all = P.filter(function (p) { return p.field === k; });
       var got = all.filter(function (p) { return state.read[p.id]; }).length;
@@ -565,7 +577,7 @@
         + '<span class="btrack"><i style="width:' + Math.round(got / all.length * 100) + '%"></i></span>'
         + '<span class="bn">' + got + '/' + all.length + '</span></div>';
     });
-    h += '</div>';
+    h += '</div></div></div>';
 
     if (favN) {
       h += '<h2 class="sec">관심 표시</h2>';
@@ -650,6 +662,11 @@
     document.title = (r.view === 'today' ? '난제도감 — 아직 풀리지 않은 수학 난제' : title + ' · 난제도감');
     var keep = r.view === 'p' && here === was ? window.scrollY : 0;   // 같은 문제 안에서 노트 탭·관심 표시를 누르면 보던 자리 그대로
     document.getElementById('app').innerHTML = body;
+    // 크게 보는 그림은 빈 여백을 잘라 자리를 채운다
+    document.querySelectorAll('figure .fig').forEach(function (g) {
+      var b = g.getBBox();
+      if (b.width) g.setAttribute('viewBox', [b.x - 4, b.y - 4, b.width + 8, b.height + 8].join(' '));
+    });
     window.scrollTo(0, r.view === 'g' && was.charAt(0) === 'p' ? listPos[here] || 0 : keep);
     was = here;
 
@@ -668,7 +685,7 @@
     document.getElementById('foot').innerHTML = footer();
 
     if (r.view === 'today') bindToday();
-    if (r.view === 'g') bindGroup();
+    if (r.view === 'g') bindGroup(r.arg);
     if (r.view === 'dex') bindDex();
     if (r.view === 'p') bindProblem(r.arg);
     if (r.view === 'lesson') bindLesson();

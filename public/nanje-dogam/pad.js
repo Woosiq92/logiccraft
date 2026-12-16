@@ -236,7 +236,7 @@
       h += '<div class="padtools">' + SNIP.map(function (s, i) {
         return '<button class="ptool" data-snip="' + i + '">' + esc(s[0]) + '</button>';
       }).join('') + '</div>';
-      h += '<textarea id="padtex" class="padtex" rows="6" placeholder="예: $a^2+b^2=c^2$ 이면 $c$ 는 빗변이다.">'
+      h += '<textarea id="padtex" class="padtex" aria-label="수식 풀이" rows="6" placeholder="예: $a^2+b^2=c^2$ 이면 $c$ 는 빗변이다.">'
         + esc((state.tex || {})[p.id] || '') + '</textarea>';
       h += '<div id="padprev" class="padprev" aria-live="polite"></div>';
       h += '<p class="note">$ 와 $ 사이에 쓴 부분이 수식으로 바뀝니다. 한 줄 가운데에 크게 놓으려면 $$ 로 감쌉니다.</p>';
