@@ -17,7 +17,7 @@ const cats = [
 ];
 /* 대표 제품 = 슥터디 + 지식나무 키우기 (2026-12-09 사용자 지시). 목록 묶음에서는 빼서 두 번 나오지 않게 한다. */
 const flags = [
-  { slug: 'etymo-swipe', lede: '넘기며 외우는 암기 카드.', meta: '11과목 · 카드 2만 3천여 장', shot: '/screens/etymo-swipe/card.jpg', w: 1200, h: 2601 },
+  { slug: 'etymo-swipe', lede: '넘기며 외우는 암기 카드.', meta: '16과목 · 카드 2만 8천여 장', shot: '/screens/etymo-swipe/card.jpg', w: 1200, h: 2601 },
   { slug: 'knowledgetree', lede: '읽을수록 자라는 세계수.', meta: '12개 분야 · 위키백과 문서', shot: '/screens/knowledgetree/card.jpg', w: 646, h: 1400 },
 ].map((f) => ({ ...f, ...storeApps.find((p) => p.slug === f.slug) }));
 const stages = [
