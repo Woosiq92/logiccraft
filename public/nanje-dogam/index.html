@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>난제도감 — 아직 풀리지 않은 수학 난제</title>
   <meta name="description" content="아직 아무도 풀지 못한 수학 문제 104편을 한 줄·비유·정식 서술 세 층으로 읽는 도감. 하나가 풀리면 함께 풀리는 문제를 관계 지도로." />
-  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="난제도감" />
   <meta property="og:description" content="아직 아무도 풀지 못한 수학 문제 104편. 한 줄·비유·정식 서술 세 층으로 읽습니다." />
   <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 데스크톱 전용 좌측 내비. 폰에서는 숨고 하단 탭바가 대신한다(같은 TABS 데이터에서 렌더). -->
+  <!-- 넓은 화면 전용 위쪽 내비. 폰에서는 숨고 하단 탭바가 대신한다(같은 TABS 데이터에서 렌더). -->
   <aside class="sidebar" id="sidebar"></aside>
 
   <div class="shell">
@@ -26,6 +26,7 @@
     </header>
 
     <main id="app"><!-- app.js가 현재 화면을 렌더 --></main>
+    <footer class="foot" id="foot"></footer>
   </div>
 
   <nav class="tabbar" id="tabbar"><!-- app.js가 탭 버튼 렌더 --></nav>
@@ -33,6 +34,7 @@
   <script src="data/meta.js"></script>
   <script src="data/problems.js"></script>
   <script src="data/index-corpus.js"></script>
+  <script src="figs.js"></script>
   <script src="graph.js"></script>
   <script src="pad.js"></script>
   <script src="app.js"></script>

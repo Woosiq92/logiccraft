@@ -139,7 +139,7 @@ window.NanjeGraph = (function () {
 
       links.forEach(function (l) {
         var hot = sel && (l.a === sel || l.b === sel);
-        ctx.strokeStyle = hot ? 'rgba(30,58,95,.75)' : 'rgba(120,130,145,.28)';
+        ctx.strokeStyle = hot ? '#cf3816' : 'rgba(20,22,26,.2)';
         ctx.lineWidth = hot ? 2 : 1;
         ctx.beginPath();
         ctx.moveTo(l.a.sx, l.a.sy);
@@ -149,7 +149,7 @@ window.NanjeGraph = (function () {
           var from = l.t === 'implies' ? l.a : l.b, to = l.t === 'implies' ? l.b : l.a;
           var ang = Math.atan2(to.sy - from.sy, to.sx - from.sx);
           var tx = to.sx - Math.cos(ang) * (to.r + 3), ty = to.sy - Math.sin(ang) * (to.r + 3);
-          ctx.fillStyle = hot ? 'rgba(30,58,95,.8)' : 'rgba(120,130,145,.45)';
+          ctx.fillStyle = hot ? '#cf3816' : 'rgba(20,22,26,.4)';
           ctx.beginPath();
           ctx.moveTo(tx, ty);
           ctx.lineTo(tx - Math.cos(ang - 0.4) * 7, ty - Math.sin(ang - 0.4) * 7);
@@ -159,13 +159,13 @@ window.NanjeGraph = (function () {
       });
 
       nodes.forEach(function (n) {
-        var f = M.fields[n.p.field];
+        var ink = n === sel ? '#cf3816' : '#14161a';
         ctx.beginPath();
         ctx.arc(n.sx, n.sy, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.p.status === 'solved' ? '#ffffff' : f.color;
+        ctx.fillStyle = n.p.status === 'solved' ? '#ffffff' : ink;
         ctx.fill();
         ctx.lineWidth = n === sel ? 3 : 1.5;
-        ctx.strokeStyle = n === sel ? '#1e3a5f' : f.color;
+        ctx.strokeStyle = ink;
         ctx.stroke();
       });
 
@@ -181,7 +181,7 @@ window.NanjeGraph = (function () {
       });
       order.forEach(function (n) {
         var isSel = n === sel;
-        ctx.font = (isSel ? '600 ' : '') + '11px -apple-system, "Apple SD Gothic Neo", sans-serif';
+        ctx.font = (isSel ? '600 ' : '') + '12px -apple-system, "Apple SD Gothic Neo", sans-serif';
         var tw = ctx.measureText(n.p.ko).width;
         // 아래가 막히면 위·오른쪽·왼쪽 순으로 자리를 찾는다. 한 자리만 시도하면 이름이 절반 넘게 사라진다.
         var cands = [
@@ -214,7 +214,7 @@ window.NanjeGraph = (function () {
           ctx.fillStyle = 'rgba(255,255,255,.9)';
           ctx.fillRect(pick.box.x1, pick.box.y1, pick.box.x2 - pick.box.x1, pick.box.y2 - pick.box.y1);
         }
-        ctx.fillStyle = isSel ? '#12202f' : '#5a6472';
+        ctx.fillStyle = isSel ? '#cf3816' : '#3a3f46';
         ctx.fillText(n.p.ko, pick.x, pick.y);
       });
       hidden = nodes.length - (placed.length - nodeBoxes);
@@ -233,10 +233,8 @@ window.NanjeGraph = (function () {
         return;
       }
       var p = sel.p, f = M.fields[p.field];
-      selEl.innerHTML = '<a class="pcard" href="#/p/' + p.id + '" style="--c:' + f.color + '">'
-        + '<div class="pcard-top"><span class="pglyph">' + f.icon + '</span>'
-        + '<span class="chip st-' + M.status[p.status].tone + '">' + M.status[p.status].label + '</span></div>'
-        + '<h3>' + p.ko + '</h3><p>' + p.oneline + '</p>'
+      selEl.innerHTML = '<a class="pcard" href="#/p/' + p.id + '" >'
+        + '<h3>' + p.ko + '</h3><span class="state">' + f.label + ' · ' + M.status[p.status].label + '</span><p>' + p.oneline + '</p>'
         + '<div class="pcard-foot">이어진 문제 ' + sel.deg + '개 · 눌러서 펼치기</div></a>';
     }
 

@@ -1,8 +1,8 @@
 /* 난제도감 service worker — cache-first.
  * 배포 때마다 CACHE 버전을 올려야 갱신된다 (예: nanje-dogam-v3). */
-const CACHE = 'nanje-dogam-v9';
+const CACHE = 'nanje-dogam-v10';
 const ASSETS = [
-  './', './index.html', './app.js', './pad.js', './graph.js', './style.css',
+  './', './index.html', './app.js', './pad.js', './graph.js', './figs.js', './style.css',
   './assets/katex/katex.min.js', './assets/katex/katex.min.css',
   './data/meta.js', './data/problems.js', './data/index-corpus.js',
   './manifest.json', './icon.svg',

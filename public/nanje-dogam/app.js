@@ -39,14 +39,12 @@
     render();
   });
 
-  // ︎ = 텍스트 표현 선택자. 없으면 iOS 가 ☀·✎·☺ 를 컬러 이모지로 바꿔 버려서
-  // 탭바만 원색으로 튄다(크롬에서는 재현되지 않아 시뮬레이터에서야 보였다).
   var TABS = [
-    { id: 'today',  icon: '☀︎', label: '오늘' },
-    { id: 'dex',    icon: '▦︎', label: '도감' },
-    { id: 'map',    icon: '⁂︎', label: '지도' },
-    { id: 'lesson', icon: '✎︎', label: '수업' },
-    { id: 'me',     icon: '☺︎', label: '나' },
+    { id: 'today',  icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 20H3Z"/></svg>', label: '오늘' },
+    { id: 'dex',    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>', label: '도감' },
+    { id: 'map',    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8 16 6M7 9l4 8M17 8l-4 9"/><circle cx="6" cy="8" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="19" r="2"/></svg>', label: '지도' },
+    { id: 'lesson', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20l4-4 4 4"/></svg>', label: '수업' },
+    { id: 'me',     icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>', label: '나' },
   ];
 
   // ── 유틸 ──
@@ -74,19 +72,11 @@
     return (key % 2147483647 * 48271) % 2147483647;
   }
   function todayPick() {
-    var pool = P.filter(isOpen);
+    var pool = P.filter(function (p) { return isOpen(p) && window.FIG.has(p.id); }); // 첫 화면은 그림이 주인공이라 그림이 있는 문제에서 고른다
     return pool[daySeed() % pool.length];
   }
 
   // ── 공통 조각 ──
-  function statusChip(p) {
-    var s = M.status[p.status];
-    return '<span class="chip st-' + s.tone + '">' + esc(s.label) + '</span>';
-  }
-  function fieldChip(p) {
-    var f = M.fields[p.field];
-    return '<span class="chip fld" style="--c:' + f.color + '">' + f.icon + ' ' + esc(f.label) + '</span>';
-  }
   // 세 갈래(#/g/). 연속체 가설은 '답을 정할 수 없음'까지 증명돼 끝난 문제라 풀린 쪽에 둔다.
   var GROUPS = [
     { id: 'solved', label: '풀린 문제', has: function (p) { return p.status === 'solved' || p.status === 'independent'; },
@@ -100,45 +90,102 @@
 
   function cards(list) { return '<div class="cardgrid">' + list.map(card).join('') + '</div>'; }
 
+  // 얼마나 버텼나. 주황(.q)은 아직 안 풀린 문제에만 쓴다.
+  function stateLine(p) {
+    var t = p.status === 'solved' ? ageOf(p) + '년 만에 풀림' : p.status === 'independent' ? '답을 정할 수 없음이 증명됨'
+      : p.status === 'disputed' ? '해결 주장 검증 중' : ageOf(p) + '년째 미해결' + (p.status === 'partial' ? ' · 부분 결과 있음' : '');
+    return '<span class="state' + (p.status === 'solved' || p.status === 'independent' ? '' : ' q') + '">' + t + '</span>';
+  }
+
+  // 그림이 없는 문제는 그림 자리에 질문을 크게 적는다.
   function card(p) {
-    var f = M.fields[p.field];
-    var readMark = state.read[p.id] ? '<span class="readdot" title="읽음">●</span>' : '';
-    return '<a class="pcard" href="#/p/' + p.id + '" style="--c:' + f.color + '">'
-      + '<div class="pcard-top"><span class="pglyph">' + f.icon + '</span>' + statusChip(p) + readMark + '</div>'
-      + '<h3>' + esc(p.ko) + '</h3>'
-      + '<p>' + esc(p.oneline) + '</p>'
-      + (p.status === 'solved' ? '<p class="pcard-who">' + esc(p.solvedBy) + '</p>' : p.status === 'independent' ? '<p class="pcard-who">답을 정할 수 없음이 증명됨</p>' : '')
-      // 해결된 문제는 제기 연도만 보여주면 "얼마나 버텼나"가 안 보인다. 목록에서 바로 읽히게 둘 다 적는다.
+    var f = M.fields[p.field], has = window.FIG.has(p.id);
+    return '<a class="pcard" href="#/p/' + p.id + '">'
+      + (has ? window.FIG.svg(p.id) : '<p class="ask">' + esc(p.oneline) + '</p>')
+      + '<h3>' + esc(p.ko) + '</h3>' + stateLine(p)
+      + (has ? '<p>' + esc(p.oneline) + '</p>' : '')
       + '<div class="pcard-foot">' + esc(f.label) + ' · ' + yearText(p.posed) + ' 제기'
-      + (p.status === 'solved' && p.solved ? ' → ' + p.solved + '년 해결 <em>' + ageOf(p) + '년</em>' : '')
-      + (p.bounty ? ' · <b>' + money(p.bounty) + '</b>' : '') + '</div>'
+      + (p.status === 'solved' ? ' · ' + p.solved + '년 ' + esc(p.solvedBy) : '')
+      + (p.bounty ? ' · 상금 ' + money(p.bounty) : '') + (state.read[p.id] ? ' · 읽음' : '') + '</div>'
       + '</a>';
+  }
+
+  // ── 버틴 시간 ── 문제 하나가 선 하나. 제기된 해에서 시작해 풀린 해(점)나 올해에서 끝난다.
+  var NOW = new Date().getFullYear();
+  function endOf(p) { return p.status === 'solved' ? p.solved : p.status === 'independent' ? 1963 : NOW; } // 연속체 가설: 1963년 코언
+  function spansHtml() {
+    return '<div class="spans" id="spans"><div class="sp-now" id="spnow"></div>'
+      + '<svg id="spsvg" tabindex="0" role="slider" aria-label="문제가 버틴 시간"></svg>'
+      + '<div class="sp-key"><span><i></i>안 풀림</span><span><i class="d"></i>검증 중</span><span><i class="s"></i>풀림</span><span>1600년 이전은 좁혀 그림</span></div></div>';
+  }
+  function bindSpans(list) {
+    var svg = document.getElementById('spsvg');
+    if (!svg) return;
+    list = list.slice().sort(function (a, b) { return a.posed - b.posed; });
+    var now = document.getElementById('spnow'), cur = 0;
+    function draw() {
+      var p = list[cur], W = svg.clientWidth, H = svg.clientHeight, B = 28, rh = Math.min(22, (H - B) / list.length), x1 = W * .16;
+      var X = function (y) { return y < 1600 ? (y + 300) / 1900 * x1 : x1 + (y - 1600) / (NOW - 1600) * (W - 8 - x1); };
+      var h = '<text x="0" y="' + (H - 6) + '">기원전 300</text>';
+      (W < 600 ? [1800, 2000] : [1600, 1700, 1800, 1900, 2000]).forEach(function (y) {
+        h += '<line class="sp-g" x1="' + X(y) + '" x2="' + X(y) + '" y1="0" y2="' + (H - B) + '"/><text x="' + X(y) + '" y="' + (H - 6) + '" text-anchor="middle">' + y + '</text>';
+      });
+      list.forEach(function (q, i) {
+        var y = (i + .5) * rh, done = q.status === 'solved' || q.status === 'independent', on = i === cur;
+        h += '<g class="' + (done ? 's' : q.status === 'disputed' ? 'd' : '') + (on ? ' on' : '') + '">'
+          + '<line x1="' + X(q.posed) + '" x2="' + X(endOf(q)) + '" y1="' + y + '" y2="' + y + '" style="stroke-width:' + (on ? 6 : Math.min(3, rh * .42)) + '"/>'
+          + (done ? '<circle cx="' + X(endOf(q)) + '" cy="' + y + '" r="' + (on ? 6 : 3) + '"/>' : '') + '</g>';
+      });
+      svg.innerHTML = h;
+      svg.setAttribute('aria-valuemin', 1); svg.setAttribute('aria-valuemax', list.length); svg.setAttribute('aria-valuenow', cur + 1);
+      svg.setAttribute('aria-valuetext', p.ko + ', ' + (endOf(p) - p.posed) + '년');
+      now.innerHTML = '<b class="sp-num' + (isOpen(p) && p.status !== 'independent' ? ' q' : '') + '">' + (endOf(p) - p.posed) + '<small>년</small></b>'
+        + '<div><h3>' + esc(p.ko) + '</h3><p>' + esc(p.oneline) + '</p></div>'
+        + '<div class="sp-go"><button class="btn ghost" data-d="-1" aria-label="위 문제">↑</button><button class="btn ghost" data-d="1" aria-label="아래 문제">↓</button>'
+        + '<a class="btn" href="#/p/' + p.id + '">펼쳐 보기</a></div>';
+      now.querySelectorAll('[data-d]').forEach(function (b) {
+        b.onclick = function () { var d = b.getAttribute('data-d'); go(cur + +d); now.querySelector('[data-d="' + d + '"]').focus(); };
+      });
+    }
+    function go(i) { i = Math.max(0, Math.min(list.length - 1, i)); if (i !== cur) { cur = i; draw(); } }
+    function at(e) { var H = svg.clientHeight; go(Math.floor((e.clientY - svg.getBoundingClientRect().top) / Math.min(22, (H - 28) / list.length))); }
+    svg.onpointermove = function (e) { if (e.pointerType === 'mouse') at(e); };
+    svg.onclick = at;   // 손가락은 쓸면 화면이 움직이고, 누르면 고른다
+    svg.onkeydown = function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); go(cur + d); } else if (e.key === 'Enter') location.hash = '#/p/' + list[cur].id;
+    };
+    window.onresize = function () { if (svg.isConnected) draw(); };
+    draw();
   }
 
   // ── 화면: 오늘 ──
   function screenToday() {
     var p = todayPick();
-    var f = M.fields[p.field];
     var recent = P.filter(function (x) { return x.status === 'disputed'; })
       .sort(byClaimed);
     var h = '';
 
-    h += '<section class="hero" style="--c:' + f.color + '">'
+    h += '<section class="hero"><figure>' + window.FIG.svg(p.id) + '<figcaption>' + esc(window.FIG.cap[p.id]) + '</figcaption></figure><div>'
       + '<div class="hero-label">오늘의 난제</div>'
       + '<h2>' + esc(p.ko) + '</h2>'
       + '<p class="hero-one">' + esc(p.oneline) + '</p>'
-      + '<div class="hero-meta">' + yearText(p.posed) + ' 제기 · ' + (p.status === 'disputed' ? '해결 주장 검증 중' : ageOf(p) + '년째 미해결') + '</div>'
       + '<a class="btn" href="#/p/' + p.id + '">펼쳐 보기</a>'
-      // 넓은 화면에서 히어로 오른쪽이 비어 보인다. 분야 기호를 워터마크로 깔아 채운다(장식 전용).
-      + '<span class="hero-glyph" aria-hidden="true">' + f.icon + '</span>'
-      + '</section>';
+      + '<div class="hero-meta">' + stateLine(p) + '</div></div></section>';
+
+    h += '<h2 class="sec">가장 오래 버티는 중</h2>' + spansHtml() + '<div class="rankwrap">';
+    h += P.filter(isOpen).sort(function (a, b) { return ageOf(b) - ageOf(a); }).slice(0, 3)
+      .map(function (x) {
+        return '<a class="rankrow" href="#/p/' + x.id + '"><b>' + ageOf(x) + '년</b>'
+          + '<span>' + esc(x.ko) + '</span><em>' + yearText(x.posed) + '부터</em></a>';
+      }).join('') + '</div>';
 
     var solved = P.filter(function (x) { return x.status === 'solved'; }), w = solved[daySeed() % solved.length];
     h += '<h2 class="sec">이렇게 풀렸다</h2>'
-      + '<section class="solvedbox" style="--c:' + M.fields[w.field].color + '">'
-      + '<a href="#/p/' + w.id + '"><h3>' + esc(w.ko) + '</h3><p class="sb-one">' + esc(w.oneline) + '</p>'
+      + '<section class="solvedbox">'
+      + '<a href="#/p/' + w.id + '">' + window.FIG.svg(w.id) + '<div><h3>' + esc(w.ko) + '</h3><p class="sb-one">' + esc(w.oneline) + '</p>'
       + '<p>' + esc(w.how) + '</p>'
-      + '<div class="pcard-foot">' + yearText(w.posed) + ' 제기 → ' + w.solved + '년 해결 · ' + esc(w.solvedBy) + '</div></a>'
+      + '<div class="pcard-foot">' + yearText(w.posed) + ' 제기 → ' + w.solved + '년 해결 · ' + esc(w.solvedBy) + '</div></div></a>'
       + '</section><p><a class="btn ghost" href="#/g/solved">풀린 문제 모두 보기</a></p>';
 
     h += '<h2 class="sec">컬렉션</h2><div class="colgrid">';
@@ -153,24 +200,17 @@
     if (recent.length) {
       h += '<h2 class="sec">검증이 진행 중인 주장</h2>'
         + '<p class="note">해결됐다는 발표가 나왔지만 학계 확인이 끝나지 않은 문제입니다. 결론이 뒤집힌 전례가 많아 따로 모아둡니다.</p>';
-      h += cards(recent.slice(0, 5));
-      if (recent.length > 5) h += '<p><a class="btn ghost" id="alldisp" href="#/dex">' + recent.length + '편 모두 보기</a></p>';
+      h += cards(recent.slice(0, 4));
+      if (recent.length > 4) h += '<p><a class="btn ghost" id="alldisp" href="#/dex">' + recent.length + '편 모두 보기</a></p>';
     }
-
-    h += '<h2 class="sec">가장 오래 버티는 중</h2><div class="rankwrap">';
-    h += P.filter(isOpen).sort(function (a, b) { return ageOf(b) - ageOf(a); }).slice(0, 3)
-      .map(function (x) {
-        return '<a class="rankrow" href="#/p/' + x.id + '"><b>' + ageOf(x) + '년</b>'
-          + '<span>' + esc(x.ko) + '</span><em>' + yearText(x.posed) + '부터</em></a>';
-      }).join('') + '</div>';
 
     return h;
   }
 
   // ── 화면: 도감 ──
-  function screenDex() {
+  function dexList() {
     var fl = state.filter;
-    var list = P.filter(function (p) {
+    return P.filter(function (p) {
       if (fl.field && p.field !== fl.field) return false;
       if (fl.status === 'open' && !isOpen(p)) return false;
       if (fl.status === 'solved' && isOpen(p)) return false;
@@ -182,12 +222,14 @@
       }
       return true;
     });
-
+  }
+  function screenDex() {
+    var fl = state.filter, list = dexList(), span = state.dexView === 'span';
     var h = '<div class="filters">';
     h += '<input class="search" id="q" type="search" placeholder="문제 이름으로 찾기" value="' + esc(fl.q) + '" />';
     h += '<div class="chiprow"><button class="fchip' + (fl.field ? '' : ' on') + '" data-f="">전체</button>';
     Object.keys(M.fields).forEach(function (k) {
-      h += '<button class="fchip' + (fl.field === k ? ' on' : '') + '" data-f="' + k + '" style="--c:' + M.fields[k].color + '">' + esc(M.fields[k].label) + '</button>';
+      h += '<button class="fchip' + (fl.field === k ? ' on' : '') + '" data-f="' + k + '">' + esc(M.fields[k].label) + '</button>';
     });
     h += '</div>';
     h += '<div class="chiprow">'
@@ -198,8 +240,10 @@
       + '<button class="fchip' + (fl.entry === '2' ? ' on' : '') + '" data-e="2">진술이 쉬운 것만</button>'
       + '</div></div>';
 
-    h += '<p class="count">' + list.length + '개</p>';
-    h += list.length ? cards(list) : '<p class="empty">조건에 맞는 문제가 없습니다.</p>';
+    h += '<div class="dexbar"><p class="count">' + list.length + '개</p><div class="seg" id="dexview">'
+      + '<button data-v="fig"' + (span ? '' : ' class="on" aria-current="true"') + '>그림</button>'
+      + '<button data-v="span"' + (span ? ' class="on" aria-current="true"' : '') + '>버틴 시간</button></div></div>';
+    h += list.length ? (span ? spansHtml() : cards(list)) : '<p class="empty">조건에 맞는 문제가 없습니다.</p>';
 
     // 색인 코퍼스 — 정독 코퍼스와 층을 시각적으로 분리
     var ilist = IDX.filter(function (x) {
@@ -222,11 +266,16 @@
 
   // '모두 보기'는 다른 필터를 풀고 검증 중만 켠 도감으로 보낸다
   function bindToday() {
+    bindSpans(P);
     var a = document.getElementById('alldisp');
     if (a) a.addEventListener('click', function () { state.filter = { field: '', status: 'disputed', entry: '', q: '' }; save(); });
   }
 
   function bindDex() {
+    bindSpans(dexList());
+    document.querySelectorAll('#dexview button').forEach(function (b) {
+      b.addEventListener('click', function () { state.dexView = b.getAttribute('data-v'); save(); render(); });
+    });
     var q = document.getElementById('q');
     if (q) q.addEventListener('input', function () {
       state.filter.q = q.value; save();
@@ -269,16 +318,16 @@
 
     /* 넓은 화면에서는 본문(이해 사다리·왜 어려운가)과 곁다리(연표·관계·출처)를 좌우로 나눈다.
        좁은 화면에서는 한 줄로 무너지고, 그때의 순서가 원래 읽던 순서와 같다. */
-    var h = '<article class="detail" style="--c:' + f.color + '">';
-    h += '<header class="dhead">';
-    h += '<div class="dtop">' + fieldChip(p) + statusChip(p) + (p.bounty ? '<span class="chip bounty">' + money(p.bounty) + '</span>' : '') + '</div>';
+    var h = '<article class="detail">';
+    h += '<header class="dhead">' + (window.FIG.has(p.id) ? '<figure>' + window.FIG.svg(p.id) + '<figcaption>' + esc(window.FIG.cap[p.id]) + '</figcaption></figure>' : '') + '<div>';
+    h += '<div class="dtop">' + stateLine(p) + '</div>';
     h += '<h2 class="dtitle">' + esc(p.ko) + '</h2>';
     h += '<p class="den">' + esc(p.en) + '</p>';
-    h += '<p class="dmeta">' + yearText(p.posed) + ' · ' + esc(p.by)
+    h += '<p class="dmeta">' + esc(f.label) + ' &nbsp;|&nbsp; ' + yearText(p.posed) + ' · ' + esc(p.by)
       + (p.status === 'solved' && p.solved ? ' &nbsp;|&nbsp; ' + p.solved + '년 해결 · ' + esc(p.solvedBy) : '')
-      + '</p>';
+      + (p.bounty ? ' &nbsp;|&nbsp; 상금 ' + money(p.bounty) : '') + '</p>';
     h += '<p class="dstat">' + esc(s.desc) + '</p>';
-    h += '</header><div class="dgrid"><div class="dmain">';
+    h += '</div></header><div class="dgrid"><div class="dmain">';
 
     /* 이해 사다리.
        좁은 화면에서는 탭으로 한 층씩 보여준다(세로 공간 절약).
@@ -407,7 +456,7 @@
     var h = '<p class="note">문제 하나가 풀리면 함께 풀리는 문제가 있습니다. 선은 그 관계입니다. 목록으로는 보이지 않는 구조라서 따로 그렸습니다.</p>';
     h += '<div class="chiprow"><button class="fchip' + (mf ? '' : ' on') + '" data-mf="">전체</button>';
     Object.keys(M.fields).forEach(function (k) {
-      h += '<button class="fchip' + (mf === k ? ' on' : '') + '" data-mf="' + k + '" style="--c:' + M.fields[k].color + '">'
+      h += '<button class="fchip' + (mf === k ? ' on' : '') + '" data-mf="' + k + '">'
         + esc(M.fields[k].label) + '</button>';
     });
     h += '</div>';
@@ -513,7 +562,7 @@
       var got = all.filter(function (p) { return state.read[p.id]; }).length;
       if (!all.length) return;
       h += '<div class="bar"><span class="bl">' + esc(M.fields[k].label) + '</span>'
-        + '<span class="btrack"><i style="width:' + Math.round(got / all.length * 100) + '%;background:' + M.fields[k].color + '"></i></span>'
+        + '<span class="btrack"><i style="width:' + Math.round(got / all.length * 100) + '%"></i></span>'
         + '<span class="bn">' + got + '/' + all.length + '</span></div>';
     });
     h += '</div>';
@@ -547,22 +596,15 @@
     });
   }
 
-  /* 데스크톱 좌측 내비. 폰의 탭바와 같은 TABS 를 쓰되, 넓은 화면에서만 보인다.
-     하단 탭바를 데스크톱까지 끌고 가면 브라우저에 폰을 욱여넣은 화면이 된다. */
+  // 넓은 화면의 위쪽 내비. 폰의 탭바와 같은 TABS 를 쓴다.
   function sidebar(activeTab) {
-    var open = P.filter(isOpen).length;
-    var h = '<a class="sb-brand" href="#/today">'
-      + '<img src="icon.svg" alt="" width="30" height="30" />'
-      + '<span><b>난제도감</b><em>아직 풀리지 않은 수학 난제</em></span></a>';
-    h += '<nav class="sb-nav">' + TABS.map(function (t) {
-      return '<a class="sb-item' + (t.id === activeTab ? ' on' : '') + '" href="#/' + t.id + '">'
-        + '<span class="sb-ico">' + t.icon + '</span>' + esc(t.label) + '</a>';
-    }).join('') + '</nav>';
-    h += '<div class="sb-stat"><b>' + open + '</b>개가 아직 열려 있습니다'
-      + '<span>해설 ' + P.length + '편 · 색인 ' + IDX.length + '건</span></div>';
-    h += '<div class="sb-foot"><a href="privacy.html">개인정보</a> · <a href="terms.html">약관</a>'
-      + '<span>로직크래프트</span></div>';
-    return h;
+    return '<div><a class="sb-brand" href="#/today">난제도감</a><nav class="sb-nav">' + TABS.map(function (t) {
+      return '<a class="sb-item' + (t.id === activeTab ? ' on" aria-current="page' : '') + '" href="#/' + t.id + '">' + esc(t.label) + '</a>';
+    }).join('') + '</nav></div>';
+  }
+  function footer() {
+    return '<div>아직 열려 있는 문제 ' + P.filter(isOpen).length + '개 · 해설 ' + P.length + '편 · 색인 ' + IDX.length + '건</div>'
+      + '<div><a href="privacy.html">개인정보</a><a href="terms.html">약관</a><span>로직크래프트</span></div>';
   }
 
   // ── 라우팅 ──
@@ -614,6 +656,7 @@
     var back = document.getElementById('back');
     var deep = (r.view === 'p' || r.view === 'c' || r.view === 'g');
     back.hidden = !deep;
+    document.body.classList.toggle('deep', deep);
     back.onclick = function () { history.back(); };
 
     var activeTab = deep ? '' : r.view;
@@ -622,6 +665,7 @@
         + '<span class="ti">' + t.icon + '</span><span class="tl">' + esc(t.label) + '</span></a>';
     }).join('');
     document.getElementById('sidebar').innerHTML = sidebar(activeTab);
+    document.getElementById('foot').innerHTML = footer();
 
     if (r.view === 'today') bindToday();
     if (r.view === 'g') bindGroup();
