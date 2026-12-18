@@ -148,7 +148,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   </label>
   <button class="btn main" type="submit" data-t="fb"></button>
   <p class="msg" id="msg" role="status"></p>
-  <p class="fine" data-t="fine"></p>
+  <p class="fine"><span data-t="fine"></span> <a id="priv" href="privacy.html" data-t="priv"></a></p>
  </form>
 </div></section>
 </main>
@@ -178,7 +178,7 @@ const T = {
   jp: "We're making Korean Unlocked for iPhone and Android, with more words from dramas, K-pop and TOPIK. Leave your email and we'll write once, on launch day.",
   fe: "Email", fl: "Your Korean level",
   o1: "Beginner", o2: "Intermediate", o3: "Advanced", o4: "Preparing for TOPIK",
-  fb: "Email me at launch", fine: "We use your email for that one message and don't share it.",
+  fb: "Email me at launch", fine: "We use your email for that one message. Google Sheets stores it for us.", priv: "What we collect and how to delete it",
   ok: "You're on the list. Thanks.", bad: "Please check your email address.", err: "That didn't go through. Please try again.",
   words: "Words with"
  },
@@ -196,7 +196,7 @@ const T = {
   jp: "Chúng tôi đang làm ứng dụng Korean Unlocked cho iPhone và Android, có thêm từ trong phim, K-pop và TOPIK. Để lại email, chúng tôi sẽ báo một lần vào ngày ra mắt.",
   fe: "Email", fl: "Trình độ tiếng Hàn",
   o1: "Mới bắt đầu", o2: "Trung cấp", o3: "Cao cấp", o4: "Đang ôn thi TOPIK",
-  fb: "Báo cho tôi", fine: "Email chỉ dùng để gửi một tin này và không chia sẻ cho bên khác.",
+  fb: "Báo cho tôi", fine: "Email chỉ dùng để gửi một tin này và được lưu trong Google Sheets.", priv: "Chúng tôi thu thập gì và cách xóa",
   ok: "Đăng ký thành công. Cảm ơn bạn!", bad: "Vui lòng kiểm tra lại email.", err: "Chưa gửi được. Vui lòng thử lại.",
   words: "Từ chứa chữ",
   fa: "Tất cả", fs: "Giống tiếng Việt", ff: "Từ dễ nhầm",
@@ -234,6 +234,7 @@ function visible(r) {
 function render() {
  const t = T[lang];
  document.documentElement.lang = lang;
+ document.getElementById("priv").href = "privacy.html#" + lang;
  document.querySelectorAll("[data-t]").forEach(el => { const k = el.dataset.t; if (t[k] != null) el.textContent = t[k]; });
  document.getElementById("n-free").textContent = DRAMA.words.length;
  document.getElementById("n-min").textContent = 6;
