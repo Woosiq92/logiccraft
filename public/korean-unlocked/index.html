@@ -298,7 +298,8 @@ document.getElementById("form").addEventListener("submit", async e => {
  const btn = e.target.querySelector("button"); btn.disabled = true;
  let known = 0; try { known = Object.values(JSON.parse(localStorage.getItem("ku-progress") || "{}")).filter(x => x.s === "known").length; } catch (err) {}
  try {
-  await send({ t: "signup", email, level: document.getElementById("level").value, lang, ref, opened: opened + " / try " + known });
+  const res = await fetch(API, { method: "POST", body: new URLSearchParams({ t: "signup", email, level: document.getElementById("level").value, lang, ref, opened: opened + "/" + known }) });
+  if ((await res.text()) !== "ok") throw new Error("not saved");
   msg.textContent = t.ok; e.target.reset();
  } catch (err) { msg.textContent = t.err; }
  btn.disabled = false;
