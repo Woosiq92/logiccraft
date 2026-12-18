@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korean Roots: learn Korean words through hanja</title>
-<meta name="description" content="50 hanja roots that unlock everyday Korean words. Free sample cards in English and Vietnamese.">
-<meta property="og:title" content="Korean Roots: learn Korean words through hanja">
-<meta property="og:description" content="50 hanja roots that unlock everyday Korean words. Free sample cards in English and Vietnamese.">
+<title>Korean Unlocked: Korean words from K-dramas, taken apart by syllable</title>
+<meta name="description" content="Try 30 K-drama words for free. See what each syllable means, then guess new words. In English and Vietnamese.">
+<meta property="og:title" content="Korean Unlocked: Korean words from K-dramas, taken apart by syllable">
+<meta property="og:description" content="Try 30 K-drama words for free. See what each syllable means, then guess new words. In English and Vietnamese.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +68,12 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px}
 .word .g{font-size:16px}
 .word .v{grid-column:2;font-size:14px;color:var(--soft)}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;margin-right:8px;vertical-align:1px}
-.tag.s{background:#d9f2e3;color:#145a32}.tag.c{background:#fdf0c4;color:#6b4e00}.tag.f{background:#fde0dc;color:#9b1c0f}
+.tag.s{background:#d9f2e3;color:#145a32}.tag.c{background:#fdf0c4;color:#6b4e00}.tag.f{background:#fde0dc;color:#9b1c0f}.tag.x{background:#e6e9f0;color:#465066}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pk{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:16px;padding:18px;text-decoration:none;border:2px solid transparent}
+.pk.free{border-color:var(--yel)}
+.pk b{font-size:18px}.pk .ko{font-weight:600}.pk .st{font-size:14px;color:var(--soft);margin-top:auto}
+.alt{border-top:1px solid var(--line)}
 .join{background:var(--deep);color:#fff}
 .join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .join p{color:#dfe6f7}
@@ -86,7 +91,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 </head>
 <body>
 <header><div class="wrap">
- <a class="brand" href="#top">Korean <span>Roots</span></a>
+ <a class="brand" href="#top">Korean <span>Unlocked</span></a>
  <div class="lang" role="group" aria-label="Language">
   <button type="button" id="l-en" aria-pressed="true">English</button>
   <button type="button" id="l-vi" aria-pressed="false">Tiếng Việt</button>
@@ -99,22 +104,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   <h1 data-t="h1"></h1>
   <p class="lead" data-t="lead"></p>
   <div class="cta">
-   <a class="btn main" href="#join" data-t="cta1"></a>
-   <a class="btn ghost" href="#roots" data-t="cta2"></a>
+   <a class="btn main" href="try/" data-t="cta1"></a>
+   <a class="btn ghost" href="#join" data-t="cta2"></a>
   </div>
   <div class="stats">
-   <div><b>50</b><span data-t="st1"></span></div>
-   <div><b>150</b><span data-t="st2"></span></div>
-   <div id="st3"></div>
+   <div><b id="n-free"></b><span data-t="st1"></span></div>
+   <div><b id="n-min"></b><span data-t="st2"></span></div>
   </div>
  </div>
  <div class="demo" aria-hidden="true">
-  <div><div class="big hz">學</div><div class="snd" id="demo-snd"></div></div>
+  <div><div class="big hz">告</div><div class="snd" id="demo-snd"></div></div>
   <ul id="demo-list"></ul>
  </div>
 </div></div>
 
-<section id="roots"><div class="wrap">
+<section id="packs"><div class="wrap">
+ <h2 data-t="ph"></h2>
+ <p class="sub" data-t="pp"></p>
+ <div class="packs" id="packlist"></div>
+</div></section>
+
+<section id="roots" class="alt"><div class="wrap">
  <h2 data-t="h2"></h2>
  <p class="sub" data-t="sub"></p>
  <div class="bar" id="filters" hidden></div>
@@ -149,50 +159,60 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 </div></footer>
 
 <script src="roots.js"></script>
+<script src="try/data.js"></script>
 <script>
 {
 const API = "https://script.google.com/macros/s/AKfycbzxzeZNfmVfPwOH3hzZQ39pYrolNmtehm3eCsz72ojTKWrcgRz1_BuoGXc8EP_Rc-JmBA/exec";
 const T = {
  en: {
-  h1: "Learn one hanja. Read a family of Korean words.",
-  lead: "More than half of the words in the standard Korean dictionary come from Chinese characters. Learn the root 學 (hak, study) once, and 학생, 대학 and 과학 stop being three separate words to memorize.",
-  cta1: "Join the waitlist", cta2: "Browse 50 roots",
-  st1: "roots", st2: "everyday words",
-  h2: "50 roots, free to try",
-  sub: "Tap a character to see the words it builds. The root is marked in each word.",
-  jh: "Want the full app?",
-  jp: "We're building a swipe-card app for intermediate learners and TOPIK II: hundreds of roots, the words they build, and quick review. Leave your email and we'll write once when it launches.",
+  h1: "Learn the Korean you keep hearing in K‑dramas.",
+  lead: "고백 is the scene where someone finally says \"I like you.\" The first syllable, 告, means \"tell.\" You will hear it again when a detective gives a warning (경고) and when someone calls the police (신고).",
+  cta1: "Try 30 drama words free", cta2: "Tell me when the app is out",
+  st1: "free drama words", st2: "words in each round, then a short quiz",
+  ph: "Pick the words you already hear",
+  pp: "Each card has the word, a line you might hear in a drama, and what its syllables mean. Then you guess a word you haven't seen. The K-drama pack is free here, with no sign-up.",
+  free: "Free now. Start", soon: "Coming with the app",
+  h2: "The syllables behind the words",
+  sub: "Many Korean words are built from Chinese characters (hanja). Tap one of these 50 to see words that use it.",
+  jh: "Get one email when the app is out",
+  jp: "We're making Korean Unlocked for iPhone and Android, with more words from dramas, K-pop and TOPIK. Leave your email and we'll write once, on launch day.",
   fe: "Email", fl: "Your Korean level",
   o1: "Beginner", o2: "Intermediate", o3: "Advanced", o4: "Preparing for TOPIK",
-  fb: "Notify me", fine: "One email at launch. No spam, and we never share your address.",
-  ok: "You're on the list. Thanks.", bad: "Please check your email address.", err: "Something went wrong. Please try again.",
-  root: "Root", words: "Words with"
+  fb: "Email me at launch", fine: "We use your email for that one message and don't share it.",
+  ok: "You're on the list. Thanks.", bad: "Please check your email address.", err: "That didn't go through. Please try again.",
+  words: "Words with"
  },
  vi: {
-  h1: "Học một chữ Hán. Hiểu cả loạt từ tiếng Hàn.",
-  lead: "Rất nhiều từ tiếng Hàn có gốc Hán, giống như từ Hán Việt. Biết 學 đọc là \"học\" thì 학생 (học sinh), 대학 (đại học), 과학 (khoa học) là gần như đoán ngay được nghĩa.",
-  cta1: "Đăng ký nhận tin", cta2: "Xem 50 chữ gốc",
-  st1: "chữ gốc", st2: "từ thông dụng",
-  st3: "từ dễ nhầm: âm Hán Việt giống mà nghĩa khác",
-  h2: "50 chữ gốc, dùng thử miễn phí",
-  sub: "Chạm vào một chữ để xem các từ tiếng Hàn và âm Hán Việt. Chú ý những từ dễ nhầm: 방문 (訪問) có âm Hán Việt là \"phỏng vấn\" nhưng nghĩa là \"thăm, đến thăm\".",
-  jh: "Bạn muốn dùng bản đầy đủ?",
-  jp: "Chúng tôi đang làm ứng dụng flashcard cho người học trình độ trung cấp và ôn TOPIK II: hàng trăm chữ gốc, các từ ghép từ chúng và chế độ ôn tập nhanh. Để lại email, chúng tôi sẽ chỉ báo một lần khi ứng dụng ra mắt.",
+  h1: "Học những từ tiếng Hàn bạn hay nghe trong phim.",
+  lead: "고백 là cảnh tỏ tình trong phim Hàn. Âm tiết đầu tiên là 告, âm Hán Việt là \"cáo\". Bạn sẽ gặp lại chữ này trong 경고 (cảnh cáo) và 신고 (trình báo cảnh sát).",
+  cta1: "Học thử 30 từ trong phim", cta2: "Báo cho tôi khi có ứng dụng",
+  st1: "từ trong phim, miễn phí", st2: "từ mỗi lượt, sau đó là câu đố ngắn",
+  ph: "Chọn những từ bạn đã nghe quen",
+  pp: "Mỗi thẻ có một từ, một câu như trong phim, nghĩa của từng âm tiết và âm Hán Việt. Sau đó bạn đoán nghĩa một từ mới. Gói phim Hàn miễn phí, không cần đăng ký.",
+  free: "Miễn phí. Bắt đầu", soon: "Sẽ có trong ứng dụng",
+  h2: "Những chữ Hán đằng sau các từ",
+  sub: "Chạm vào một trong 50 chữ để xem các từ tiếng Hàn và âm Hán Việt. Chú ý những từ dễ nhầm: 방문 (訪問) có âm Hán Việt là \"phỏng vấn\" nhưng nghĩa là \"thăm\".",
+  jh: "Nhận một email khi ứng dụng ra mắt",
+  jp: "Chúng tôi đang làm ứng dụng Korean Unlocked cho iPhone và Android, có thêm từ trong phim, K-pop và TOPIK. Để lại email, chúng tôi sẽ báo một lần vào ngày ra mắt.",
   fe: "Email", fl: "Trình độ tiếng Hàn",
   o1: "Mới bắt đầu", o2: "Trung cấp", o3: "Cao cấp", o4: "Đang ôn thi TOPIK",
-  fb: "Báo cho tôi", fine: "Chỉ một email khi ra mắt. Không spam, không chia sẻ email của bạn cho bên khác.",
-  ok: "Đăng ký thành công. Cảm ơn bạn!", bad: "Vui lòng kiểm tra lại email.", err: "Có lỗi xảy ra. Vui lòng thử lại.",
-  root: "Chữ gốc", words: "Từ chứa chữ",
+  fb: "Báo cho tôi", fine: "Email chỉ dùng để gửi một tin này và không chia sẻ cho bên khác.",
+  ok: "Đăng ký thành công. Cảm ơn bạn!", bad: "Vui lòng kiểm tra lại email.", err: "Chưa gửi được. Vui lòng thử lại.",
+  words: "Từ chứa chữ",
   fa: "Tất cả", fs: "Giống tiếng Việt", ff: "Từ dễ nhầm",
-  ms: "Giống tiếng Việt", mc: "Gần giống", mf: "Dễ nhầm"
+  ms: "Giống tiếng Việt", mc: "Gần giống", mf: "Dễ nhầm", mx: "Tiếng Việt không dùng"
  }
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const R = window.ROOTS || [];
-const nF = R.reduce((a, r) => a + r.w.filter(w => w.m === "f").length, 0);
+const PACKS = window.DATA.packs, DRAMA = PACKS.find(p => p.id === "drama");
+const pick = k => Object.assign({}, R.flatMap(r => r.w).find(w => w.k === k), DRAMA.words.concat(DRAMA.quiz).find(w => w.k === k));
+const DEMO = ["고백", "경고", "신고"].map(pick);
 let lang = "en", open = -1, filter = "all", opened = 0;
-try { const s = localStorage.getItem("kroots-lang"); if (s === "vi" || s === "en") lang = s; else if ((navigator.language || "").startsWith("vi")) lang = "vi"; } catch (e) {}
-const ref = (new URLSearchParams(location.search).get("ref") || document.referrer || "").slice(0, 200);
+try { const s = localStorage.getItem("ku-lang"); if (s === "vi" || s === "en") lang = s; else if ((navigator.language || "").startsWith("vi")) lang = "vi"; } catch (e) {}
+// keep the first source: coming back from the trial must not replace it
+let ref = new URLSearchParams(location.search).get("ref") || "";
+try { ref = (ref || sessionStorage.getItem("ku-ref") || document.referrer).slice(0, 200); sessionStorage.setItem("ku-ref", ref); } catch (e) {}
 const mark = (h, root) => [...h].map(c => c === root ? "<em>" + esc(c) + "</em>" : esc(c)).join("");
 
 function send(data) {
@@ -215,13 +235,17 @@ function render() {
  const t = T[lang];
  document.documentElement.lang = lang;
  document.querySelectorAll("[data-t]").forEach(el => { const k = el.dataset.t; if (t[k] != null) el.textContent = t[k]; });
- document.getElementById("st3").innerHTML = lang === "vi" ? `<b>${nF}</b><span>${esc(t.st3)}</span>` : "";
+ document.getElementById("n-free").textContent = DRAMA.words.length;
+ document.getElementById("n-min").textContent = 6;
+ document.getElementById("packlist").innerHTML = PACKS.map(p => {
+  const free = p.id === "drama", tag = free ? "a" : "div";
+  return `<${tag} class="pk${free ? " free" : ""}"${free ? ' href="try/"' : ""}><b>${p.icon} ${esc(p[lang])}</b><span class="st">${free ? esc(t.free) + " →" : esc(t.soon)}</span></${tag}>`;
+ }).join("");
  document.getElementById("l-en").setAttribute("aria-pressed", lang === "en");
  document.getElementById("l-vi").setAttribute("aria-pressed", lang === "vi");
- const r0 = R[0];
- document.getElementById("demo-snd").textContent = lang === "vi" ? r0.ko + " · " + r0.hv : r0.ko + " · " + r0.en;
- document.getElementById("demo-list").innerHTML = r0.w.map(w =>
-  `<li><b>${esc(w.k)}</b><span class="hz">${mark(w.h, r0.h)}</span><i>${esc(lang === "vi" ? w.hv : w.en)}</i></li>`).join("");
+ document.getElementById("demo-snd").textContent = lang === "vi" ? "고 · cáo" : "고 · tell";
+ document.getElementById("demo-list").innerHTML = DEMO.map(w =>
+  `<li><b>${esc(w.k)}</b><span class="hz">${mark(w.h, "告")}</span><i>${esc(lang === "vi" ? w.vi : w.en)}</i></li>`).join("");
  const fb = document.getElementById("filters");
  fb.hidden = lang !== "vi";
  if (lang === "vi") fb.innerHTML = [["all", t.fa], ["s", t.fs], ["f", t.ff]].map(([k, l]) =>
@@ -261,7 +285,7 @@ document.getElementById("filters").addEventListener("click", e => {
  const b = e.target.closest(".chip"); if (!b) return;
  filter = b.dataset.f; open = -1; render();
 });
-function setLang(l) { lang = l; filter = "all"; try { localStorage.setItem("kroots-lang", l); } catch (e) {} render(); placePanel(); }
+function setLang(l) { lang = l; filter = "all"; try { localStorage.setItem("ku-lang", l); } catch (e) {} render(); placePanel(); }
 document.getElementById("l-en").addEventListener("click", () => setLang("en"));
 document.getElementById("l-vi").addEventListener("click", () => setLang("vi"));
 addEventListener("resize", placePanel);
@@ -271,15 +295,16 @@ document.getElementById("form").addEventListener("submit", async e => {
  const t = T[lang], msg = document.getElementById("msg"), email = document.getElementById("email").value.trim();
  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = t.bad; return; }
  const btn = e.target.querySelector("button"); btn.disabled = true;
+ let known = 0; try { known = Object.values(JSON.parse(localStorage.getItem("ku-progress") || "{}")).filter(x => x.s === "known").length; } catch (err) {}
  try {
-  await send({ t: "signup", email, level: document.getElementById("level").value, lang, ref, opened: String(opened) });
+  await send({ t: "signup", email, level: document.getElementById("level").value, lang, ref, opened: opened + " / try " + known });
   msg.textContent = t.ok; e.target.reset();
  } catch (err) { msg.textContent = t.err; }
  btn.disabled = false;
 });
 
 render();
-try { if (!sessionStorage.getItem("kroots-v")) { sessionStorage.setItem("kroots-v", "1"); send({ t: "visit", lang, ref }).catch(() => {}); } } catch (e) {}
+try { if (!sessionStorage.getItem("ku-visit")) { sessionStorage.setItem("ku-visit", "1"); send({ t: "visit", lang, ref }).catch(() => {}); } } catch (e) {}
 }
 </script>
 </body>
