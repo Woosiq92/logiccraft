@@ -1,35 +1,37 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
 ---
 
 <Layout
   title="양면 — 뉴스 한 장, 양쪽 입장 한 줄 · 로직크래프트"
-  description="양면은 정치 쟁점 하나를 카드 한 장에 담은 앱입니다. 확인된 사실을 먼저 보여 주고, 찬성과 반대의 이유를 한 줄씩 나란히 놓습니다. 출시 준비 중입니다."
+  description="슥터디 앱 첫 화면에서 양면을 열면 요즘 쟁점을 사실, 찬성, 반대로 나눠 읽을 수 있습니다. 사안마다 출처를 붙였고, 읽기 전과 읽은 뒤의 생각은 기기에만 저장됩니다."
   image="/og/yangmyeon.png"
 >
   <section class="edu-hero">
     <div class="wrap web-hero-inner">
       <div class="web-hero-copy">
-        <p class="edu-eyebrow">PRODUCT · 양면</p>
+        <p class="edu-eyebrow">슥터디 · 양면</p>
         <h1>뉴스 한 장,<br />양쪽 입장 한 줄.</h1>
         <p class="web-lede">
-          정치 쟁점 하나를 카드 한 장에 담았습니다. 무슨 일이 있었는지와 확인된 사실을 먼저
-          보여 주고, 찬성과 반대가 왜 그렇게 생각하는지 한 줄씩 나란히 놓습니다.
+          양면은 <a href="/apps/etymo-swipe/">슥터디</a> 앱 첫 화면에서 엽니다. 요즘 쟁점을 사실, 찬성, 반대로
+          나눠 카드로 넘겨 보고, 사안마다 출처를 확인할 수 있습니다.
         </p>
-        <div class="web-cta"><span class="cta soon">App Store · Google Play 출시 준비 중</span></div>
+        <div class="web-cta"><StoreButtons ios="https://apps.apple.com/kr/app/id6832435104" play="https://play.google.com/store/apps/details?id=kr.logiccraft.etymoswipe" /></div>
         <p class="web-note">
-          사안마다 찬성·반대를 누르면 내가 어느 쪽에 가까운지 보여 줍니다. 누른 기록은 폰
-          안에만 남고 서버로 가지 않습니다. 어느 쪽이 옳은지는 정해 주지 않습니다.
+          슥터디 1.7부터 있습니다. 읽기 전과 읽은 뒤의 생각을 누르고 메모를 남길 수 있고, 답이
+          모이면 내가 어느 쪽에 가까운지 보여 줍니다. 답과 메모는 폰 안에만 저장됩니다. 볼 때
+          인터넷이 필요합니다.
         </p>
       </div>
       <div class="web-hero-shot">
-        <img src="/screens/yangmyeon/app-open.png" alt="양면 앱 화면 — 쟁점 카드를 누르면 핵심 사실과 찬성·반대 입장이 나란히 나온다" width="780" height="1688" loading="eager" />
+        <img src="/screens/yangmyeon/in-sukstudy.png" alt="슥터디 안의 양면 화면. 급발진 의심 사고 사안의 첫 카드에서 읽기 전 생각을 찬성, 모르겠어요, 반대 중에 고른다" width="780" height="1691" loading="eager" />
       </div>
     </div>
   </section>
 
   <section class="wrap web-links">
-    <p class="links"><a href="/apps/yangmyeon/support">고객 지원</a> · <a href="/apps/yangmyeon/privacy">개인정보 처리방침</a> · <a href="/apps/yangmyeon/terms">이용약관</a> · <a href="/apps">← 제품 목록</a></p>
+    <p class="links"><a href="/apps/yangmyeon/support">고객 지원</a> · <a href="/apps/etymo-swipe/privacy">개인정보 처리방침</a> · <a href="/apps/etymo-swipe/terms">이용약관</a> · <a href="/apps">← 제품 목록</a></p>
   </section>
 </Layout>
 
@@ -40,10 +42,6 @@ import Layout from '../../../layouts/Layout.astro';
   .web-hero-copy h1 { font-size: clamp(2rem, 5.2vw, 2.9rem); margin: 0.5rem 0 0; line-height: 1.18; letter-spacing: -0.02em; color: var(--ink); }
   .web-lede { color: var(--muted); margin: 1.1rem 0 0; line-height: 1.8; max-width: 44ch; }
   .web-cta { margin-top: 1.7rem; }
-  .cta { display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 14px; font-weight: 700; font-size: 1.06rem; background: var(--accent); color: #fff; box-shadow: 0 12px 28px rgba(47,99,244,.32); transition: transform .2s var(--ease), box-shadow .2s; }
-  .cta.soon { background: rgba(255,255,255,.12); box-shadow: none; font-size: 0.98rem; cursor: default; }
-  .cta.soon:hover { transform: none; box-shadow: none; }
-  .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(47,99,244,.4); }
   .web-note { color: var(--muted); margin: 1.4rem 0 0; line-height: 1.75; font-size: 0.95rem; max-width: 46ch; }
   .web-hero-shot { display: flex; justify-content: center; }
   .web-hero-shot img { width: 100%; max-width: 320px; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }

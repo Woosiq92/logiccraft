@@ -1,0 +1,83 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const faqs = [
+  {
+    q: '답을 알려 주나요?',
+    a: '알려 주지 않아요. 풀이에서 식이 처음 달라진 줄을 표시하고, 그 줄이 어떤 생각에서 나왔는지 확인 문제로 다시 봅니다. 고친 풀이는 학생이 직접 적어요.',
+  },
+  {
+    q: '답만 적었더니 진단을 안 해요.',
+    a: '씽크트레이스는 풀이 과정을 보고 진단해서, 답만 적으면 어디서 생각이 달라졌는지 알기 어려워요. 틀린 답 하나만으로 짐작되는 실수가 있으면 확인 문제를 내지만, 그 밖에는 중간 식이 필요해요. 단계 문제에서는 중간 식을 한 줄 이상 적어 주세요. 인수분해처럼 한 줄로 쓰는 게 자연스러운 단계는 예외예요.',
+  },
+  {
+    q: '계산 실수인데 오개념이라고 해요.',
+    a: '진단은 정해 둔 규칙으로 계산한 추정이라, 계산 실수와 오개념의 답이 같으면 오개념으로 짚을 때가 있어요. 그래서 바로 정하지 않고 확인 문제 두 개를 냅니다. 확인 문제에서 같은 실수가 나오지 않으면 "이번 풀이에서 생긴 실수일 수 있어요"라고 알려 줘요. 잘못 짚은 풀이를 메일로 보내 주시면 고치는 데 씁니다.',
+  },
+  {
+    q: '어떤 단원을 다루나요?',
+    a: '초등 덧셈·뺄셈부터 고등 미적분·확률까지 39개 단원이에요. 진도 화면 위의 단원 고르기에서 학교급별로 볼 수 있어요. 도형, 그래프 읽기처럼 식으로 풀지 않는 단원은 다루지 않아요.',
+  },
+  {
+    q: '사진으로 찍은 풀이도 되나요?',
+    a: '아직은 안 돼요. 휴대폰 수식 자판으로 한 줄씩 적어 주세요.',
+  },
+  {
+    q: '풀이 기증은 무엇인가요?',
+    a: '설정에서 켜면, 진단한 풀이의 문제 식·풀이 줄·진단 결과를 이름 없이 보내 진단 엔진을 고치는 데 씁니다. 처음에는 꺼져 있고 언제든 끌 수 있어요. 보내는 항목은 개인정보 처리방침에 적어 두었어요.',
+  },
+  {
+    q: '기록을 옮기거나 지우고 싶어요.',
+    a: '진도와 진단 기록은 이 기기에만 저장돼요. 설정 화면의 "기록 내려받기"로 파일을 저장하거나 보낼 수 있어요. 지울 때는 "이 단원 진도 처음부터"와 "진단 기록 지우기"를 쓰고, 앱을 삭제하면 모두 지워져요.',
+  },
+];
+---
+
+<Layout
+  title="씽크트레이스 — 고객 지원 · 로직크래프트"
+  description="씽크트레이스 고객 지원. 자주 묻는 질문과 문의 안내."
+>
+  <section class="wrap page-head">
+    <p class="eyebrow">고객 지원</p>
+    <h1>씽크트레이스</h1>
+    <p>수학 풀이를 한 줄씩 적으면 처음 틀린 줄과 그 이유를 찾아 줍니다.</p>
+  </section>
+
+  <section class="wrap faq">
+    <h2>자주 묻는 질문</h2>
+    {faqs.map((f) => (
+      <div class="qa">
+        <p class="q">Q. {f.q}</p>
+        <p class="a">{f.a}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap contact">
+    <h2>문의하기</h2>
+    <p class="muted">잘못 짚은 진단, 버그 신고, 기능 제안, 그 외 모든 문의</p>
+    <a class="mail" href="mailto:logiccraftmarketing@gmail.com?subject=[씽크트레이스] 문의">logiccraftmarketing@gmail.com</a>
+    <p class="muted small">평일 24시간 내 회신 드립니다.</p>
+    <p class="links"><a href="/apps/eqdiag/privacy">개인정보 처리방침</a> · <a href="/apps/eqdiag/terms">이용약관</a> · <a href="/apps">← 제품 목록</a></p>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+  .page-head h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0.3rem 0 0; }
+  .page-head p { color: var(--sub); margin: 0.8rem 0 0; }
+  .faq { padding-top: 1rem; max-width: 760px; }
+  .faq h2, .contact h2 { font-size: 1.3rem; }
+  .qa { padding: 1rem 0; border-bottom: 1px solid #eee; }
+  .qa:last-child { border-bottom: none; }
+  .q { font-weight: 700; margin: 0 0 0.4rem; }
+  .a { color: var(--sub); margin: 0; line-height: 1.7; }
+  .contact { padding-top: 2rem; padding-bottom: 4rem; max-width: 760px; }
+  .contact .mail {
+    display: inline-block; margin: 0.4rem 0; padding: 0.7rem 1.5rem;
+    background: var(--accent); color: #fff; border-radius: 999px; font-weight: 700;
+  }
+  .muted { color: var(--sub); }
+  .small { font-size: 0.9rem; }
+  .links { margin-top: 1.5rem; font-size: 0.95rem; }
+</style>

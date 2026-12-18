@@ -28,9 +28,9 @@ const steps = ['틀림', '3일 뒤', '7일 뒤', '21일 뒤', '뗌'];
 
 const shots = [
   { file: 'run.png', alt: '푸는 중 화면. 밀린 문항 수와 남은 시간' },
-  { file: 'report.png', alt: '회차 리포트 화면. 유형별 정답률과 문항별 시간' },
+  { file: 'report.png', alt: '회차 리포트 화면. 정답률과 먼저 볼 오답, 시간 배분' },
   { file: 'why.png', alt: '이 오답 화면. 고른 오답을 짚는 문장' },
-  { file: 'trend.png', alt: '추세 화면. 회차마다 정답률과 미착수 변화' },
+  { file: 'trend.png', alt: '분석 화면. 회차마다 정답률과 미착수 변화' },
   { file: 'traps.png', alt: '되풀이되는 함정 화면. 같은 오답을 모은 목록' },
 ];
 ---
@@ -44,7 +44,7 @@ const shots = [
     icon="/icons/dailyncs.png" name="데일리 NCS" lede="어디서 무너졌는지가 남습니다."
     ios="https://apps.apple.com/kr/app/id6801173685" play="https://play.google.com/store/apps/details?id=kr.logiccraft.dailyncs"
     badges={['광고 없음', '로그인 없음', '오프라인 동작', '3회차 무료']}
-    shots={[`${S}/h-home.jpg`, `${S}/h-trend.jpg`, `${S}/h-cumulative.jpg`]}
+    shots={[`${S}/h-home.jpg`, `${S}/h-trend.jpg`, `${S}/h-report.jpg`]}
   >공기업 NCS 필기,<br />오늘 상태부터 잽니다.</ProductHero>
 
   <!-- THREE AXES -->
