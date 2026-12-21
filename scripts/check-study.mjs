@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {names,make,labels} from '../public/study/tasks.mjs'
+import {names,make,labels} from '../src/data/practice/tasks.mjs'
 import {notes} from '../src/data/notes.mjs'
 let total=0
 for(const s of Object.keys(names)){

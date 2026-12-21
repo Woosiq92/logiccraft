@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro'
 import {notes} from '../../../data/notes.mjs'
-import {make,names} from '../../../../public/study/tasks.mjs'
+import {make,names} from '../../../../src/data/practice/tasks.mjs'
 export function getStaticPaths(){
  return Object.entries(notes).flatMap(([exam,list])=>list.map((_,i)=>({params:{exam,topic:'lesson-'+(i+1)},props:{i}})))
 }
@@ -24,7 +24,7 @@ const schema={'@context':'https://schema.org','@type':'Article',headline:title,d
 <p class="text">{tasks[0].passage}</p>
 {tasks.map((t,j)=><section><strong>{j+1}. {t.q}</strong><ol>{choices(t).map(o=><li>{o}</li>)}</ol><details><summary>정답과 풀이 보기</summary><p><b>{t.options[0]}</b><br/>{t.why}</p></details></section>)}
 <h2>복습할 때</h2><p>{tip}</p>
-<a class="btn btn-primary" href={'/'+exam+'/?practice='+i}>이 유형 연습하기</a>
+<a class="btn btn-primary" href={'/'+exam+'/#trial'}>대표 문제 체험하기</a>
 <h2>이어서 읽기</h2>{[1,2].map(k=><p><a href={'/'+exam+'/guide/lesson-'+((i+k)%6+1)+'/'}>{notes[exam][(i+k)%6][0]}</a></p>)}
 </article>
 </Layout>

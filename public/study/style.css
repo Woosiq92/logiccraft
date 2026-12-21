@@ -44,3 +44,26 @@ html.training{overflow:hidden}
 .lc .cells:first-of-type{font-weight:700;color:var(--tone)}
 .lc .bar{margin-top:0}
 @media(max-width:540px){.lc .passage{font-size:16px;line-height:1.68}.lc .map{gap:0}.lc .map span,.lc .map strong{padding:4px 12px}}
+#desk[hidden]{display:none}
+#desk:not([hidden]){padding:16px 22px}
+.lc button.para{padding:10px 6px;margin-bottom:6px;white-space:pre-wrap;font:inherit;text-align:left;background:transparent;width:100%}
+.lc button.para.selected{background:#fff0ae;border-color:#d4ad3b}
+.lc .sheet{overflow:auto;margin:18px 0}
+.lc table{width:100%;border-collapse:collapse}
+.lc td{padding:9px;border:1px solid #d6dfec;font-size:15px}
+.lc tr:first-child{background:var(--soft)}
+.lc .mx-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:345px;gap:5px;margin:auto}
+.lc .mx-cell{border:1px solid #d8def0;aspect-ratio:1;min-width:0;display:grid;place-items:center;border-radius:12px;font-size:26px}
+.lc .mx-cell svg{width:90%;height:auto}
+.lc .figure{text-align:center;margin:24px 0}
+.lc .sp-fig svg{width:min(240px,80%);height:auto}
+.lc .seq{font-size:25px;font-weight:bold;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.lc :is(.choice,.frame details,.solution) svg{width:82px;height:82px;vertical-align:middle}
+.lc .choice .opt-num{background:none}
+.lc .solution{white-space:pre-line}
+.lc .frame .solution .stores a{white-space:nowrap}
+.lc .frame .solution .stores img{max-width:100%}
+.lc .frame .solution .stores a{min-width:0}
+.lc .frame .solution .stores{flex-wrap:wrap}
+.lc .choice:focus-visible{outline:3px solid var(--tone)}
+#today{scroll-margin-top:120px}

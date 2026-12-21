@@ -1,1 +1,1 @@
-export {study,math} from '../../public/study/bank.mjs'
+export {study,math} from './practice/bank.mjs'
