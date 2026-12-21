@@ -1,0 +1,103 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import { getCollection } from 'astro:content'
+import { exams } from '../../../data/exams.mjs'
+
+export async function getStaticPaths() {
+  const all = await getCollection('guides')
+  return Object.keys(exams)
+    .map((exam) => ({ exam, list: all.filter((e) => e.id.startsWith(exam + '/')).sort((a, b) => a.data.order - b.data.order) }))
+    .filter((x) => x.list.length > 0)
+    .map(({ exam, list }) => ({ params: { exam }, props: { list } }))
+}
+
+const { list } = Astro.props
+const { exam } = Astro.params
+const meta = exams[exam]
+const cats = meta.categories.filter((c) => list.some((e) => e.data.category === c))
+const url = `https://logiccraft.co.kr/${exam}/guide/`
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${meta.name} 공부법 칼럼`, url, inLanguage: 'ko',
+    mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: url + e.id.split('/')[1] + '/', name: e.data.title })) },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'LogicCraft', item: 'https://logiccraft.co.kr/' },
+      { '@type': 'ListItem', position: 2, name: meta.name + ' 무료 훈련', item: `https://logiccraft.co.kr/${exam}/` },
+      { '@type': 'ListItem', position: 3, name: '공부법 칼럼', item: url },
+    ],
+  },
+]
+---
+<Layout title={`${meta.name} 공부법 칼럼 ${list.length}편 | ${meta.app}`} description={`${meta.name} 독학 순서, 유형별 풀이법, 시간 관리를 예제 문제와 해설로 정리한 무료 칼럼 ${list.length}편입니다. 칼럼을 읽고 무료 문제로 바로 연습할 수 있어요.`} image={meta.shot}>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<div class="guides" style={'--accent:' + meta.color} data-exam={exam}>
+  <nav class="crumb" aria-label="현재 위치"><a href={`/${exam}/`}>{meta.name} 무료 훈련</a> / <span>공부법 칼럼</span></nav>
+  <h1>{meta.name} 공부법 칼럼</h1>
+  <p class="lead">유형별 풀이 방법과 공부 순서를 직접 만든 예제 문제와 해설로 정리했어요. 읽은 뒤에는 <a href={`/${exam}/`}>대표 문제 체험</a>을 시작해 보세요.</p>
+  <div class="tools">
+    <label class="search"><span>칼럼 검색</span><input type="search" placeholder="예: 시간 관리, 오답노트" autocomplete="off" /></label>
+    <div class="filters" role="group" aria-label="분야">
+      <button type="button" aria-pressed="true" data-cat="">전체 {list.length}</button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c} {list.filter((e) => e.data.category === c).length}</button>)}
+    </div>
+  </div>
+  <ol class="list">
+    {list.map((e) => (
+      <li data-cat={e.data.category} data-text={(e.data.title + ' ' + e.data.description + ' ' + e.data.category).toLowerCase()}>
+        <a href={`/${exam}/guide/${e.id.split('/')[1]}/`}><span>{e.data.category}</span><h2>{e.data.title}</h2><p>{e.data.description}</p></a>
+      </li>
+    ))}
+  </ol>
+  <p class="empty" hidden>찾는 칼럼이 없어요. 다른 낱말로 검색해 보세요.</p>
+  <aside class="cta">
+    <img src={meta.icon} alt={meta.app + ' 앱 아이콘'} width="56" height="56" loading="lazy" />
+    <div><h2>{meta.app} 앱</h2><p>{meta.appLine}</p>
+      <div class="buttons"><a href={meta.ios} data-store="ios" rel="noopener">App Store</a><a href={meta.play} data-store="android" rel="noopener">Google Play</a></div></div>
+  </aside>
+</div>
+</Layout>
+<script>
+const root = document.querySelector<HTMLElement>('.guides')!
+const items = [...root.querySelectorAll<HTMLElement>('.list li')]
+const input = root.querySelector<HTMLInputElement>('input')!
+const empty = root.querySelector<HTMLElement>('.empty')!
+let cat = ''
+function apply() {
+  const q = input.value.trim().toLowerCase()
+  let shown = 0
+  for (const li of items) {
+    const ok = (!cat || li.dataset.cat === cat) && (!q || li.dataset.text!.includes(q))
+    li.hidden = !ok
+    if (ok) shown++
+  }
+  empty.hidden = shown > 0
+}
+root.querySelectorAll<HTMLButtonElement>('.filters button').forEach((b) => (b.onclick = () => {
+  cat = b.dataset.cat!
+  root.querySelectorAll('.filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+  apply()
+}))
+input.oninput = apply
+</script>
+<style>
+.guides{width:min(900px,90%);margin:36px auto 90px;color:#1d2735;word-break:keep-all}
+.crumb{font-size:14px;color:#6b7686}.crumb a{color:var(--accent);font-weight:600}
+h1{font-size:clamp(30px,4.6vw,44px);letter-spacing:-.03em;margin:16px 0 10px}.lead{font-size:17px;color:#3e4a5b;line-height:1.7}.lead a{color:var(--accent);font-weight:700}
+.tools{position:sticky;top:0;background:white;padding:12px 0;z-index:2}
+.search{display:block}.search span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.search input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 16px;border:1px solid #cfd7e3;border-radius:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.filters button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid #cfd7e3;background:white;color:#3e4a5b;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.list{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.list a{display:block;height:100%;box-sizing:border-box;padding:18px 20px;border:1px solid #dde3ec;border-radius:18px;color:#1d2735}
+.list a:hover{border-color:var(--accent)}.list span{font-size:13px;font-weight:700;color:var(--accent)}
+.list h2{font-size:18px;line-height:1.45;margin:4px 0 6px}.list p{font-size:14.5px;color:#5a6576;line-height:1.6;margin:0}
+.empty{color:#5a6576}
+.cta{display:flex;gap:16px;align-items:center;margin-top:40px;padding:22px;border-radius:22px;background:linear-gradient(125deg,#f7f9ff,color-mix(in srgb,var(--accent) 14%,white))}
+.cta img{border-radius:14px;flex:none}.cta h2{font-size:20px;margin:0 0 4px}.cta p{margin:0 0 12px;color:#3e4a5b;font-size:15px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons a{padding:10px 16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;border-radius:12px;font-weight:700;background:var(--accent);color:white}
+@media(max-width:640px){.list{grid-template-columns:1fr}.cta{align-items:flex-start}}
+</style>

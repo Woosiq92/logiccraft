@@ -1,5 +1,6 @@
 ---
 import {notes} from '../data/notes.mjs'
+import {getCollection} from 'astro:content'
 import Layout from '../layouts/Layout.astro'
 
 import {study} from '../data/study.mjs'
@@ -7,6 +8,7 @@ export function getStaticPaths(){return Object.keys(study).map(exam=>({params:{e
 const slug=Astro.params.exam
 const [title,app,desc,color,lessons]=study[slug]
 const [id,key,picture]=slug==='ncs'?['6801173685','dailyncs','/screens/dailyncs/run.png']:slug==='gsat'?['6785131602','matrixiq','/screens/matrixiq/question.png']:['6839471117','readmap','/study/map.jpg']
+const guides=(await getCollection('guides')).filter(e=>e.id.startsWith(slug+'/')).sort((a,b)=>a.data.order-b.data.order)
 const count=slug==='gong9'?2:3
 const info={
 leet:['철학 지문 한 편에서 세 입장의 차이를 읽고, 답의 근거가 되는 문단을 찾아보세요.','지식의 근원','합리론 · 경험론 · 칸트','지문 속 개념을 연결하고 논증 구조를 복습하세요.'],
@@ -15,11 +17,14 @@ gong9:['한 편의 역사 지문에서 진술의 주체와 인과관계를 구�
 ncs:['업무 분장표와 일정을 읽고 실무 규정을 적용해 보세요.','공기업 업무 상황','부서 선택 · 일정 조율 · 행동강령','시간을 정해 문제를 풀고 회차별 약점과 오답을 비교하세요.'],
 gsat:['숫자의 규칙과 도형의 변화를 읽고 빈칸을 완성해 보세요.','추론 능력 체험','수열 · 공간 회전 · 행렬추론','더 다양한 도형과 수리 문제로 약한 유형을 집중 연습하세요.']
 }[slug]
+const ios='https://apps.apple.com/kr/app/id'+id
+const appSchema={'@context':'https://schema.org','@type':'SoftwareApplication',name:app,operatingSystem:'iOS, Android',applicationCategory:'EducationalApplication',inLanguage:'ko',url:'https://logiccraft.co.kr/'+slug+'/',downloadUrl:ios,installUrl:'https://play.google.com/store/apps/details?id=kr.logiccraft.'+key,author:{'@type':'Organization',name:'LogicCraft',url:'https://logiccraft.co.kr/'}}
+const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'LogicCraft',item:'https://logiccraft.co.kr/'},{'@type':'ListItem',position:2,name:title+' 무료 훈련',item:'https://logiccraft.co.kr/'+slug+'/'}]}
 const name=title+' 무료 체험 · '+app
 const schema={'@context':'https://schema.org','@type':'LearningResource',name,inLanguage:'ko',description:info[0],isAccessibleForFree:true,url:'https://logiccraft.co.kr/'+slug+'/',learningResourceType:'Practice problems',teaches:info[2]}
 ---
-<Layout title={name} description={info[0]}>
-<script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+<Layout title={name} description={info[0]} image={picture}>
+<script type="application/ld+json" set:html={JSON.stringify([schema,appSchema,crumbs])}/>
 <div class="learn" style={'--accent:'+color} data-exam={slug}>
 <div class="intro">
 <div><b>{app} · 무료 체험</b><h1>{title}<br/>대표 {count}문제</h1><p>{info[0]}</p>
@@ -29,6 +34,10 @@ const schema={'@context':'https://schema.org','@type':'LearningResource',name,in
 <div class="lc" id="desk" data-subject={slug}></div>
 <div id="install"><h2>{app} 앱에서 계속하기</h2><p>{info[3]}</p>
 <div id="stores" class="lc"></div><a href={'/apps/'+key+'/support/'}>이용 안내</a></div>
+{guides.length>0&&<><h2>{title} 공부법 칼럼</h2>
+<p>유형별 풀이법과 공부 순서를 예제 문제와 해설로 정리했습니다.</p>
+<div class="note-links">{guides.slice(0,8).map(e=><a href={'/'+slug+'/guide/'+e.id.split('/')[1]+'/'}>{e.data.title}</a>)}</div>
+<p><a href={'/'+slug+'/guide/'}>칼럼 {guides.length}편 모두 보기</a></p></>}
 <h2>풀이 노트</h2>
 <div class="note-links">{notes[slug].map(([text],i)=><a href={'/'+slug+'/guide/lesson-'+(i+1)+'/'}>{text}</a>)}</div>
 <h2>다른 시험 연습하기</h2>

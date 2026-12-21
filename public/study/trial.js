@@ -37,7 +37,7 @@ function shuffle(row){
  return a
 }
 function startTrial(){
- if(!state||state.done){state={rows:[],order:data.map(shuffle),pos:0,done:false};emit('trial_start')}
+ if(!state||state.done){state={rows:[],order:data.map(shuffle),pos:0,done:false};emit('start')}
  pos=state.pos;ask()
 }
 const seconds=ms=>(ms/1000).toFixed(1)+'초'
@@ -80,13 +80,13 @@ function choose(v){
  show('<small>'+seconds(r.ms)+'</small><h2>'+(v===data[pos].a?'정답입니다':'풀이를 확인하세요')+'</h2>'+explain(pos)+btn(pos===data.length-1?'결과 보기':'다음 문제','next','on'))
 }
 function next(){
- let i=data.findIndex((_,j)=>!state.rows[j])
+ let i=data.findIndex((_,j)=>!state.rows[j]||!('first' in state.rows[j]))
  if(i<0){result();return}
  pos=i;ask()
 }
 function result(){
  stop()
- if(!state.done)emit('trial_complete')
+ if(!state.done)emit('complete')
  state.done=true;save();home()
  const rows=state.rows,held=rows.findIndex(x=>x.pick===null),answered=rows.filter(x=>x.pick!==null).length
  const right=rows.filter((x,i)=>x.pick===data[i].a).length,first=rows.filter((x,i)=>x.first===data[i].a).length

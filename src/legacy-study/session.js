@@ -1,4 +1,4 @@
-import {make,labels,names,reading} from './tasks.mjs'
+import {make,labels,names,reading} from '../data/practice/tasks.mjs'
 const $=s=>document.querySelector(s), root=$('#desk'),s=root.dataset.subject,ps=s==='psat',topics=labels(s)
 const app={psat:'psattriage',gsat:'matrixiq',ncs:'dailyncs'}[s]||'readmap'
 const urls=['https://apps.apple.com/kr/app/id'+({psat:6781955472,gsat:6785131602,ncs:6801173685}[s]||6839471117),'https://play.google.com/store/apps/details?id=kr.logiccraft.'+app]
