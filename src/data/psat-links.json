@@ -1,152 +1,152 @@
 [
  {
-  "path": "/psat/guide-01.html",
+  "path": "/psat/guide/fraction-half/",
   "category": "분수 비교",
-  "title": "분수 비교를 절반에서 시작하는 이유"
+  "title": "PSAT 자료해석 분수 비교, 절반 기준으로 먼저 가르는 법"
  },
  {
-  "path": "/psat/guide-02.html",
+  "path": "/psat/guide/fraction-near-one/",
   "category": "분수 비교",
-  "title": "1에 가까운 분수의 차이 읽기"
+  "title": "PSAT 자료해석에서 1에 가까운 분수를 빠르게 비교하는 법"
  },
  {
-  "path": "/psat/guide-03.html",
+  "path": "/psat/guide/cross-multiply/",
   "category": "분수 비교",
-  "title": "교차 곱에서 계산량 줄이기"
+  "title": "PSAT 분수 비교 교차 곱셈, 공통 인수부터 줄이는 계산법"
  },
  {
-  "path": "/psat/guide-04.html",
+  "path": "/psat/guide/growth-base/",
   "category": "증가율 계산",
-  "title": "증가율의 분모는 왜 처음 값일까"
+  "title": "PSAT 증가율 계산, 분모를 처음 값으로 잡아야 하는 이유"
  },
  {
-  "path": "/psat/guide-05.html",
+  "path": "/psat/guide/growth-vs-pp/",
   "category": "증가율 계산",
-  "title": "증가율과 퍼센트포인트 구분하기"
+  "title": "PSAT 자료해석 증가율과 퍼센트포인트(%p) 구분하는 법"
  },
  {
-  "path": "/psat/guide-06.html",
+  "path": "/psat/guide/growth-two-years/",
   "category": "증가율 계산",
-  "title": "두 해의 증가율을 연결하는 법"
+  "title": "PSAT 두 해 증가율 연결하기, 증가율을 곱해서 잇는 이유"
  },
  {
-  "path": "/psat/guide-07.html",
+  "path": "/psat/guide/weighted-big-group/",
   "category": "가중평균",
-  "title": "가중평균에서 큰 집단 찾기"
+  "title": "PSAT 가중평균, 전체 평균이 큰 집단 쪽으로 기우는 원리"
  },
  {
-  "path": "/psat/guide-08.html",
+  "path": "/psat/guide/weighted-ratio-back/",
   "category": "가중평균",
-  "title": "전체 평균에서 인원비 역산하기"
+  "title": "PSAT 가중평균 역산, 전체 평균으로 두 집단 인원비 구하기"
  },
  {
-  "path": "/psat/guide-09.html",
+  "path": "/psat/guide/new-score-average/",
   "category": "가중평균",
-  "title": "새 점수가 평균에 미치는 영향"
+  "title": "PSAT 평균 변화 계산, 새 인원이 더해지거나 빠질 때 평균 구하기"
  },
  {
-  "path": "/psat/guide-10.html",
+  "path": "/psat/guide/share-vs-quantity/",
   "category": "비중 계산",
-  "title": "비중이 늘었는데 수량은 줄 수 있을까"
+  "title": "PSAT 비중 계산, 비중이 늘었는데 수량은 줄어드는 경우"
  },
  {
-  "path": "/psat/guide-11.html",
+  "path": "/psat/guide/share-rebase/",
   "category": "비중 계산",
-  "title": "부분의 비중을 전체 기준으로 바꾸기"
+  "title": "PSAT 자료해석 비중 바꾸기, 집단 안 비율을 전체 기준으로 옮기는 법"
  },
  {
-  "path": "/psat/guide-12.html",
+  "path": "/psat/guide/rounded-totals/",
   "category": "비중 계산",
-  "title": "반올림된 표의 합계 해석하기"
+  "title": "PSAT 자료해석 반올림 표, 합계가 100%가 아닐 때 읽는 법"
  },
  {
-  "path": "/psat/guide-13.html",
+  "path": "/psat/guide/times-vs-percent/",
   "category": "배수 비교",
-  "title": "몇 배와 몇 퍼센트 증가의 차이"
+  "title": "PSAT 자료해석 \"몇 배\"와 \"몇 % 증가\" 구분하기"
  },
  {
-  "path": "/psat/guide-14.html",
+  "path": "/psat/guide/multiple-elimination/",
   "category": "배수 비교",
-  "title": "곱셈으로 배수 선지 지우기"
+  "title": "PSAT 배수 비교, 나눗셈 대신 곱셈으로 선지 지우기"
  },
  {
-  "path": "/psat/guide-15.html",
+  "path": "/psat/guide/two-index-multiple/",
   "category": "배수 비교",
-  "title": "두 지표가 함께 변할 때의 배수"
+  "title": "PSAT 자료해석 1인당 값의 배수, 총량 배수를 인원 배수로 나누기"
  },
  {
-  "path": "/psat/guide-16.html",
+  "path": "/psat/guide/minutes-to-hours/",
   "category": "단위 환산",
-  "title": "분을 소수 시간으로 바꾸기"
+  "title": "PSAT 단위 환산, 분과 소수 시간 바꾸기 (0.4시간은 24분)"
  },
  {
-  "path": "/psat/guide-17.html",
+  "path": "/psat/guide/mixed-units/",
   "category": "단위 환산",
-  "title": "천 명과 만 명이 섞인 표 읽기"
+  "title": "PSAT 자료해석 천 명·만 명이 섞인 표, 단위 맞춰 읽는 법"
  },
  {
-  "path": "/psat/guide-18.html",
+  "path": "/psat/guide/million-to-billion/",
   "category": "단위 환산",
-  "title": "백만 원을 억 원으로 환산하기"
+  "title": "PSAT 자료해석 백만 원을 억 원으로, 금액 단위 환산하기"
  },
  {
-  "path": "/psat/guide-19.html",
+  "path": "/psat/guide/stacked-discounts/",
   "category": "할인 계산",
-  "title": "연속 할인율을 더하면 안 되는 이유"
+  "title": "PSAT 연속 할인 계산, 20% 뒤 10% 할인이 30%가 안 되는 이유"
  },
  {
-  "path": "/psat/guide-20.html",
+  "path": "/psat/guide/pre-discount-price/",
   "category": "할인 계산",
-  "title": "할인 전 가격 복원하기"
+  "title": "PSAT 할인 전 가격 복원, 할인가에 할인율을 더하면 틀리는 이유"
  },
  {
-  "path": "/psat/guide-21.html",
+  "path": "/psat/guide/flat-vs-rate-discount/",
   "category": "할인 계산",
-  "title": "정액 할인과 정률 할인의 경계"
+  "title": "PSAT 할인 계산, 정액 할인과 정률 할인이 같아지는 금액부터 구하기"
  },
  {
-  "path": "/psat/guide-22.html",
+  "path": "/psat/guide/round-trip-speed/",
   "category": "거리 계산",
-  "title": "왕복 평균 속력 구하기"
+  "title": "PSAT 왕복 평균 속력, 두 속력을 더해 반으로 나누면 틀리는 이유"
  },
  {
-  "path": "/psat/guide-23.html",
+  "path": "/psat/guide/meeting-point/",
   "category": "거리 계산",
-  "title": "서로 다가오는 두 사람의 만남"
+  "title": "PSAT 거리 계산, 마주 보고 출발한 두 사람이 만나는 지점 구하기"
  },
  {
-  "path": "/psat/guide-24.html",
+  "path": "/psat/guide/catch-up/",
   "category": "거리 계산",
-  "title": "출발 시간이 다를 때 따라잡기"
+  "title": "PSAT 따라잡기 문제, 늦게 출발할 때 생긴 간격부터 구하는 법"
  },
  {
-  "path": "/psat/guide-25.html",
+  "path": "/psat/guide/contrapositive/",
   "category": "명제 판단",
-  "title": "대우로 참인 결론 찾기"
+  "title": "PSAT 언어논리 대우, 조건문에서 반드시 참인 결론 고르는 법"
  },
  {
-  "path": "/psat/guide-26.html",
+  "path": "/psat/guide/some-scope/",
   "category": "명제 판단",
-  "title": "일부라는 표현의 범위"
+  "title": "PSAT 명제 판단, \"일부\"와 \"어떤\"이 들어간 문장에서 확정할 수 있는 것"
  },
  {
-  "path": "/psat/guide-27.html",
+  "path": "/psat/guide/negating-all/",
   "category": "명제 판단",
-  "title": "모든 문장을 정확히 부정하기"
+  "title": "PSAT 언어논리, \"모든\"이 들어간 문장을 정확히 부정하는 법"
  },
  {
-  "path": "/psat/guide-28.html",
-  "category": "오늘의 PSAT",
-  "title": "첫 회독에서 보류할 문제 고르기"
+  "path": "/psat/guide/first-pass-skip/",
+  "category": "실전 전략",
+  "title": "PSAT 시간 부족할 때 첫 회독에서 보류할 문제 고르는 기준"
  },
  {
-  "path": "/psat/guide-29.html",
-  "category": "오늘의 PSAT",
-  "title": "이미 쓴 시간에 끌려가지 않기"
+  "path": "/psat/guide/sunk-time/",
+  "category": "실전 전략",
+  "title": "PSAT 시간 관리, 이미 쓴 시간에 끌려가지 않고 문제를 놓는 법"
  },
  {
-  "path": "/psat/guide-30.html",
-  "category": "오늘의 PSAT",
-  "title": "맞힌 문제도 복습해야 하는 경우"
+  "path": "/psat/guide/review-correct-answers/",
+  "category": "실전 전략",
+  "title": "PSAT 복습법, 맞힌 문제 중 다시 봐야 할 문제 고르는 기준"
  }
 ]

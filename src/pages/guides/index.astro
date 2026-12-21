@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import { exams } from '../../data/exams.mjs';
 const columns = await getCollection('guides');
 const examHubs = [
-  { href: '/psat/#columns', name: '데일리 PSAT', count: 30 },
+  { href: '/psat/guide/', name: '데일리 PSAT', count: columns.filter((c) => c.id.startsWith('psat/')).length || 30 },
   ...Object.entries(exams).map(([k, e]) => ({ href: `/${k}/guide/`, name: `${e.name}`, count: columns.filter((c) => c.id.startsWith(k + '/')).length })).filter((x) => x.count > 0),
 ];
 

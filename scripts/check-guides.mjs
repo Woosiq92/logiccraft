@@ -1,7 +1,7 @@
 // 칼럼 검사기. 사용: node scripts/check-guides.mjs [exam]
 // 분량, 필수 요소, 분야, 관련 글, 내부 링크, 칼럼끼리 겹치는 문장을 본다.
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
-import { exams } from '../src/data/exams.mjs'
+import { guideExams as exams } from '../src/data/exams.mjs'
 
 const base = 'src/content/guides'
 const only = process.argv[2]
@@ -45,7 +45,7 @@ for (const g of all.filter((g) => !only || g.exam === only)) {
     if (!/<details>/.test(body) || !/<summary>/.test(body)) e.push('예제 정답 <details><summary> 없음')
     if (!body.includes(`](/${exam}/)`)) e.push(`무료 훈련 링크 [](/${exam}/) 없음`)
     for (const [, href] of body.matchAll(/\]\((\/[^)\s]*)\)/g)) {
-      const mm = href.match(/^\/(ncs|leet|gong9|suneung|gsat)\/guide\/([a-z0-9-]+)\/$/)
+      const mm = href.match(/^\/(psat|ncs|leet|gong9|suneung|gsat)\/guide\/([a-z0-9-]+)\/$/)
       if (mm && !all.some((x) => x.exam === mm[1] && x.slug === mm[2])) e.push(`본문 링크 ${href} 대상 없음`)
       if (!mm && href !== `/${exam}/` && !/^\/(psat|ncs|leet|gong9|suneung|gsat)\/(guide\/)?$/.test(href)) e.push(`확인 안 된 내부 링크 ${href}`)
     }

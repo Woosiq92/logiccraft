@@ -32,7 +32,7 @@ for (const line of git('diff', '--name-status', '--no-renames', before, after).s
   let m
   if (file === keyPath) {
     changed.add('/psat/')
-    for (let i = 1; i <= 30; i++) changed.add('/psat/guide-' + String(i).padStart(2, '0') + '.html')
+    for (const u of guideUrls()) if (u.startsWith('/psat/')) changed.add(u)
   } else if ((m = file.match(/^public\/(.+?)(index)?\.html$/))) {
     if (status === 'M' && stripScripts(show(before, file)) === stripScripts(show(after, file))) continue
     add('/' + m[1] + (m[2] ? '' : '.html'))

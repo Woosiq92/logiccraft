@@ -2,7 +2,7 @@
 import "../../../styles/study.css"
 import Layout from '../../../layouts/Layout.astro'
 import { getCollection } from 'astro:content'
-import { exams } from '../../../data/exams.mjs'
+import { guideExams as exams } from '../../../data/exams.mjs'
 
 export async function getStaticPaths() {
   const all = await getCollection('guides')

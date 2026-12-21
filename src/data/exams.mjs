@@ -40,3 +40,16 @@ export const exams = {
 
 // 읽는 시간: 한국어 본문 약 500자/분
 export const readMinutes = (text) => Math.max(1, Math.round(text.replace(/\s+/g, '').length / 500));
+
+// 칼럼 틀에서만 쓰는 시험 목록. /psat/ 시험 페이지는 [exam].astro 의 catalog.psat 가 따로 만든다.
+export const guideExams = {
+  ...exams,
+  psat: {
+    name: '5급·7급 PSAT', short: 'PSAT', app: '데일리 PSAT', color: '#5041d8',
+    icon: '/icons/psattriage.png', shot: '/screens/psattriage/solve.png',
+    ios: 'https://apps.apple.com/kr/app/id6781955472',
+    play: 'https://play.google.com/store/apps/details?id=kr.logiccraft.psattriage',
+    appLine: '문항별로 시간을 얼마나 썼는지, 어떤 문제를 넘겼는지 확인하고 내 풀이 습관을 점검하세요.',
+    categories: ['분수 비교', '증가율 계산', '가중평균', '비중 계산', '배수 비교', '단위 환산', '할인 계산', '거리 계산', '명제 판단', '실전 전략'],
+  },
+};

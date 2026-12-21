@@ -70,7 +70,7 @@ const schema=[{'@type':'LearningResource',name,inLanguage:'ko',description:desc,
 </svg><div><small>{f.category}</small><h3>{f.title}</h3></div></a>)}</div>
 <div id="library"><h3>전체 칼럼</h3><input type="search" aria-label="칼럼 제목 또는 분야 검색" placeholder="제목이나 분야로 검색"/><select aria-label="칼럼 분야"><option value="">모든 분야</option>{[...new Set(links.map(x=>x.category))].map(c=><option>{c}</option>)}</select></div>
 <div class="reading-list">{links.map(f=><a href={f.path} data-topic={f.category}><small>{f.category}</small><span>{f.title}</span></a>)}</div>
-<div class="list-controls"><span aria-live="polite" id="found"></span><button hidden id="more">더 보기</button>{!ps&&<a href={'/'+slug+'/guide/'}>칼럼 모아보기</a>}</div>
+<div class="list-controls"><span aria-live="polite" id="found"></span><button hidden id="more">더 보기</button><a href={'/'+slug+'/guide/'}>칼럼 모아보기</a></div>
 </section>
 {!ps&&<section class="block notebook"><h2>유형별 풀이 노트</h2><div class="reading-list">{notes[slug].map(([t],i)=><a href={'/'+slug+'/guide/lesson-'+(i+1)+'/'}><small>0{i+1}</small><span>{t}</span></a>)}</div></section>}
 <div class="sharing"><button id="shareExam">이 체험 공유하기 ↗</button><button id="copyExam">링크 복사</button><span role="status" id="shared"></span></div>
