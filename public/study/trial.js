@@ -12,21 +12,22 @@ const btn=(label,action,cls='')=>'<button type="button" class="'+cls+'" data-act
 const stores='<div class="stores">'+(android?[1,0]:[0,1]).map(i=>'<a href="'+urls[i]+'" data-platform="'+i+'"><img loading="lazy" src="/study/'+app+i+'.png" alt="">'+['App Store','Google Play'][i]+'</a>').join('')+'</div>'
 document.querySelector('#stores').innerHTML=stores
 const dialog=document.createElement('dialog')
-dialog.id='study-page';dialog.className='lc';dialog.setAttribute('aria-label',name+' 무료 체험');document.body.append(dialog)
+dialog.style.setProperty('--tone',getComputedStyle(root).getPropertyValue('--tone'));dialog.id='study-page';dialog.className='lc';dialog.setAttribute('aria-label',name+' 무료 체험');document.body.append(dialog)
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const previous=read('logiccraft.v3.'+s)
-let data,state=read(key),clock,since,pos,answering=false
+let data,state=read(key),clock,since,pos,answering=false,paused=false
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 function emit(action){window.dispatchEvent(new CustomEvent('study_event',{detail:{subject:s,action}}))}
 function home(){
  root.innerHTML=(state?.done?'<b>체험 완료 · '+score()+'</b> '+btn('결과 보기','result'):'')+(previous?.runs?.length?'<details><summary>이전 학습 기록 보기</summary>'+previous.runs.slice().reverse().map(r=>'<details><summary>'+new Date(r.day*86400000).toISOString().slice(0,10)+' · '+r.rows.length+'문항</summary>'+r.rows.map(x=>'<p>'+esc(x.task.q)+'<br>내 답　'+esc(x.choice??'보류')+'<br>정답　'+esc(x.task.options[0])+'<br>'+esc(x.task.why)+'</p>').join('')+'</details>').join('')+'</details>':'')
  root.hidden=!root.innerHTML
- start.textContent=state?.done?'같은 문제 다시 체험하기':state?'체험 이어하기':data.length+'문제 체험하기'
+ start.textContent=state?.done?'다시 체험하기':state?'체험 이어하기':data.length+'문제 체험하기'
 }
 const score=()=>state.rows.filter((r,i)=>r?.pick===data[i].a).length+' / '+data.length+' 정답'
-function show(html){
+function show(html,mode='feedback'){
+ dialog.dataset.mode=mode
  clearInterval(clock)
- dialog.innerHTML='<div class="frame"><div class="line bar"><b>'+name+'</b>'+btn('닫기','close')+'</div>'+html+'</div>'
+ dialog.innerHTML='<div class="frame"><div class="line bar"><b>'+name+'</b>'+btn(mode==='work'?'저장하고 닫기':'닫기','close')+'</div>'+html+'</div>'
  if(!dialog.open){dialog.showModal();document.documentElement.classList.add('training')}
  dialog.scrollTop=0
  const h=dialog.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
@@ -37,6 +38,7 @@ function shuffle(row){
  return a
 }
 function startTrial(){
+ if(state?.feedback&&!state.done){pos=state.pos;feedback();return}
  if(!state||state.done){state={rows:[],order:data.map(shuffle),pos:0,done:false};emit('start')}
  pos=state.pos;ask()
 }
@@ -45,10 +47,20 @@ function stop(){
  if(answering){const r=state.rows[pos];r.ms+=Date.now()-since;answering=false;save()}
  clearInterval(clock)
 }
-function close(){stop();dialog.close();document.documentElement.classList.remove('training');home()}
+function close(){paused=false;stop();dialog.close();document.documentElement.classList.remove('training');home()}
 dialog.oncancel=e=>{e.preventDefault();close()}
-window.addEventListener('pagehide',stop)
-function option(x){return s==='gsat'?x:esc(x)}
+function pause(){
+ if(!answering)return
+ stop();paused=true
+}
+function resume(){
+ if(!paused||document.hidden||!dialog.open)return
+ paused=false;ask()
+}
+window.addEventListener('pagehide',pause)
+window.addEventListener('pageshow',resume)
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume())
+function option(x){return s==='gsat'&&data.some(t=>t.opts.includes(x))?x:esc(x)}
 function material(t,i){
  const table=t.table
  let text=t.html&&s==='gsat'?'<div class="figure">'+t.html+'</div>':''
@@ -58,11 +70,34 @@ function material(t,i){
 }
 function ask(){
  const t=data[pos],r=state.rows[pos]??={pick:null,ms:0}
- state.pos=pos;save()
- const nav='<div class="line"><small>'+esc(t.kind)+'　'+(pos+1)+' / '+data.length+'</small><b id="elapsed">'+seconds(r.ms)+'</b></div>'
- show(nav+'<progress value="'+(pos+1)+'" max="'+data.length+'"></progress>'+(t.proof!=null?'<p>근거가 되는 문단을 눌러 표시해 보세요. 선택하지 않아도 답을 제출할 수 있습니다.</p>':'')+material(t,pos)+'<h2>'+esc(t.stem)+'</h2>'+state.order[pos].map((v,j)=>btn('<span>'+(j+1)+'</span>'+option(t.opts[v]),'pick:'+v,'choice')).join('')+'<div class="line">'+(pos?btn('이전 문제','prev'):'')+btn('보류하고 넘기기','skip')+'</div>')
+ state.feedback=false;state.pos=pos;save()
+ const nav='<div class="line meta"><small>'+esc(t.kind)+'　'+(pos+1)+' / '+data.length+'</small><time id="elapsed">'+seconds(r.ms)+'</time></div>'
+ const long=t.proof!=null
+ const label=long?'지문':t.table?'자료':t.html?'도형':'조건'
+ const info=long?'<p class="hint">답의 근거가 되는 문단을 눌러 표시할 수 있어요.</p>':''
+ const controls='<div class="jump">'+btn(label+' 보기','panel:0','selected')+btn('문제 보기','panel:1')+'</div>'
+ const materialPane='<div class="reference">'+info+material(t,pos)+'</div>'
+ const choices=state.order[pos].map((v,j)=>btn('<span>'+(j+1)+'</span>'+option(t.opts[v]),'pick:'+v,'choice')).join('')
+ const action='<div class="send">'+(pos?btn('이전','prev'):'')+btn('보류','skip')+'<button data-act="submit" class="on" disabled>정답 확인</button></div>'
+ show(nav+'<progress aria-label="진행 상황" value="'+(pos+1)+'" max="'+data.length+'"></progress>'+(long?controls:'')+'<div class="workspace '+(long?'long':'')+'">'+materialPane+'<div class="response"><h2>'+esc(t.stem)+'</h2>'+choices+action+'</div></div>','work')
+ dialog.querySelectorAll('.jump button,.choice,.para').forEach(el=>el.setAttribute('aria-pressed',String(el.classList.contains('selected'))))
+ if(long){
+  const ref=dialog.querySelector('.reference')
+  ref.scrollTop=r.scroll||0
+  ref.onscroll=()=>{if(ref.offsetHeight)r.scroll=ref.scrollTop}
+ }
+ if(r.draft!=null)selectOption(r.draft)
  since=Date.now();answering=true
  clock=setInterval(()=>{dialog.querySelector('#elapsed').textContent=seconds(r.ms+Date.now()-since)},250)
+}
+function selectOption(v){
+ const r=state.rows[pos];r.draft=v
+ dialog.querySelectorAll('.choice').forEach(b=>{
+  const on=b.dataset.act==='pick:'+v
+  b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))
+ })
+ dialog.querySelector('[data-act="submit"]').disabled=false
+ save()
 }
 function explain(i){
  const t=data[i],r=state.rows[i],order=state.order[i]
@@ -75,9 +110,14 @@ function choose(v){
  stop()
  const r=state.rows[pos]
  if(!('first' in r))r.first=v
- r.pick=v;save()
+ r.pick=v;delete r.draft;save()
  if(v===null){next();return}
- show('<small>'+seconds(r.ms)+'</small><h2>'+(v===data[pos].a?'정답입니다':'풀이를 확인하세요')+'</h2>'+explain(pos)+btn(pos===data.length-1?'결과 보기':'다음 문제','next','on'))
+ state.feedback=true;save();feedback()
+}
+function feedback(){
+ const r=state.rows[pos],ok=r.pick===data[pos].a
+ const more=data.some((_,i)=>!state.rows[i]||!('first' in state.rows[i]))
+ show('<div class="verdict '+(ok?'correct':'incorrect')+'"><small>'+esc(data[pos].kind)+' · '+seconds(r.ms)+'</small><h2>'+(ok?'정답입니다':'풀이를 확인하세요')+'</h2></div>'+explain(pos)+'<details><summary>문제와 근거 다시 보기</summary>'+material(data[pos],pos)+'<p>'+esc(data[pos].stem)+'</p></details>'+btn(more?'다음 문제':'결과 보기','next','on forward'))
 }
 function next(){
  let i=data.findIndex((_,j)=>!state.rows[j]||!('first' in state.rows[j]))
@@ -87,26 +127,40 @@ function next(){
 function result(){
  stop()
  if(!state.done)emit('complete')
- state.done=true;save();home()
+ state.done=true;state.feedback=false;save();home()
  const rows=state.rows,held=rows.findIndex(x=>x.pick===null),answered=rows.filter(x=>x.pick!==null).length
  const right=rows.filter((x,i)=>x.pick===data[i].a).length,first=rows.filter((x,i)=>x.first===data[i].a).length
  const total=rows.reduce((a,b)=>a+b.ms,0)
- show('<small>대표 '+rows.length+'문항 · 총 '+seconds(total)+'</small><h2>'+(answered?'제출한 '+answered+'문제 중 '+right+'문제 정답':'모두 보류했습니다')+'</h2><p>첫 시도 정답 '+first+'개 · 현재 보류 '+(rows.length-answered)+'개</p>'+(held<0?'':btn('보류 문제 풀기','again:'+held,'on'))+'<div class="solution"><strong>'+name+' 앱에서 계속하기</strong><p>'+benefit+'</p>'+stores+'</div><h3>시간 배분과 해설</h3>'+rows.map((r,i)=>'<details><summary>'+(i+1)+'번 · '+(r.pick==null?'보류':r.pick===data[i].a?'정답':'오답')+' · '+seconds(r.ms)+'</summary><progress max="'+Math.max(total,1)+'" value="'+r.ms+'"></progress>'+material(data[i],i)+'<p>'+esc(data[i].stem)+'</p>'+state.order[i].map((v,j)=>'<div>'+(j+1)+'. '+option(data[i].opts[v])+'</div>').join('')+explain(i)+btn('다시 풀기','again:'+i)+'</details>').join('')+'<p>같은 문항은 한 번만 집계합니다. 재풀이 시간은 합산됩니다.</p>')
+ const ratio=answered?Math.round(100*right/answered):0
+ const ring='<div class="gauge" style="--score:'+ratio+'%"><b>'+(answered?ratio+'%':'—')+'</b></div>'
+ show(ring+'<small>대표 '+rows.length+'문항 · 총 '+seconds(total)+'</small><h2>'+(answered?'제출한 '+answered+'문제 중 '+right+'문제 정답':'모두 보류했습니다')+'</h2><p>첫 시도 정답 '+first+'개 · 현재 보류 '+(rows.length-answered)+'개</p>'+(held<0?'':btn('보류 문제 풀기','again:'+held,'on'))+'<div class="solution continue"><strong>'+name+' 앱에서 계속하기</strong><p>'+benefit+'</p>'+stores+'</div><h3>시간 배분과 해설</h3>'+rows.map((r,i)=>'<details><summary>'+(i+1)+'번 · '+(r.pick==null?'보류':r.pick===data[i].a?'정답':'오답')+' · '+seconds(r.ms)+'</summary><progress max="'+Math.max(total,1)+'" value="'+r.ms+'"></progress>'+material(data[i],i)+'<p>'+esc(data[i].stem)+'</p>'+state.order[i].map((v,j)=>'<div>'+(j+1)+'. '+option(data[i].opts[v])+'</div>').join('')+explain(i)+btn('다시 풀기','again:'+i)+'</details>').join('')+'<p>같은 문항은 한 번만 집계합니다. 재풀이 시간은 합산됩니다.</p>','result')
 }
 document.addEventListener('click',e=>{
  const link=e.target.closest('[data-platform]');if(link)emit(link.dataset.platform==='1'?'android_click':'ios_click')
  const b=e.target.closest('[data-act]');if(!b)return
  const [cmd,arg]=b.dataset.act.split(':'),v=Number(arg)
  if(cmd==='close')close()
- if(cmd==='pick')choose(v)
+ if(cmd==='pick'&&answering)selectOption(v)
+ if(cmd==='submit'&&answering&&state.rows[pos].draft!=null)choose(state.rows[pos].draft)
+ if(cmd==='panel'){
+  const pane=dialog.querySelector('.reference')
+  if(v===1)state.rows[pos].scroll=pane.scrollTop
+  dialog.querySelector('.workspace').classList.toggle('answer',v===1)
+  dialog.querySelectorAll('.jump button').forEach((x,i)=>{x.classList.toggle('selected',i===v);x.setAttribute('aria-pressed',String(i===v))})
+  if(v===0)pane.scrollTop=state.rows[pos].scroll||0
+  dialog.scrollTop=0
+ }
  if(cmd==='skip')choose(null)
  if(cmd==='next')next()
  if(cmd==='prev'||cmd==='again'){stop();pos=cmd==='prev'?pos-1:v;ask()}
  if(cmd==='result')result()
- if(cmd==='mark'&&answering){state.rows[pos].proof=v;dialog.querySelectorAll('.para').forEach(x=>x.classList.toggle('selected',x===b));save()}
+ if(cmd==='mark'&&answering){const on=!b.classList.contains('selected');state.rows[pos].proof=on?v:null;dialog.querySelectorAll('.para').forEach(x=>{x.classList.toggle('selected',on&&x===b);x.setAttribute('aria-pressed',String(on&&x===b))});save()}
 })
-document.addEventListener('keydown',e=>{if(answering&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&/^[1-5]$/.test(e.key))dialog.querySelectorAll('.choice')[+e.key-1]?.click()})
+document.addEventListener('keydown',e=>{if(answering&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&/^[1-5]$/.test(e.key))dialog.querySelectorAll('.choice')[+e.key-1]?.getClientRects().length&&dialog.querySelectorAll('.choice')[+e.key-1].click()})
 fetch('/study/'+s+'-trial.json').then(r=>r.json()).then(q=>{
  data=q;home();start.disabled=false;start.onclick=startTrial
- if(location.hash==='#trial'||new URLSearchParams(location.search).has('practice'))startTrial()
+ if(location.hash==='#trial'||new URLSearchParams(location.search).has('practice')){
+  if(state?.done)result();else startTrial()
+  if(location.hash==='#trial')history.replaceState(history.state,'',location.pathname+location.search)
+ }
 }).catch(()=>{start.textContent='체험을 불러오지 못했습니다. 새로고침';start.disabled=false;start.onclick=()=>location.reload()})

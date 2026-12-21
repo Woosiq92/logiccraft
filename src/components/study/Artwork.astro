@@ -1,0 +1,68 @@
+---
+const {slug,color,accent}=Astro.props
+const labels={psat:'PSAT',leet:'LEET',gsat:'GSAT',suneung:'수능 독서',ncs:'NCS',gong9:'9급 국어'}
+const read=['leet','gong9','suneung'].includes(slug)
+const circle=Array.from({length:48},(_,i)=>i)
+---
+<svg viewBox="0 0 540 412" class="art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style={'--a:'+color+';--b:'+accent}>
+<defs>
+ <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f8faff"/></linearGradient>
+ <linearGradient id="tone" x2=".65" y2="1"><stop stop-color={accent}/><stop offset="1" stop-color={color}/></linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#fff1b0"/><stop offset=".46" stop-color="#ffca50"/><stop offset="1" stop-color="#e79724"/></linearGradient>
+ <filter id="shade" x="-55%" y="-50%" width="220%" height="230%"><feDropShadow dx="0" dy="15" stdDeviation="14" flood-color="#1c335e" flood-opacity=".19"/></filter>
+ <filter id="near" x="-60%" y="-80%" width="230%" height="300%"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#182256" flood-opacity=".2"/></filter>
+ <pattern id="sheet" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill={color} opacity=".15"/></pattern>
+</defs>
+<ellipse cx="277" cy="218" rx="202" ry="165" fill={color} opacity=".065" transform="rotate(-25 277 218)"/>
+<path d="M41 260Q-12 185 194 99T495 66Q572 160 368 294T41 260" fill="none" stroke={color} opacity=".25" stroke-dasharray="4 7" stroke-width="1.8"/>
+<g transform="rotate(-9 270 210)" filter="url(#shade)">
+ <rect x="117" y="43" width="286" height="327" rx="22" fill={color}/>
+ <rect x="117" y="34" width="286" height="327" rx="22" fill="url(#tone)"/>
+ <rect x="142" y="48" width="247" height="305" rx="13" fill="#d7dded"/>
+ <rect x="142" y="43" width="247" height="303" rx="13" fill="url(#paper)"/>
+ <rect x="155" y="107" width="220" height="230" fill="url(#sheet)"/>
+ {Array.from({length:9},(_,i)=><g><circle cx="154" cy={73+i*30} r="6" fill="#afb8d2"/><rect x="110" y={68+i*30} width="48" height="9" rx="4.5" fill="#465276"/><rect x="111" y={68+i*30} width="45" height="4" rx="2" fill="#97a6c9"/></g>)}
+ <text x="184" y="88" font-size="22" font-weight="850" letter-spacing="1.5" fill={color}>{labels[slug]}</text>
+ <path d="M184 103H359" stroke={color} stroke-width="2" opacity=".2"/>
+ {slug==='gsat'?<g>{Array.from({length:9},(_,i)=>{
+ const x=208+i%3*61,y=148+Math.floor(i/3)*62
+ return <g transform={'translate('+x+' '+y+')'}><rect x="-27" y="-27" width="54" height="54" rx="9" fill="#fff" stroke="#dcdff0" stroke-width="1.6"/>
+ {i===8?<text y="10" font-weight="800" font-size="29" text-anchor="middle" fill={color}>?</text>:<g transform={'rotate('+i*45+')'}><path d="M-14 13 L0 -16 L14 13 Z" fill={i%2?accent:color}/><circle cx="0" cy="5" r="4" fill="#fff"/></g>}</g>
+ })}</g>:slug==='leet'?<g>
+ <path d="M270 144V175H221V209M270 175H322V209M221 225V257H322V225M271 257V282" fill="none" stroke={color} stroke-width="2.8" stroke-linejoin="round"/>
+ {['지식의 근원','이성','경험','종합'].map((x,i)=><g transform={'translate('+[270,221,322,271][i]+' '+[138,211,211,294][i]+')'}><rect x={i?-40:-59} y="-19" width={i?80:118} height="38" rx="12" fill={i===0?color:'#eeebff'} stroke={color}/><text y="6" text-anchor="middle" font-weight="800" font-size="16" fill={i?color:'white'}>{x}</text></g>)}
+ </g>:<g>
+ {[150,116,176,90].map((w,i)=><rect x="184" y={125+i*22} width={w} height="8" rx="4" fill={i===1?accent:'#d3dbee'}/>)}
+ {read?<g>
+ <rect x="181" y="141" width="132" height="20" rx="4" fill="#ffdc52" opacity=".49"/>
+ {[170,133,153,175,116].map((w,i)=><rect x="184" y={223+i*20} width={w} height="8" rx="4" fill={i===3?accent:'#d3dbee'}/>)}
+ <path d="M170 214H165V300H170" fill="none" stroke={color} stroke-width="3"/>
+ </g>:<g>{[37,65,44,86,62].map((h,i)=><rect x={185+i*35} y={307-h} width="22" height={h} rx="5" fill={i%2?color:accent}/>)}<path d="M180 314H358" stroke="#aab5d2" stroke-width="2"/></g>}
+ </g>}
+</g>
+<g transform="translate(61 332) rotate(-57)" filter="url(#near)">
+ <path d="M0 0L34 -12H219V12H34Z" fill="#edbf88"/><path d="M0 0L12 -4V4Z" fill="#273450"/>
+ <rect x="34" y="-12" width="166" height="24" fill="url(#edge)"/><rect x="205" y="-12" width="25" height="24" rx="6" fill="#fe9089"/><path d="M197 -12H211V12H197Z" fill="#a5b2cc"/>
+</g>
+<g transform="translate(414 263) rotate(12)" filter="url(#shade)">
+ {slug==='psat'?<g>
+ <rect x="-11" y="-102" width="22" height="36" rx="6" fill={color}/><rect x="-23" y="-109" width="46" height="22" rx="7" fill="url(#tone)"/>
+ <circle cy="6" r="80" fill={color}/><circle r="80" fill="url(#tone)"/><circle r="66" fill="#fff"/>
+ {circle.map(i=><path transform={'rotate('+i*7.5+')'} d={i%4?'M0 -60V-56':'M0 -60V-51'} stroke="#8190b0" stroke-width="2.4"/>)}
+ <path d="M0 0V-47A47 47 0 0 1 47 0Z" fill={accent} opacity=".55"/>
+ <path d="M-12 11L34 -31" stroke="#293356" stroke-width="8" stroke-linecap="round"/><circle r="10" fill={color}/>
+ </g>:slug==='ncs'?<g>
+ <rect x="-61" y="-82" width="122" height="179" rx="21" fill={color}/><rect x="-61" y="-90" width="122" height="179" rx="21" fill="url(#tone)"/>
+ <rect x="-46" y="-74" width="92" height="42" rx="8" fill="#e0f6ff"/><text x="36" y="-44" font-size="26" text-anchor="end" fill={color} font-weight="bold">128</text>
+ {Array.from({length:9},(_,i)=><rect x={-45+i%3*32} y={-17+Math.floor(i/3)*32} width="25" height="25" rx="6" fill={i===8?'#ffce52':'white'}/>)}
+ </g>:slug==='gsat'?<g>
+ <path d="M-70 -34L0 -74L70 -34V44L0 83L-70 44Z" fill={color}/>
+ <path d="M-70 -34L0 -74L70 -34L0 7Z" fill={accent}/><path d="M-70 -34L0 7V83L-70 44Z" fill="white" opacity=".29"/>
+ <circle cx="35" cy="25" r="13" fill="white"/><path d="M-50 27L-22 43L-36 4Z" fill="white"/>
+ </g>:<g>
+ <path d="M20 29L85 94" stroke={color} stroke-width="26" stroke-linecap="round"/><circle r="74" fill="url(#tone)"/><circle r="60" fill="#fcfdff"/>
+ {slug==='suneung'?<g stroke={color} stroke-width="7" stroke-linecap="round">{[0,120,240].map(r=><path transform={'rotate('+r+')'} d="M0 0V-29L-12 -40M0 -29L12 -40" fill="none"/>)}<circle r="12" fill={accent}/></g>:slug==='leet'?<text text-anchor="middle" y="22" font-size="58" fill={color} font-weight="bold">∴</text>:<path d="M-29 1L-8 23L31 -20" stroke={color} stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>}
+ </g>}
+</g>
+<g fill={color}>{[[69,100],[467,105],[265,381]].map(([x,y],i)=><path transform={'translate('+x+' '+y+') scale('+(i===2?.56:1)+')'} d="M0 -19Q1 -1 18 0Q1 1 0 19Q-1 1 -18 0Q-1 -1 0 -19"/>)}</g>
+</svg>

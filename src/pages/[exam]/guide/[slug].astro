@@ -1,4 +1,5 @@
 ---
+import "../../../styles/study.css"
 import Layout from '../../../layouts/Layout.astro'
 import { getCollection, render } from 'astro:content'
 import { exams, readMinutes } from '../../../data/exams.mjs'
@@ -66,7 +67,7 @@ const schema = [
       <h2>{meta.app}로 이어서 연습하기</h2>
       <p>{meta.appLine}</p>
       <div class="buttons">
-        <a class="primary" href={`/${exam}/`} data-track="practice_link">대표 문제 체험하기</a>
+        <a class="primary" href={`/${exam}/#trial`} data-track="practice_link">대표 문제 체험하기</a>
         <a href={meta.ios} data-store="ios" rel="noopener">App Store</a>
         <a href={meta.play} data-store="android" rel="noopener">Google Play</a>
       </div>

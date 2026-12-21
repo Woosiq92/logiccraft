@@ -49,7 +49,8 @@ for (const line of git('diff', '--name-status', '--no-renames', before, after).s
   } else if (/^src\/pages\/\[exam\]\/guide\//.test(file) || file === 'src/data/exams.mjs') {
     for (const u of guideUrls()) changed.add(u)
     for (const e of exams) changed.add(`/${e}/guide/`)
-  } else if (file === 'src/pages/[exam].astro' || file === 'src/data/study.mjs') {
+  } else if (file.startsWith('src/components/study/') || file === 'src/styles/study.css' || file === 'src/pages/[exam].astro' || file === 'src/data/study.mjs' || file.startsWith('src/data/psat-')) {
+    changed.add('/psat/')
     for (const e of exams) changed.add('/' + e + '/')
   } else if ((m = file.match(/^src\/pages\/(.+)\.(astro|md)$/)) && !m[1].includes('[')) {
     const p = m[1].replace(/(^|\/)index$/, '')

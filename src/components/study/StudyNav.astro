@@ -1,0 +1,10 @@
+---
+import {exams} from '../../data/exams.mjs'
+const {slug}=Astro.props
+const catalog={psat:{short:'PSAT'},...exams}
+---
+<header class="mast"><div class="bound">
+<a class="identity" href="/"><img width="30" height="30" src="/logo-mark.png" alt=""/>로직크래프트</a>
+<nav aria-label="시험 선택">{Object.entries(catalog).map(([k,v])=><a href={'/'+k+'/'} aria-current={k===slug?'page':undefined}>{v.short}</a>)}</nav>
+<a class="getapp" href={'/'+slug+'/#install'}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>앱 다운로드</a>
+</div></header>

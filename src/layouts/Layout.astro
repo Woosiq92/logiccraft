@@ -1,9 +1,12 @@
 ---
+import StudyNav from '../components/study/StudyNav.astro'
+import {exams} from '../data/exams.mjs'
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
 interface Props {
+  study?: boolean;
   title?: string;
   description?: string;
   lang?: string;
@@ -17,6 +20,8 @@ const {
   lang = 'ko',
 } = Astro.props;
 
+const exam=Astro.url.pathname.split('/')[1]
+const reader=!!exams[exam]&&Astro.url.pathname.includes('/guide/')
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 
@@ -70,13 +75,15 @@ const orgJsonLd = {
     <link rel="icon" type="image/png" href="/favicon.png" />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} is:inline />
+  {reader && <link rel="stylesheet" href="/study/reader.css"/>}
   </head>
   <body>
-    <Nav />
-    <main>
+    {reader ? <div class="academy" style={'--tone:'+exams[exam].color}><StudyNav slug={exam}/></div> : !Astro.props.study && <Nav />}
+    <main class:list={{"study-read":reader}}>
       <slot />
     </main>
     <Footer />
+    {reader && <script src="/study/reader.js" defer is:inline></script>}
     <script src="/site.js" is:inline></script>
     <script src="/constellation.js" is:inline></script>
     <script src="/track.js" defer is:inline></script>
