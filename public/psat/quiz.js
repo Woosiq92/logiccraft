@@ -12,10 +12,12 @@ function start(mode){
  const rand=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n)
  const results=[],used=new Set(),offset=rand(5)
  if(!modal.open)modal.showModal()
+ dispatchEvent(new CustomEvent('lc:practice',{detail:{phase:'start',mode}}))
  function show(html){box.innerHTML=html;modal.scrollTop=0;box.querySelector('button')?.focus({preventScroll:true})}
  function next(){
  const i=results.length
  if(i===5){
+ dispatchEvent(new CustomEvent('lc:practice',{detail:{phase:'complete',mode,score:results.filter(x=>x.ok).length}}))
  const skip=results.filter(x=>x.status==='건너뜀').length, slow=results.filter(x=>x.time>=30).length, rush=results.filter(x=>x.status==='오답'&&x.time<5).length
  const tip=skip>=2?'보류형 · 건너뛴 문제에서 첫 식만 다시 써 보세요.':slow>=2?'시간 과투자 가능성 · 30초가 지나면 풀이 방향을 다시 점검하세요.':rush>=2?'서두르는 편 · 답을 고르기 전에 단위와 기준값을 확인하세요.':'혼합형 · 오답과 가장 오래 걸린 문항을 비교해 보세요.'
  show('<small>이번 세트 풀이 성향</small><h2>5문제 중 '+results.filter(x=>x.ok).length+'문제 정답</h2><strong>'+tip+'</strong><details><summary>판단 기준</summary>보류 2회 이상, 30초 이상 풀이 2회 이상, 5초 미만 오답 2회 이상 순으로 확인합니다. 나머지는 혼합형입니다. 이번 연습에만 적용되는 참고 기준입니다.</details>'+results.map(x=>'<div>'+x.title+' · '+x.status+' · '+x.time+'초</div>').join('')+'<a class="cta" href="https://apps.apple.com/kr/app/id6781955472">앱에서 훈련 이어가기</a><button>다시 풀기</button>')

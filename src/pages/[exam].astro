@@ -3,6 +3,7 @@ import {notes} from '../data/notes.mjs'
 import Layout from '../layouts/Layout.astro'
 import {extra,make} from '../../public/study/tasks.mjs'
 import {study} from '../data/study.mjs'
+import {getCollection} from 'astro:content'
 export function getStaticPaths(){return Object.keys(study).map(exam=>({params:{exam}}))}
 const slug=Astro.params.exam
 const [title,app,desc,color,lessons]=study[slug]
@@ -17,10 +18,13 @@ gsat:['방향 변화에서 회전 각도를 찾습니다.','같은 행의 규칙
 const sample=make(slug,slug==='gsat'?4:slug==='ncs'?5:3,34,1)[0]
 const ios='https://apps.apple.com/kr/app/id'+id
 const name=title+' 무료 문제 풀이 · '+app
+const guides=(await getCollection('guides')).filter(e=>e.id.startsWith(slug+'/')).sort((a,b)=>a.data.order-b.data.order)
 const schema={'@context':'https://schema.org','@type':'LearningResource',name,inLanguage:'ko',description:desc,isAccessibleForFree:true,url:'https://logiccraft.co.kr/'+slug+'/',learningResourceType:'Practice problems',teaches:lessons.map(l=>l[0])}
+const appSchema={'@context':'https://schema.org','@type':'SoftwareApplication',name:app,operatingSystem:'iOS, Android',applicationCategory:'EducationalApplication',inLanguage:'ko',url:'https://logiccraft.co.kr/'+slug+'/',downloadUrl:ios,installUrl:'https://play.google.com/store/apps/details?id=kr.logiccraft.'+key,author:{'@type':'Organization',name:'LogicCraft',url:'https://logiccraft.co.kr/'}}
+const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'LogicCraft',item:'https://logiccraft.co.kr/'},{'@type':'ListItem',position:2,name:title+' 무료 훈련',item:'https://logiccraft.co.kr/'+slug+'/'}]}
 ---
-<Layout title={name} description={desc}>
-<script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+<Layout title={name} description={desc} image={picture}>
+<script type="application/ld+json" set:html={JSON.stringify([schema,appSchema,crumbs])}/>
 <div class="learn" style={'--accent:'+color} data-exam={slug}>
 <div class="intro">
 <div><b>{app}　/　무료 훈련</b><h1>{title}<br/>매일 세 문제</h1><p>{desc}</p>
@@ -35,6 +39,10 @@ const schema={'@context':'https://schema.org','@type':'LearningResource',name,in
 <div class="cards">{lessons.map(([tag,heading,tip],i)=><div class="lesson"><b>{tag}</b><h3>{heading}</h3><p>{tip}</p><button data-index={i}>3문제 풀기</button></div>)}{extra[slug].map((tag,i)=><div class="lesson"><b>변형 연습</b><h3>{tag}</h3><p>{tips[slug][i]}</p><button data-index={i+3}>3문제 풀기</button></div>)}</div>
 <h2>풀이 노트</h2>
 <div class="note-links">{notes[slug].map(([text],i)=><a href={'/'+slug+'/guide/lesson-'+(i+1)+'/'}>{text}</a>)}</div>
+{guides.length>0&&<><h2>{title} 공부법 칼럼</h2>
+<p>유형별 풀이법과 공부 순서를 예제 문제와 해설로 정리했습니다.</p>
+<div class="note-links">{guides.slice(0,8).map(e=><a href={'/'+slug+'/guide/'+e.id.split('/')[1]+'/'}>{e.data.title}</a>)}</div>
+<p><a href={'/'+slug+'/guide/'}>칼럼 {guides.length}편 모두 보기</a></p></>}
 <h2>{app} 앱으로 이어서 공부하기</h2>
 <p>{key==='readmap'?'앱에서 '+title.replace('공무원 ','')+'를 선택하고 지문 속 개념과 관계를 지도로 정리해 보세요.':key==='dailyncs'?'문항 수와 시간을 설정해 회차별 풀이 기록을 비교하세요.':'도형추리와 공간지각 등 더 다양한 유형을 연습하세요.'}</p>
 <div class="download"><img src={picture} loading="lazy" alt={app+' 실제 앱 화면'}/><div><div id="stores" class="lc"></div><a href={'/apps/'+key+'/support/'}>이용 안내</a></div></div>
