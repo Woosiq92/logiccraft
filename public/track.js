@@ -78,10 +78,33 @@
     send(x.phase === 'complete' ? 'practice_complete' : 'practice_start', { mode: String(x.mode || ''), score: x.score, source: src });
   });
 
+  // 스토어 링크에 출처를 붙인다. 설치 수는 스토어 콘솔에서 본다.
+  // Apple: ct → App Store Connect 앱 분석 > 획득 > 캠페인 / Google: referrer=utm_* → Play Console 사용자 확보 소스
+  var site = 'web-' + (exam || 'site') + '-' + (pageType === 'guide' || pageType === 'guide_list' ? 'guide' : pageType === 'exam_home' ? 'exam' : 'page');
+  function tag(a) {
+    if (a.hasAttribute('data-review') || a.dataset.lcTagged) return;
+    try {
+      var u = new URL(a.href);
+      if (/apps\.apple\.com$/.test(u.hostname) && !u.searchParams.has('ct')) {
+        u.searchParams.set('ct', (site + '-' + src).slice(0, 40));
+        u.searchParams.set('mt', '8');
+      } else if (/play\.google\.com$/.test(u.hostname) && !u.searchParams.has('referrer')) {
+        u.searchParams.set('referrer', 'utm_source=logiccraft.co.kr&utm_medium=' + site + '&utm_campaign=' + (exam || 'site') + '&utm_term=' + src);
+      } else return;
+      a.href = u.toString();
+      a.dataset.lcTagged = '1';
+    } catch (err) {}
+  }
+  d.addEventListener('pointerdown', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a) tag(a);
+  }, true);
+
   // 앱 스토어 링크 클릭. 실제 설치 수는 알 수 없으므로 클릭만 센다.
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
+    tag(a);
     var store = /apps\.apple\.com/.test(a.href) ? 'app_store' : /play\.google\.com/.test(a.href) ? 'google_play' : '';
     if (a.hasAttribute('data-review')) {send('review_click',{source:src});return;}
     if (store) send(store === 'app_store' ? 'app_store_click' : 'google_play_click', { link_url: a.href, source: src, placement: a.closest('#study-page')?'result':a.closest('#install')?'install':'other' });
