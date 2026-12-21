@@ -1,0 +1,171 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProductHero from '../../../components/ProductHero.astro';
+import ProductShots from '../../../components/ProductShots.astro';
+
+const S = '/screens/readmap';
+
+const axes = [
+  { tag: "수능 국어", title: "지문 171편, 문항 622개", body: "독서는 인문·예술, 사회(법), 사회(경제), 과학, 기술, 장문 (가)(나) 코스로, 문학은 현대소설부터 수필까지 다섯 코스로 나뉘어요. 어휘 문제도 따로 풀어요." },
+  { tag: "9급 국어", title: "지문 100편, 문항 680개", body: "독해 200문항과 논리·어휘·작문 480문항이 실제 시험처럼 4지선다로 나와요. 모의고사는 현행 20문항 25분과 2027 개편 25문항 30분 가운데 골라요." },
+  { tag: "LEET 언어이해", title: "지문 115편, 문항 345개", body: "철학, 역사, 경제, 법, 과학, 기술 등 9개 코스가 있어요. 모의고사는 30문항 70분, 15문항 35분, 한 지문 3문항 6분 가운데 골라요." },
+];
+
+const shots = [
+  { src: `${S}/01-start.png`, cap: "시작과 진단" },
+  { src: `${S}/02-diagnosis.png`, cap: "진단 결과" },
+  { src: `${S}/03-practice.png`, cap: "관계 고르기" },
+  { src: `${S}/05-map.png`, cap: "글의 지도" },
+  { src: `${S}/06-today.png`, cap: "오늘 할 일" },
+  { src: `${S}/08-record.png`, cap: "기록" },
+];
+
+const stages = ["문단 역할", "주어 찾기", "관계 고르기", "핵심어 찾기", "덮고 떠올리기", "문제 풀기"];
+---
+
+<Layout
+  title="지도독해 - 수능 국어·9급 국어·LEET 언어이해 독해 연습 · 로직크래프트"
+  description="지도독해는 수능 국어, 9급 공무원 국어, LEET 언어이해 수험생이 지문 속 개념을 점으로 찍고 관계를 선으로 이으며 글의 구조를 잡는 독해 연습 앱입니다. 시험마다 글 한 편과 첫 진단은 무료이고, 나머지는 시험별 1년 이용권입니다."
+>
+  <!-- HERO -->
+  <ProductHero
+    icon="/icons/readmap.png" name="지도독해" platforms="iOS · Android"
+    lede="다 읽고도 떠오르지 않는 지문을 지도로 그려 봐요."
+    ios="https://apps.apple.com/kr/app/id6839471117"
+    play="https://play.google.com/store/apps/details?id=kr.logiccraft.readmap"
+    badges={["광고 없음", "회원가입 없음", "시험별 1년 이용권"]}
+    shots={[`${S}/05-map.png`, `${S}/01-start.png`, `${S}/06-today.png`]}
+    accent="#2f4a7a" tint="#e6ebf4"
+  >비문학 지문,<br />구조부터 그려요.</ProductHero>
+
+  <!-- THREE AXES -->
+  <section class="wrap edu-areas">
+    <p class="edu-eyebrow">수능 국어 · 9급 국어 · LEET 언어이해</p>
+    <h2>시험을 고르고 그 시험 지문으로 연습해요</h2>
+    <div class="sf-axes">
+      {axes.map((a) => (
+        <div class="sf-axis">
+          <p class="sf-axis-tag">{a.tag}</p>
+          <h3>{a.title}</h3>
+          <p>{a.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <ProductShots
+    title="화면 둘러보기"
+    shots={shots.map((s) => ({ src: s.src, t: s.cap, alt: `지도독해 ${s.cap} 화면` }))}
+  />
+
+  <!-- STEPS -->
+  <section class="wrap edu-areas sf-ranks">
+    <p class="edu-eyebrow">지문 하나를 읽는 순서</p>
+    <h2>단계가 오를수록 도움이 줄어요</h2>
+    <div class="sf-rank-row">
+      {stages.map((r, i) => (
+        <>
+          {i > 0 && <span class="sf-arrow">→</span>}
+          <span class="sf-rank">{r}</span>
+        </>
+      ))}
+    </div>
+    <p class="sf-note">점수가 오르면 다음 글은 한 단계 위에서 시작해요. 읽은 글은 3일 뒤와 7일 뒤에 다시 나오고, 그때는 글의 짜임을 기억만으로 놓아 봐요.</p>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="wrap edu-closing">
+    <ul class="edu-notes">
+      <li>시험마다 글 한 편과 첫 짧은 진단(37문제, 15분쯤)은 이용권 없이 해 볼 수 있어요. 나머지는 시험별 1년 이용권이 필요해요. 수능 국어 19,900원, 9급 국어 29,000원, LEET 언어이해 29,000원이고 자동 갱신되지 않아요.</li>
+      <li>지문과 문항은 로직크래프트가 직접 썼어요. 문학 지문은 저작권 보호 기간이 끝난 작품의 원문이고, 시험 기출 문제는 들어 있지 않아요.</li>
+      <li>회원가입이 없고 학습 기록은 기기에만 저장돼요. 이용권을 살 때만 인터넷이 필요해요.</li>
+    </ul>
+    <nav class="edu-links" aria-label="문서 및 탐색">
+      <span class="edu-doclinks">
+        <a href="/apps/readmap/support">고객 지원</a>
+        <a href="/apps/readmap/privacy">개인정보 처리방침</a>
+      </span>
+      <a href="/apps" class="edu-back">← 제품 목록</a>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  /* ---- section headers ---- */
+  .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
+  .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+  .edu-areas h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 1.3rem; }
+
+  /* ---- three axes cards ---- */
+  .sf-axes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem); text-align: left;
+  }
+  .sf-axis {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 1.4rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .sf-axis-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+    letter-spacing: 0.06em; color: #2f4a7a; margin: 0;
+  }
+  .sf-axis h3 { font-size: 1.08rem; margin: 0.45rem 0 0.6rem; line-height: 1.35; }
+  .sf-axis p { color: var(--sub); line-height: 1.75; margin: 0; font-size: 0.94rem; }
+
+  /* ---- ranks ---- */
+  .sf-ranks { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .sf-rank-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 0.5rem 0.7rem;
+  }
+  .sf-rank {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.5rem 1rem;
+    font-size: 0.95rem; font-weight: 600; color: var(--ink-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .sf-arrow { color: #2f4a7a; font-weight: 700; }
+  .sf-note { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin: 1.2rem auto 0; max-width: 54ch; }
+
+  /* ---- closing ---- */
+  .edu-closing {
+    padding-block: clamp(2rem, 4vw, 2.6rem) 4rem;
+    max-width: 720px;
+    border-top: 1px solid var(--line);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .edu-notes {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.55rem; max-width: 66ch;
+  }
+  .edu-notes li {
+    position: relative; padding-left: 0.95rem;
+    color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+  }
+  .edu-notes li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 4px; height: 4px; border-radius: 999px; background: var(--line-strong);
+  }
+  .edu-links {
+    margin-top: 1.6rem; padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.6rem 1rem; font-size: 0.9rem;
+  }
+  .edu-doclinks { display: flex; flex-wrap: wrap; align-items: center; }
+  .edu-links a {
+    color: var(--muted); text-decoration: none; white-space: nowrap;
+    transition: color .15s ease;
+  }
+  .edu-links a:hover { color: #2f4a7a; }
+  .edu-doclinks a { padding: 0 0.85rem; border-right: 1px solid var(--line-strong); }
+  .edu-doclinks a:first-child { padding-left: 0; }
+  .edu-doclinks a:last-child { border-right: 0; }
+  .edu-back { margin-left: auto; color: var(--ink-soft); font-weight: 500; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 860px) {
+    .sf-axes { grid-template-columns: 1fr; }
+  }
+</style>

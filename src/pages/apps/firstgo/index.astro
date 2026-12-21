@@ -1,0 +1,171 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProductHero from '../../../components/ProductHero.astro';
+import ProductShots from '../../../components/ProductShots.astro';
+
+const S = '/screens/firstgo';
+
+const axes = [
+  { tag: "계단", title: "규칙을 모르면 1층부터, 알면 급수 시험부터", body: "급수 시험은 5문제 중 4문제를 맞히면 통과입니다. 떨어져도 기록은 남고, 통과하면 그 층부터 오릅니다." },
+  { tag: "오답 수순", title: "틀린 수가 왜 안 되는지 판 위에 보여 줍니다", body: "사활과 묘수에서는 흰 돌이 살아 나가는 수순을 놓아 보여 주고, 행마와 끝내기에서는 고른 수가 몇 집 손해인지 알려 줍니다." },
+  { tag: "다시 풀기", title: "한 층에서 두 문제 이상 틀리면 그 층을 다시 풉니다", body: "같은 문제를 돌리거나 뒤집은 판으로 다시 냅니다. 세 번 막힌 문제는 나중에 풀기로 넘기고, 힌트 없이 한 번에 풀면 목록에서 빠집니다." },
+];
+
+const shots = [
+  { src: `${S}/1.png`, cap: "계단" },
+  { src: `${S}/2.png`, cap: "행마 문제" },
+  { src: `${S}/3.png`, cap: "고전 사활" },
+  { src: `${S}/4.png`, cap: "기록" },
+];
+
+const stages = ["따내기", "연결과 끊음", "수상전", "사활", "집", "행마", "끝내기", "형세판단", "고전 문제"];
+---
+
+<Layout
+  title="무한의바둑고수계단 - 바둑 입문부터 고전 사활까지 179층 · 로직크래프트"
+  description="무한의바둑고수계단은 바둑 규칙을 처음 배우는 성인이 따내기부터 고전 사활 450문제까지 179층 계단을 한 층씩 오르는 바둑 입문 앱입니다. 광고와 회원가입이 없고, 힌트는 매일 1개 무료입니다."
+>
+  <!-- HERO -->
+  <ProductHero
+    icon="/icons/firstgo.png" name="무한의바둑고수계단" platforms="iOS"
+    lede="규칙을 배운 다음에 무엇을 연습할지 층마다 정해 두었습니다."
+    ios="https://apps.apple.com/kr/app/id6846670879"
+    play=null
+    badges={["광고 없음", "회원가입 없음", "인터넷 없이"]}
+    shots={[`${S}/1.png`, `${S}/2.png`, `${S}/3.png`]}
+    accent="#8a3b2a" tint="#f3e8e2"
+  >따내기부터<br />고전 사활까지 179층.</ProductHero>
+
+  <!-- THREE AXES -->
+  <section class="wrap edu-areas">
+    <p class="edu-eyebrow">계단 · 오답 수순 · 다시 풀기</p>
+    <h2>지금 층을 풀어야 다음 층이 열립니다</h2>
+    <div class="sf-axes">
+      {axes.map((a) => (
+        <div class="sf-axis">
+          <p class="sf-axis-tag">{a.tag}</p>
+          <h3>{a.title}</h3>
+          <p>{a.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <ProductShots
+    title="화면 둘러보기"
+    shots={shots.map((s) => ({ src: s.src, t: s.cap, alt: `무한의바둑고수계단 ${s.cap} 화면` }))}
+  />
+
+  <!-- STEPS -->
+  <section class="wrap edu-areas sf-ranks">
+    <p class="edu-eyebrow">계단 순서</p>
+    <h2>5줄 판에서 19줄 판까지</h2>
+    <div class="sf-rank-row">
+      {stages.map((r, i) => (
+        <>
+          {i > 0 && <span class="sf-arrow">→</span>}
+          <span class="sf-rank">{r}</span>
+        </>
+      ))}
+    </div>
+    <p class="sf-note">19줄 귀·변 사활 193문제와 현현기경·기경중묘·관자보·발양론 같은 옛 문제집의 사활 450문제가 들어 있습니다. 179층 위에는 판이 커지고 상대가 강해지는 도장 대국이 이어집니다.</p>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="wrap edu-closing">
+    <ul class="edu-notes">
+      <li>작은 판 사활과 묘수는 흰 돌이 둘 수 있는 수를 모두 따져 정답을 증명했습니다. 19줄 사활과 고전 문제, 행마·끝내기·형세판단은 바둑 프로그램 KataGo로 정답과 손해 집 수를 정했습니다.</li>
+      <li>층마다 붙은 급수는 KataGo 사람 모델로 잰 추정이며 공인 급수와 다릅니다.</li>
+      <li>정답 칸을 보여 주는 힌트는 매일 1개 무료입니다. 힌트 묶음과 평생 무제한 힌트는 앱 안에서 살 수 있습니다.</li>
+      <li>회원가입과 광고가 없고 기록을 서버로 보내지 않습니다. 기기를 바꿀 때는 기록 코드로 옮깁니다. 지금은 iOS에서만 받을 수 있습니다.</li>
+    </ul>
+    <nav class="edu-links" aria-label="문서 및 탐색">
+      <span class="edu-doclinks">
+        <a href="/apps/firstgo/support">고객 지원</a>
+        <a href="/apps/firstgo/privacy">개인정보 처리방침</a>
+        <a href="/apps/firstgo/terms">이용약관</a>
+      </span>
+      <a href="/apps" class="edu-back">← 제품 목록</a>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  /* ---- section headers ---- */
+  .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
+  .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+  .edu-areas h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 1.3rem; }
+
+  /* ---- three axes cards ---- */
+  .sf-axes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem); text-align: left;
+  }
+  .sf-axis {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 1.4rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .sf-axis-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+    letter-spacing: 0.06em; color: #8a3b2a; margin: 0;
+  }
+  .sf-axis h3 { font-size: 1.08rem; margin: 0.45rem 0 0.6rem; line-height: 1.35; }
+  .sf-axis p { color: var(--sub); line-height: 1.75; margin: 0; font-size: 0.94rem; }
+
+  /* ---- ranks ---- */
+  .sf-ranks { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .sf-rank-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 0.5rem 0.7rem;
+  }
+  .sf-rank {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.5rem 1rem;
+    font-size: 0.95rem; font-weight: 600; color: var(--ink-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .sf-arrow { color: #8a3b2a; font-weight: 700; }
+  .sf-note { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin: 1.2rem auto 0; max-width: 54ch; }
+
+  /* ---- closing ---- */
+  .edu-closing {
+    padding-block: clamp(2rem, 4vw, 2.6rem) 4rem;
+    max-width: 720px;
+    border-top: 1px solid var(--line);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .edu-notes {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.55rem; max-width: 66ch;
+  }
+  .edu-notes li {
+    position: relative; padding-left: 0.95rem;
+    color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+  }
+  .edu-notes li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 4px; height: 4px; border-radius: 999px; background: var(--line-strong);
+  }
+  .edu-links {
+    margin-top: 1.6rem; padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.6rem 1rem; font-size: 0.9rem;
+  }
+  .edu-doclinks { display: flex; flex-wrap: wrap; align-items: center; }
+  .edu-links a {
+    color: var(--muted); text-decoration: none; white-space: nowrap;
+    transition: color .15s ease;
+  }
+  .edu-links a:hover { color: #8a3b2a; }
+  .edu-doclinks a { padding: 0 0.85rem; border-right: 1px solid var(--line-strong); }
+  .edu-doclinks a:first-child { padding-left: 0; }
+  .edu-doclinks a:last-child { border-right: 0; }
+  .edu-back { margin-left: auto; color: var(--ink-soft); font-weight: 500; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 860px) {
+    .sf-axes { grid-template-columns: 1fr; }
+  }
+</style>

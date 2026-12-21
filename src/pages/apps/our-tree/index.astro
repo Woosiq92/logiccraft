@@ -1,0 +1,154 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProductHero from '../../../components/ProductHero.astro';
+import ProductShots from '../../../components/ProductShots.astro';
+
+const S = '/screens/our-tree';
+
+const axes = [
+  { tag: "트리", title: "이름을 적고 로그인하면 링크가 생겨요", body: "링크를 카카오톡이나 문자로 보내면 친구가 사진을 걸어요. 주인이 먼저 확인하고 걸도록 바꿀 수도 있어요." },
+  { tag: "캐릭터", title: "사진 속 사람이 마을을 걸어 다녀요", body: "사진을 걸면 앱이 사람을 오려 캐릭터로 만들고, 오리는 작업은 휴대폰 안에서 끝나요. 캐릭터는 사진을 건 사람이 적은 대사를 말풍선으로 띄워요." },
+  { tag: "쪽지", title: "정해 둔 날 0시에 열려요", body: "친구가 사진과 함께 남긴 쪽지는 트리 주인만 볼 수 있어요." },
+];
+
+const shots = [
+  { src: `${S}/1-tree.png`, cap: "트리" },
+  { src: `${S}/2-village.png`, cap: "공간 고르기" },
+  { src: `${S}/3-photos.png`, cap: "걸린 사진" },
+  { src: `${S}/4-character.png`, cap: "사진 걸기" },
+];
+---
+
+<Layout
+  title="우리 트리 - 친구들이 사진을 걸어 주는 트리 · 로직크래프트"
+  description="우리 트리는 트리를 만들어 링크를 보내면 친구들이 같이 찍은 사진을 걸어 주는 앱입니다. 친구는 설치와 로그인 없이 링크로 참여하고, 사진 속 사람은 캐릭터가 되어 트리 앞 마을을 걸어 다닙니다. 공간마다 사진 24장까지 무료입니다."
+>
+  <!-- HERO -->
+  <ProductHero
+    icon="/icons/our-tree.png" name="우리 트리" platforms="iOS · Android"
+    lede="링크를 보내면 친구가 같이 찍은 사진을 걸어 줘요."
+    ios="https://apps.apple.com/kr/app/id6841294508"
+    play="https://play.google.com/store/apps/details?id=kr.logiccraft.uritree"
+    badges={["친구는 설치 없이 링크로", "사진 24장까지 무료"]}
+    shots={[`${S}/1-tree.png`, `${S}/5-meetup.png`, `${S}/3-photos.png`]}
+    accent="#2f6b4a" tint="#e2efe7"
+  >친구들이 사진을<br />걸어 주는 트리.</ProductHero>
+
+  <!-- THREE AXES -->
+  <section class="wrap edu-areas">
+    <p class="edu-eyebrow">트리 · 캐릭터 · 쪽지</p>
+    <h2>링크 하나로 사진을 모아요</h2>
+    <div class="sf-axes">
+      {axes.map((a) => (
+        <div class="sf-axis">
+          <p class="sf-axis-tag">{a.tag}</p>
+          <h3>{a.title}</h3>
+          <p>{a.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <ProductShots
+    title="화면 둘러보기"
+    shots={shots.map((s) => ({ src: s.src, t: s.cap, alt: `우리 트리 ${s.cap} 화면` }))}
+  />
+
+  <!-- CLOSING -->
+  <section class="wrap edu-closing">
+    <ul class="edu-notes">
+      <li>트리 말고도 생일 케이크에 사진을 꽂거나, 모임·스터디 공간과 정기 모임 방을 만들 수 있어요.</li>
+      <li>공간마다 사진 24장과 캐릭터 24명까지 무료예요. 정기 모임 방은 계정마다 하나까지 무료이고, 더 열려면 방 한 칸을 한 번 결제해서 사요. 산 칸은 기간 없이 써요.</li>
+      <li>트리는 2027년 1월 31일과 정해 둔 날부터 30일 뒤 가운데 늦은 날까지 열려요. 로그인해 두면 닫힌 뒤에도 내 공간에서 볼 수 있어요.</li>
+      <li>트리 주인은 카카오, Google, Apple로 로그인하고, 로그인할 때 회원 번호만 받아요.</li>
+    </ul>
+    <nav class="edu-links" aria-label="문서 및 탐색">
+      <span class="edu-doclinks">
+        <a href="/contact">고객 지원</a>
+        <a href="https://xn--oy2ba801hbwl.kr/privacy">개인정보 처리방침</a>
+        <a href="https://xn--oy2ba801hbwl.kr/">우리트리.kr</a>
+      </span>
+      <a href="/apps" class="edu-back">← 제품 목록</a>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  /* ---- section headers ---- */
+  .edu-areas { text-align: center; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
+  .edu-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+  .edu-areas h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0.4rem 0 1.3rem; }
+
+  /* ---- three axes cards ---- */
+  .sf-axes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem); text-align: left;
+  }
+  .sf-axis {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 1.4rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .sf-axis-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+    letter-spacing: 0.06em; color: #2f6b4a; margin: 0;
+  }
+  .sf-axis h3 { font-size: 1.08rem; margin: 0.45rem 0 0.6rem; line-height: 1.35; }
+  .sf-axis p { color: var(--sub); line-height: 1.75; margin: 0; font-size: 0.94rem; }
+
+  /* ---- ranks ---- */
+  .sf-ranks { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .sf-rank-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 0.5rem 0.7rem;
+  }
+  .sf-rank {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.5rem 1rem;
+    font-size: 0.95rem; font-weight: 600; color: var(--ink-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .sf-arrow { color: #2f6b4a; font-weight: 700; }
+  .sf-note { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin: 1.2rem auto 0; max-width: 54ch; }
+
+  /* ---- closing ---- */
+  .edu-closing {
+    padding-block: clamp(2rem, 4vw, 2.6rem) 4rem;
+    max-width: 720px;
+    border-top: 1px solid var(--line);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .edu-notes {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.55rem; max-width: 66ch;
+  }
+  .edu-notes li {
+    position: relative; padding-left: 0.95rem;
+    color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+  }
+  .edu-notes li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 4px; height: 4px; border-radius: 999px; background: var(--line-strong);
+  }
+  .edu-links {
+    margin-top: 1.6rem; padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.6rem 1rem; font-size: 0.9rem;
+  }
+  .edu-doclinks { display: flex; flex-wrap: wrap; align-items: center; }
+  .edu-links a {
+    color: var(--muted); text-decoration: none; white-space: nowrap;
+    transition: color .15s ease;
+  }
+  .edu-links a:hover { color: #2f6b4a; }
+  .edu-doclinks a { padding: 0 0.85rem; border-right: 1px solid var(--line-strong); }
+  .edu-doclinks a:first-child { padding-left: 0; }
+  .edu-doclinks a:last-child { border-right: 0; }
+  .edu-back { margin-left: auto; color: var(--ink-soft); font-weight: 500; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 860px) {
+    .sf-axes { grid-template-columns: 1fr; }
+  }
+</style>

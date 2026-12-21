@@ -4,6 +4,7 @@ import {exams} from '../data/exams.mjs'
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import AppJsonLd from '../components/AppJsonLd.astro';
+import GeoSection from '../components/GeoSection.astro';
 import {products} from '../data/products.js';
 import '../styles/global.css';
 
@@ -89,6 +90,7 @@ const orgJsonLd = {
     {reader ? <div class="academy" style={'--tone:'+exams[exam].color}><StudyNav slug={exam}/></div> : !Astro.props.study && <Nav />}
     <main class:list={{"study-read":reader}}>
       <slot />
+      {appSlug && <GeoSection slug={appSlug} skipFaq={appSlug === 'psattriage'} />}
     </main>
     <Footer />
     {reader && <script src="/study/reader.js" defer is:inline></script>}

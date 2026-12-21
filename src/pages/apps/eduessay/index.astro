@@ -23,7 +23,7 @@ const areas = [
 
 const shots = [
   { f: '03-cloze.png', t: '인출 · 복습', d: '빈칸에 핵심어 채우기', alt: '빈칸 퀴즈 화면 — 타일러 모형의 순서 빈칸 채우기' },
-  { f: '04-quiz.png', t: '기출 객관식', d: '398문항으로 개념 점검', alt: '기출 객관식 화면 — 398문항, 영역별 문제' },
+  { f: '04-quiz.png', t: '기출 객관식', d: '473문항으로 개념 점검', alt: '기출 객관식 화면 — 398문항, 영역별 문제' },
   { f: '06-outline.png', t: '논제 실전', d: '개요 조립, 50분 실전', alt: '논제 개요 짜기 화면 — 요구항목을 본론에 배치' },
   { f: '07-note.png', t: '노트', d: '내 학습을 한눈에', alt: '노트 화면 — 개념 위계, 암기카드, 채점 기록, 영역별 학습량' },
 ];
@@ -44,13 +44,17 @@ const shots = [
 
   <!-- CORE LOOP -->
   <section class="wrap edu-loop">
-    <p class="edu-eyebrow warm">하루 한 개념, 3단계</p>
+    <p class="edu-eyebrow warm">하루 한 개념, 5단계</p>
     <div class="edu-steps">
       <div class="edu-step"><span class="edu-n">1</span><b>읽기</b><span>개념을 이야기로 통독</span></div>
       <div class="edu-arrow" aria-hidden="true">→</div>
-      <div class="edu-step"><span class="edu-n">2</span><b>빈칸 인출</b><span>핵심어를 직접 채우기</span></div>
+      <div class="edu-step"><span class="edu-n">2</span><b>빈칸 퀴즈</b><span>핵심어를 직접 채우기</span></div>
       <div class="edu-arrow" aria-hidden="true">→</div>
-      <div class="edu-step"><span class="edu-n">3</span><b>회상</b><span>이름만 보고 떠올리기</span></div>
+      <div class="edu-step"><span class="edu-n">3</span><b>개념 회상</b><span>이름만 보고 떠올리기</span></div>
+      <div class="edu-arrow" aria-hidden="true">→</div>
+      <div class="edu-step"><span class="edu-n">4</span><b>백지 복원</b><span>안 보고 써 보기</span></div>
+      <div class="edu-arrow" aria-hidden="true">→</div>
+      <div class="edu-step"><span class="edu-n">5</span><b>암기카드</b><span>놓친 핵심어 복습</span></div>
     </div>
     <p class="edu-loop-note">자주 출제된 개념부터 하나씩 · 다 익히면 전체 개념으로 넓혀 갑니다.</p>
   </section>

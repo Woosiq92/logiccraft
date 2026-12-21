@@ -1,0 +1,54 @@
+---
+// 앱 상세 아래에 붙는 "자세히" 묶음 — src/data/geo/<slug>.json 을 읽는다(형식은 그 폴더 README).
+// 정의문 → 한눈에 보기 → 이렇게 써요 → 다른 점 → 자주 묻는 질문 → 참고한 자료.
+// 페이지가 자기 FAQ 를 이미 그리면(skipFaq) 여기서는 FAQ 를 빼서 FAQPage 가 두 번 나오지 않게 한다.
+import FactTable from './FactTable.astro';
+import Faq from './Faq.astro';
+
+const {slug, skipFaq = false} = Astro.props;
+const files = import.meta.glob('../data/geo/*.json', {eager: true});
+const raw = files[`../data/geo/${slug}.json`]?.default;
+// hold 가 있으면(서비스 꺼짐 등) 렌더하지 않는다.
+const geo = raw && !raw.hold ? raw : null;
+// 출처가 주소가 아니면(리포 파일 경로 등) 화면에 내보내지 않는다.
+const rows = (geo?.facts || []).map((f) => ({label: f.label, value: f.value, source: /^https?:\/\//.test(f.source || '') ? f.source : undefined}));
+---
+{geo && (
+  <div class="geo">
+    {geo.definition && <section class="wrap geo-def"><p>{geo.definition}</p></section>}
+    <FactTable rows={rows} />
+    {geo.scenes?.length > 0 && (
+      <section class="wrap geo-block">
+        <h2>이렇게 써요</h2>
+        {geo.scenes.map((s) => (<div class="geo-scene"><h3>{s.title}</h3><p>{s.body}</p></div>))}
+      </section>
+    )}
+    {geo.differs?.length > 0 && (
+      <section class="wrap geo-block">
+        <h2>다른 점</h2>
+        <ul>{geo.differs.map((d) => <li>{d}</li>)}</ul>
+      </section>
+    )}
+    {!skipFaq && <Faq items={geo.faqs || []} />}
+    {geo.citations?.length > 0 && (
+      <section class="wrap geo-block geo-cite">
+        <h2>참고한 자료</h2>
+        <ul>{geo.citations.map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.title}</a></li>)}</ul>
+      </section>
+    )}
+  </div>
+)}
+
+<style>
+  .geo { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .geo-def, .geo-block { max-width: 720px; }
+  .geo-def p { font-size: 1.05rem; line-height: 1.8; color: var(--ink); word-break: keep-all; margin: clamp(2rem, 4vw, 3rem) 0 0; }
+  .geo-block { padding-block: clamp(1.5rem, 3vw, 2.2rem) 0.5rem; }
+  .geo-block h2 { font-size: clamp(1.2rem, 2.6vw, 1.45rem); margin: 0 0 0.9rem; }
+  .geo-scene { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+  .geo-scene h3 { font-size: 1rem; margin: 0 0 0.3rem; color: var(--ink); }
+  .geo-scene p, .geo-block li { margin: 0; color: var(--ink-soft); line-height: 1.7; word-break: keep-all; }
+  .geo-block ul { margin: 0; padding-left: 1.2rem; }
+  .geo-block li { padding: 0.25rem 0; }
+  .geo-cite a { color: var(--ink-soft); }
+</style>
