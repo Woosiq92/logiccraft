@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro'
+import {study} from '../data/study.mjs'
+export function getStaticPaths(){return Object.keys(study).map(exam=>({params:{exam}}))}
+const slug=Astro.params.exam
+const [title,app,desc,color,lessons]=study[slug]
+const [id,key,picture]=slug==='ncs'?['6801173685','dailyncs','/screens/dailyncs/run.png']:slug==='gsat'?['6785131602','matrixiq','/screens/matrixiq/question.png']:['6839471117','readmap','/study/map.jpg']
+const ios='https://apps.apple.com/kr/app/id'+id
+const name=title+' 무료 문제 풀이 · '+app
+const schema={'@context':'https://schema.org','@type':'LearningResource',name,inLanguage:'ko',description:desc,isAccessibleForFree:true,url:'https://logiccraft.co.kr/'+slug+'/',learningResourceType:'Practice problems',teaches:lessons.map(l=>l[0])}
+---
+<Layout title={name} description={desc}>
+<script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+<div class="learn" style={'--accent:'+color} data-exam={slug}>
+<div class="intro">
+<div><b>{app}　/　무료 훈련</b><h1>{title}<br/>매일 세 문제</h1><p>{desc}</p>
+<button id="today">오늘의 3문제 풀기</button></div>
+<img src={picture} alt={app+' 실제 앱 화면'} width="230"/>
+</div>
+<h2>유형별 연습</h2>
+<p>직접 만든 연습문제입니다. 실제 기출문제나 공식 모의고사는 아닙니다.</p>
+<div class="cards">{lessons.map(([tag,heading,tip],i)=><div class="lesson"><b>{tag}</b><h3>{heading}</h3><p>{tip}</p><button data-index={i}>3문제 풀기</button></div>)}</div>
+<h2>풀이 노트</h2>
+{lessons.map(([tag,heading,tip,passage,...questions])=><details><summary>{heading}</summary><p>{passage}</p>{questions.map(([q,answer,,,why])=><div><strong>{q}</strong><p>정답　{answer}<br/>{why}</p></div>)}</details>)}
+<h2>{app} 앱으로 이어서 공부하기</h2>
+<p>{key==='readmap'?'앱에서 '+title.replace('공무원 ','')+'를 선택하고 지문 속 개념과 관계를 지도로 정리해 보세요.':key==='dailyncs'?'문항 수와 시간을 설정해 회차별 풀이 기록을 비교하세요.':'도형추리와 공간지각 등 더 다양한 유형을 연습하세요.'}</p>
+<div class="row"><a href={ios}>App Store</a><a href={'https://play.google.com/store/apps/details?id=kr.logiccraft.'+key}>Google Play</a><a href={'/apps/'+key+'/support/'}>이용 안내</a></div>
+<h2>다른 시험 연습하기</h2>
+<div class="row"><a href="/psat/">데일리 PSAT</a>{Object.entries(study).filter(([s])=>s!==slug).map(([s,v])=><a href={'/'+s+'/'}>{v[0]}</a>)}</div>
+<dialog><form method="dialog"><button aria-label="닫기">닫기</button></form><div id="practice" aria-live="polite"></div></dialog>
+</div>
+</Layout>
+<script>
+import {study,math} from '../data/study.mjs'
+const slug=document.querySelector<HTMLElement>('[data-exam]')!.dataset.exam!
+const lessons=study[slug][4]
+const modal=document.querySelector<HTMLDialogElement>('.learn dialog')!
+const box=document.getElementById('practice')!
+const store=document.querySelector<HTMLAnchorElement>('.learn .row a')!
+function draw(html:string){box.innerHTML=html;modal.scrollTop=0;box.querySelector('button')?.focus({preventScroll:true})}
+function start(day:boolean,idx=0){
+ const seed=day?Math.floor((Date.now()+32400000)/86400000):Math.floor(Math.random()*10000)
+ if(day)idx=seed%3
+ const [tag,, ,passage,...qs]=['gsat','ncs'].includes(slug)?math(slug,idx,seed):lessons[idx]
+ let i=0
+ const scores:string[]=[]
+ if(!modal.open)modal.showModal()
+ function next(){
+ if(i===3){
+ draw('<h3>3문제 중 '+scores.filter(x=>x.startsWith('정답')).length+'문제 정답</h3><p>'+scores.join('<br>')+'</p><button>다음 유형 풀기</button> <a href="'+store.href+'">앱 보기</a>')
+ box.querySelector('button')!.onclick=()=>start(false,(idx+1)%3);return}
+ const [q,a,b,c,why]=qs[i],k=(seed+i)%3
+ const head='<b>'+tag+'　'+(i+1)+' / 3</b><p>'+passage+'</p><strong>'+q+'</strong>'
+ draw(head+['','',''].map((_,j)=>'<button class="option">'+[a,b,c][(j+k)%3]+'</button>').join('')+'<button>건너뛰기</button>')
+ const time=performance.now()
+ box.querySelectorAll('button').forEach((button,j)=>button.onclick=()=>{
+ const status=j===3?'보류':(j+k)%3===0?'정답':'오답'
+ scores.push(status+' · '+((performance.now()-time)/1000).toFixed(1)+'초')
+ draw(head+'<h3>'+status+'　풀이</h3><p>정답　'+a+'<br>'+why+'</p><button>'+(++i===3?'결과 확인':'다음 문제')+'</button>')
+ box.querySelector('button')!.onclick=next
+ })
+ }
+ next()
+}
+document.getElementById('today')!.onclick=()=>start(true)
+document.querySelectorAll<HTMLElement>('.learn button[data-index]').forEach(btn=>btn.onclick=()=>start(false,Number(btn.dataset.index)))
+</script>
+<style>
+.learn{width:min(1060px,90%);margin:36px auto 90px;word-break:keep-all;color:#192433;line-height:1.65}
+.intro{border-radius:30px;background:linear-gradient(125deg,#f7f9ff,color-mix(in srgb,var(--accent) 16%,white));display:flex;align-items:center;justify-content:space-around;padding:40px 6% 0;gap:30px;overflow:hidden}
+.intro div{padding-bottom:38px;max-width:460px}.intro img{align-self:end;height:338px;object-position:top;object-fit:cover;border-radius:22px 22px 0 0;box-shadow:0 10px 36px #15284522}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.16;letter-spacing:-.06em;margin:14px 0}h2{margin:50px 0 12px;font-size:26px}h3,.learn :global(#practice h3){margin:12px 0;font-size:21px}
+.learn :global(p){color:#536072;margin:10px 0 20px;font-size:16px}b,.learn :global(a){color:var(--accent);font-weight:bold}
+.learn :global(button){cursor:pointer;font:inherit;background:var(--accent);color:white;border:none;border-radius:14px;font-weight:700;padding:12px 18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.lesson{display:flex;flex-direction:column;padding:24px;border:1px solid #dce3ef;border-radius:20px}.lesson button{margin-top:auto}
+.row{display:flex;gap:18px;flex-wrap:wrap}summary{padding:16px 0;cursor:pointer;font-weight:700}details{border-bottom:1px solid #dce3ef}
+dialog{margin:auto;width:min(500px,94vw);max-height:90dvh;padding:24px;border:none;border-radius:24px;color:#192433}dialog::backdrop{background:#12234288}form{text-align:right}form button{padding:6px;background:white;color:var(--accent)}.learn :global(strong){display:block;white-space:pre-line;margin-bottom:12px}.learn :global(button.option){display:block;width:100%;text-align:left;background:#f1f4fa;color:#192433;margin:8px 0}.learn :global(button:hover){filter:brightness(.93)}
+@media(max-width:740px){.cards{grid-template-columns:1fr}.intro{display:block;padding-top:24px}.intro div{padding-bottom:24px}.intro img{display:block;margin:auto;height:165px;width:180px}.learn{margin-top:16px}}
+</style>
