@@ -1,0 +1,46 @@
+:root{--ink:#172238;--tone:#5044d9;--soft:color-mix(in srgb,var(--tone) 7%,white)}
+html.training{overflow:hidden}
+.lc,.lc *{box-sizing:border-box}
+.lc{color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+#desk{width:min(1060px,90%);margin:32px auto;background:#fff;border:1px solid #dfe4ed;border-radius:24px;padding:clamp(18px,4vw,36px);box-shadow:0 10px 35px #15284609}
+#study-page{margin:0;padding:0;border:0;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#f3f6fa;overflow:auto;overscroll-behavior:contain}
+.frame{width:min(790px,100%);min-height:100%;margin:auto;background:white;padding:24px clamp(18px,5vw,52px) 72px}
+.lc .line,.lc .tools,.lc .numbers,.lc .stores{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.lc .line{justify-content:space-between}
+.lc .bar{border-bottom:1px solid #e4e7ef;padding-bottom:12px;margin:0 0 26px}
+.lc small,.lc .bar b,.lc #elapsed{color:var(--tone);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.lc h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.045em;line-height:1.45;color:var(--ink);white-space:pre-line;margin:26px 0;outline:0}
+.lc h2.shape{white-space:pre;text-align:center;font:700 34px/1.55 monospace;letter-spacing:.08em}
+.lc h3{margin:32px 0 12px;font-size:19px}
+.lc p{margin:12px 0;color:#495771}
+.lc .numbers{background:var(--soft);border-radius:16px;padding:22px 6px;text-align:center;gap:0;margin:20px 0}
+.lc .numbers div{flex:1;font-size:14px;color:#48556b}
+.lc .numbers strong{display:block;color:var(--tone);font-size:clamp(19px,3vw,28px)}
+.lc button,.lc .stores a{font:inherit;cursor:pointer;border-radius:13px;background:#f1f4f8;color:#25334b;padding:11px 17px;border:1px solid transparent;min-height:44px;font-weight:650;text-decoration:none}
+.lc button:hover,.lc .stores a:hover{border-color:var(--tone);filter:none}
+.lc button.on,.lc .stores a{background:var(--tone);color:white}
+.lc button.choice{display:flex;width:100%;text-align:left;align-items:center;gap:14px;padding:16px;margin:10px 0;background:white;border:1px solid #ccd4df}
+.lc button.choice:hover{background:var(--soft);border-color:var(--tone)}
+.choice span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--tone)}
+.lc progress{accent-color:var(--tone);display:block;width:100%;height:10px}
+.lc .stat{display:grid;grid-template-columns: minmax(80px,32%) 1fr 58px;gap:12px;align-items:center;margin:12px 0;font-size:15px}
+.lc .solution,.lc .passage{background:var(--soft);border-radius:16px;padding:20px;margin:22px 0;white-space:pre-line;font-size:17px;line-height:1.85;font-variant-numeric:tabular-nums}
+.lc .map{display:grid;justify-items:center;gap:4px;color:var(--tone)}
+.map span,.map strong{padding:8px 20px;border-radius:10px;border:1px solid var(--tone)}
+.map strong{border-style:dashed;background:var(--soft)}
+.lc details{margin-top:14px;border-top:1px solid #e1e5ee}
+.lc summary{cursor:pointer;padding:14px 0;font-weight:700}
+.lc .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.lc .cal>*{padding:9px 0}
+.lc .stores img{width:112px;height:112px;margin:0 auto 8px;border-radius:8px;display:block}
+.lc .stores a{text-align:center;min-width:132px}
+#stores{width:min(1060px,90%);margin:18px auto}
+.learn .intro img{object-fit:contain!important;height:335px!important;align-self:center!important;background:white;margin:0 auto 34px!important;box-shadow:0 12px 32px #1a305517!important;width:auto!important;max-width:46%!important}
+.learn .intro div{flex:1}
+.learn .intro:has(img[src*="map"]) img{border-radius:18px}
+@media(max-width:740px){.lc button{padding:9px 12px;font-size:15px}.lc .stores img{display:none}.lc .stores a{min-width:0;padding:12px 14px}.learn .intro img{height:240px!important;max-width:80%!important;margin:0 auto 20px!important;border-radius:14px}.lc .passage{padding:15px}.lc .line{gap:6px}.lc .line small{font-size:14px}.lc .tools{gap:6px}}
+#study-page{border-radius:0}
+.lc .cells{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px;padding:6px 0;border-bottom:1px solid #cdd4dd;font-size:15px}
+.lc .cells:first-of-type{font-weight:700;color:var(--tone)}
+.lc .bar{margin-top:0}
+@media(max-width:540px){.lc .passage{font-size:16px;line-height:1.68}.lc .map{gap:0}.lc .map span,.lc .map strong{padding:4px 12px}}

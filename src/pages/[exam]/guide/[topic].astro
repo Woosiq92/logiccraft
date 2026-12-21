@@ -1,0 +1,33 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import {notes} from '../../../data/notes.mjs'
+import {make,names} from '../../../../public/study/tasks.mjs'
+export function getStaticPaths(){
+ return Object.entries(notes).flatMap(([exam,list])=>list.map((_,i)=>({params:{exam,topic:'lesson-'+(i+1)},props:{i}})))
+}
+const {exam}=Astro.params,{i}=Astro.props
+const [title,body,tip]=notes[exam][i]
+const tasks=make(exam,i,17,1)
+function choices(t){
+ const opts=[...t.options]
+ for(let k=opts.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
+ return opts
+}
+const schema={'@context':'https://schema.org','@type':'Article',headline:title,description:body,inLanguage:'ko',mainEntityOfPage:new URL(Astro.url.pathname,Astro.site).href,author:{'@type':'Organization',name:'LogicCraft'}}
+---
+<Layout title={title+' | '+names[exam]} description={body}>
+<script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+<article>
+<a href={'/'+exam+'/'}>{names[exam]} · 풀이 노트</a>
+<h1>{title}</h1><p>{body}</p>
+<h2>직접 풀어보기</h2>
+<p class="text">{tasks[0].passage}</p>
+{tasks.map((t,j)=><section><strong>{j+1}. {t.q}</strong><ol>{choices(t).map(o=><li>{o}</li>)}</ol><details><summary>정답과 풀이 보기</summary><p><b>{t.options[0]}</b><br/>{t.why}</p></details></section>)}
+<h2>복습할 때</h2><p>{tip}</p>
+<a class="btn btn-primary" href={'/'+exam+'/?practice='+i}>이 유형 연습하기</a>
+<h2>이어서 읽기</h2>{[1,2].map(k=><p><a href={'/'+exam+'/guide/lesson-'+((i+k)%6+1)+'/'}>{notes[exam][(i+k)%6][0]}</a></p>)}
+</article>
+</Layout>
+<style>
+article{width:min(690px,90%);margin:60px auto 100px;line-height:1.8;word-break:keep-all;font-size:18px}h1{font-size:clamp(29px,5vw,43px);line-height:1.3;margin:16px 0}h2{font-size:24px;margin:36px 0 12px}p{margin:16px 0}.text,section{padding:22px;background:white;border-radius:16px;margin:14px 0}strong,.text{white-space:pre-wrap}li{list-style:decimal;margin-left:26px}ol{margin:12px 0}summary,a:not(.btn){color:#4b3bb6;cursor:pointer;font-weight:700}
+</style>

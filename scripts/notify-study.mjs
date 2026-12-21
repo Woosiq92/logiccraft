@@ -12,6 +12,8 @@ const before=process.env.BEFORE || 'HEAD^'
 if(!/^(?:[a-f0-9]{40}|HEAD\^)$/.test(before))throw Error('Invalid commit')
 const changes=git('diff','--name-only',before,'HEAD').split('\n')
 for(const file of changes){
+ if(['src/data/notes.mjs','src/pages/[exam]/guide/[topic].astro','public/study/tasks.mjs','public/study/bank.mjs'].includes(file))for(const e of exams)for(let i=1;i<=6;i++)routes.add('/'+e+'/guide/lesson-'+i+'/')
+ if(file.startsWith("public/study/"))for(const e of [...exams,"psat"])routes.add("/"+e+"/")
  if(file===keyPath){
   routes.add('/psat/')
   for(let i=1;i<=30;i++)routes.add('/psat/guide-'+String(i).padStart(2,'0')+'.html')
