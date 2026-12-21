@@ -45,8 +45,8 @@ for (const g of all.filter((g) => !only || g.exam === only)) {
     if (!/<details>/.test(body) || !/<summary>/.test(body)) e.push('예제 정답 <details><summary> 없음')
     if (!body.includes(`](/${exam}/)`)) e.push(`무료 훈련 링크 [](/${exam}/) 없음`)
     for (const [, href] of body.matchAll(/\]\((\/[^)\s]*)\)/g)) {
-      const mm = href.match(new RegExp(`^/${exam}/guide/([a-z0-9-]+)/$`))
-      if (mm && !all.some((x) => x.exam === exam && x.slug === mm[1])) e.push(`본문 링크 ${href} 대상 없음`)
+      const mm = href.match(/^\/(ncs|leet|gong9|suneung|gsat)\/guide\/([a-z0-9-]+)\/$/)
+      if (mm && !all.some((x) => x.exam === mm[1] && x.slug === mm[2])) e.push(`본문 링크 ${href} 대상 없음`)
       if (!mm && href !== `/${exam}/` && !/^\/(psat|ncs|leet|gong9|suneung|gsat)\/(guide\/)?$/.test(href)) e.push(`확인 안 된 내부 링크 ${href}`)
     }
     if (/^#\s/m.test(body)) e.push('본문에 # (h1) 금지, ## 부터')
