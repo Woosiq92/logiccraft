@@ -22,6 +22,10 @@ if (/^0+$/.test(before)) { console.log('IndexNow: 첫 푸시라 비교 대상 �
 const changed = new Set(), removed = new Set()
 const guideUrls = () => git('ls-files', 'src/content/guides').split('\n').filter((f) => /\.md$/.test(f))
   .map((f) => f.match(/^src\/content\/guides\/([a-z0-9]+)\/([a-z0-9-]+)\.md$/)).filter(Boolean).map(([, e, s]) => `/${e}/guide/${s}/`)
+// 앱 상세·가이드 페이지가 함께 쓰는 파일. 하나라도 바뀌면 그 페이지들을 모두 다시 알린다.
+const appUrls = () => git('ls-files', 'src/pages/apps').split('\n').map((f) => f.match(/^src\/pages\/apps\/([a-z0-9-]+)\/index\.astro$/)).filter(Boolean).map(([, s]) => `/apps/${s}/`)
+const guidePageUrls = () => git('ls-files', 'src/pages/guides').split('\n').map((f) => f.match(/^src\/pages\/guides\/([a-z0-9-]+)\.astro$/)).filter(Boolean).map(([, s]) => s === 'index' ? '/guides/' : `/guides/${s}/`)
+const appShared = ['src/data/products.js', 'src/components/AppJsonLd.astro', 'src/components/Faq.astro', 'src/components/FactTable.astro', 'src/components/ProductHero.astro', 'src/components/ProductShots.astro', 'src/components/StoreButtons.astro', 'src/lib/gitDate.mjs']
 const show = (rev, f) => { try { return git('show', rev + ':' + f) } catch { return '' } }
 const stripScripts = (s) => s.replace(/<script\b[\s\S]*?<\/script>/g, '')
 
@@ -30,6 +34,12 @@ for (const line of git('diff', '--name-status', '--no-renames', before, after).s
   const gone = status === 'D'
   const add = (p) => (gone ? removed : changed).add(p)
   let m
+  if (appShared.includes(file) || file === 'src/layouts/Layout.astro') {
+    for (const u of appUrls()) changed.add(u)
+    if (file === 'src/layouts/Layout.astro' || file.startsWith('src/components/Faq') || file.startsWith('src/components/FactTable')) for (const u of guidePageUrls()) changed.add(u)
+    if (file === 'src/data/products.js') { changed.add('/apps/'); changed.add('/') }
+    continue
+  }
   if (file === keyPath) {
     changed.add('/psat/')
     for (const u of guideUrls()) if (u.startsWith('/psat/')) changed.add(u)

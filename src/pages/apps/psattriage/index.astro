@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import ProductHero from '../../../components/ProductHero.astro';
 import ProductShots from '../../../components/ProductShots.astro';
+import Faq from '../../../components/Faq.astro';
 
 const stores = [
   { name: 'App Store', url: 'https://apps.apple.com/kr/app/id6781955472' },
@@ -45,11 +46,6 @@ const faqs = [
     a: '처음 20문항과 진단 보기, 오답 열람은 무료입니다. 한 번 결제하면 문항 풀이와 모의고사, 감각 훈련이 모두 열립니다. 구독과 광고는 없습니다.',
   },
 ];
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
 ---
 
 <Layout
@@ -97,15 +93,7 @@ const faqLd = {
   </section>
 
   <!-- FAQ -->
-  <section class="wrap edu-faq">
-    <h2>자주 묻는 질문</h2>
-    <dl>
-      {faqs.map((f) => (
-        <div><dt>{f.q}</dt><dd>{f.a}</dd></div>
-      ))}
-    </dl>
-    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} is:inline />
-  </section>
+  <Faq items={faqs} />
 
   <!-- CLOSING NOTE -->
   <section class="wrap edu-closing">
@@ -170,14 +158,6 @@ const faqLd = {
     font-size: 0.92rem; color: var(--ink-soft); box-shadow: var(--shadow-sm);
   }
   .edu-dot { width: 9px; height: 9px; border-radius: 999px; flex: none; }
-
-  /* ---- faq ---- */
-  .edu-faq { max-width: 720px; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
-  .edu-faq h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0 0 1.2rem; text-align: center; }
-  .edu-faq dl { margin: 0; }
-  .edu-faq dl > div { padding: 1rem 0; border-top: 1px solid var(--line); }
-  .edu-faq dt { font-weight: 600; color: var(--ink); }
-  .edu-faq dd { margin: 0.4rem 0 0; color: var(--ink-soft); line-height: 1.7; }
 
     /* ---- closing ---- */
   .edu-closing {

@@ -25,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # 사이트맵 lastmod·앱 dateModified 가 파일별 커밋 날짜를 읽는다. 얕은 클론이면 날짜를 빼고 빌드한다.
+          fetch-depth: 0
       - name: Build with Astro
         uses: withastro/action@v3
 

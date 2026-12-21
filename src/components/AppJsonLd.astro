@@ -1,0 +1,31 @@
+---
+// 앱 상세 페이지 구조화 데이터. Layout 이 /apps/<slug>/ 주소에서 products.js 의 같은 slug 를 찾아 자동으로 넣는다.
+// 별점(aggregateRating)은 스토어 실제 값을 받기 전까지 넣지 않는다.
+import {gitDate} from '../lib/gitDate.mjs';
+const {product: p, url} = Astro.props;
+
+const os = [p.ios && 'iOS', p.play && 'Android', p.type === 'web' && 'Web', p.type === 'mac' && 'macOS'].filter(Boolean);
+const type = p.type === 'web' ? 'WebApplication' : p.type === 'mac' ? 'SoftwareApplication' : 'MobileApplication';
+const category = p.appCategory || (p.section === 'edu' ? 'EducationalApplication' : 'LifestyleApplication');
+// 스토어 앱은 모두 무료 다운로드(2026-12-22 iTunes 조회로 확인, 결제는 앱 안 선택). 웹·맥은 설명에 무료라고 적힌 것만.
+const free = p.ios || p.play || /무료/.test(p.desc);
+const web = p.web && new URL(p.web, url).href;
+const sameAs = [p.ios, p.play, web !== url && web].filter(Boolean);
+const dateModified = gitDate(`src/pages/apps/${p.slug}/index.astro`);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': type,
+  name: p.name,
+  description: p.desc,
+  url,
+  applicationCategory: category,
+  ...(os.length && {operatingSystem: os.join(', ')}),
+  ...(free && {offers: {'@type': 'Offer', price: 0, priceCurrency: 'KRW'}}),
+  ...(sameAs.length && {sameAs}),
+  inLanguage: 'ko',
+  publisher: {'@id': 'https://logiccraft.co.kr/#organization'},
+  ...(dateModified && {dateModified}),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(ld)} is:inline />

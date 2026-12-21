@@ -3,6 +3,8 @@ import StudyNav from '../components/study/StudyNav.astro'
 import {exams} from '../data/exams.mjs'
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import AppJsonLd from '../components/AppJsonLd.astro';
+import {products} from '../data/products.js';
 import '../styles/global.css';
 
 interface Props {
@@ -24,10 +26,14 @@ const exam=Astro.url.pathname.split('/')[1]
 const reader=!!exams[exam]&&Astro.url.pathname.includes('/guide/')
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
+// 앱 상세(/apps/<slug>/)면 products.js 의 같은 slug 로 앱 구조화 데이터를 붙인다. 설치할 곳이 없는 앱(양면=슥터디 안)은 뺀다.
+const appSlug = Astro.url.pathname.match(/^\/apps\/([^/]+)\/?$/)?.[1];
+const app = appSlug && products.find((p) => p.slug === appSlug && (p.ios || p.play || p.web || p.type === 'mac'));
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': 'https://logiccraft.co.kr/#organization',
   name: '로직크래프트',
   alternateName: 'LogicCraft',
   url: 'https://logiccraft.co.kr',
@@ -75,6 +81,7 @@ const orgJsonLd = {
     <link rel="icon" type="image/png" href="/favicon.png" />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} is:inline />
+    {app && <AppJsonLd product={app} url={canonical} />}
   {Astro.props.study && <link rel="stylesheet" href="/study/style.css"/>}
   {reader && <link rel="stylesheet" href="/study/reader.css"/>}
   </head>

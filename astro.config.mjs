@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import {gitDate, pageFile} from './src/lib/gitDate.mjs';
 
 // Custom domain at root → no `base` needed.
 export default defineConfig({
@@ -21,5 +22,12 @@ export default defineConfig({
       'https://logiccraft.co.kr/matrixiq-test/',
       'https://logiccraft.co.kr/escape-lab/',
     ],
+    // lastmod = 그 페이지 원본 파일의 마지막 커밋 시각. 원본을 못 찾는 주소(정적 sub-app 등)는 넣지 않는다.
+    serialize(item) {
+      const file = pageFile(new URL(item.url).pathname);
+      const date = file && gitDate(file);
+      if (date) item.lastmod = date;
+      return item;
+    },
   })],
 });

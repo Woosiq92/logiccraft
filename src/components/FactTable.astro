@@ -1,0 +1,35 @@
+---
+// 한눈에 보기 — 앱 사실 표. rows = [{ label, value, source? }]
+// source 는 출처 주소(http...)면 링크로, 아니면 글로 붙인다. 숫자는 리포·스토어에서 가져온 값만 쓴다.
+const {rows = [], title = '한눈에 보기'} = Astro.props;
+---
+{rows.length > 0 && (
+  <section class="wrap fact">
+    <h2>{title}</h2>
+    <table>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            <td>
+              {r.value}
+              {r.source && (/^https?:\/\//.test(r.source)
+                ? <a class="fact-src" href={r.source} target="_blank" rel="noopener">출처</a>
+                : <span class="fact-src">{r.source}</span>)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+)}
+
+<style>
+  .fact { max-width: 720px; padding-block: clamp(1.5rem, 3vw, 2.2rem) 0.5rem; }
+  .fact h2 { font-size: clamp(1.2rem, 2.6vw, 1.45rem); margin: 0 0 0.9rem; }
+  .fact table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .fact th, .fact td { padding: 0.7rem 0.4rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .fact th { width: 28%; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .fact td { color: var(--ink-soft); line-height: 1.6; word-break: keep-all; }
+  .fact-src { margin-left: 0.5rem; font-size: 0.8rem; color: var(--ink-soft); opacity: 0.8; }
+</style>

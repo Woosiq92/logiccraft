@@ -1,0 +1,30 @@
+---
+// 자주 묻는 질문 — 보이는 글과 FAQPage JSON-LD 를 같은 배열에서 만든다(둘이 어긋나지 않게).
+// items = [{ q, a }]
+const {items = [], title = '자주 묻는 질문'} = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
+};
+---
+{items.length > 0 && (
+  <section class="wrap edu-faq">
+    <h2>{title}</h2>
+    <dl>
+      {items.map((f) => (
+        <div><dt>{f.q}</dt><dd>{f.a}</dd></div>
+      ))}
+    </dl>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} is:inline />
+  </section>
+)}
+
+<style>
+  .edu-faq { max-width: 720px; padding-block: clamp(2rem, 4vw, 3rem) 1rem; }
+  .edu-faq h2 { font-size: clamp(1.4rem, 3vw, 1.7rem); margin: 0 0 1.2rem; text-align: center; }
+  .edu-faq dl { margin: 0; }
+  .edu-faq dl > div { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .edu-faq dt { font-weight: 600; color: var(--ink); }
+  .edu-faq dd { margin: 0.4rem 0 0; color: var(--ink-soft); line-height: 1.7; }
+</style>
