@@ -14,18 +14,21 @@
 |---|---|---|
 | 칼럼 인프라(content collection, /[exam]/guide/, 목록·검색·필터·목차·이전/다음·관련 글) | 완료 | src/content.config.ts, src/pages/[exam]/guide/, src/data/exams.mjs |
 | 집필 지침·검사기 | 완료 | docs/guide-writing.md, scripts/check-guides.mjs, 기준본 ncs/math-speed.md |
-| NCS 30편 | 진행 중 | 에이전트 집필 |
-| LEET 30편 | 진행 중 | 에이전트 집필 |
-| 9급 국어 30편 | 진행 중 | 에이전트 집필 |
-| 수능 국어 30편 | 진행 중 | 에이전트 집필 |
-| GSAT 30편 | 진행 중 | 에이전트 집필 |
+| NCS 30편 | 완료 | check-guides 0건, 예제 정답 검산 |
+| LEET 30편 | 완료 | check-guides 0건, 예제 정답 검산 |
+| 9급 국어 30편 | 완료 | check-guides 0건, 예제 정답 검산 |
+| 수능 국어 30편 | 완료 | check-guides 0건, 예제 정답 검산 |
+| GSAT 30편 | 완료 | check-guides 0건, 예제 정답 검산 |
 | SEO_BASELINE.md 검색 노출 조사 | 완료 | WebSearch 도구(엔진 미상) 기준. 사이트·앱 12개 키워드 모두 미노출 |
 | 분석 이벤트(track.js) | 완료(전송 대기) | GA4 계정 없음 → 측정 ID 비어 있으면 외부 전송 없음, 사용자 승인 대기 |
 | IndexNow 스크립트 개선 | 완료 | 추가·수정·삭제 감지, script만 바뀐 html 제외, 200·사이트맵 확인, 재시도, 작업 요약. 과거 배포 대조 40개 동일 |
 | 학습 페이지 → 칼럼 링크, /guides 허브, 시험 페이지 SoftwareApplication·Breadcrumb | 완료 | 로컬 커밋 e33be12 |
-| 빌드·검수·배포·운영 검증 | 대기 | |
-| 검색엔진 제출 | 일부 | 구글: 시험 페이지 5개 색인 요청 완료. Bing: 5개 URL 제출 완료. 칼럼 150편은 배포 후 IndexNow 자동 |
+| 빌드·검수·배포·운영 검증 | 완료 | 8ad0ecb main 배포(Actions 3단계 성공). 운영: 칼럼 150+PSAT 30 모두 200, canonical·Article·Breadcrumb 이상 0, 사이트맵 180편 포함, 내부 링크 5,961개 깨짐 0, 크롤러 5종 200 |
+| 검색엔진 제출 | 일부 | 구글: 시험 페이지 5개 색인 요청 완료. Bing: 5개 URL 제출 완료. IndexNow 162개 200 접수(8ad0ecb). 구글 사이트맵 재제출, /ncs/guide/ 색인 요청 |
 
 ## 메모
 - 기존 방문자 카운터(site.js → Railway logiccraft-counter, 일 방문자 수만)는 유지. 소스는 이 맥에 없음.
 - 감사 결과 description/canonical/h1 누락은 public/ 정적 부속 앱(escape-lab, firstmix 등)뿐. 손대지 않음.
+- 다른 세션 커밋 885d1da(풀이 노트 /<시험>/guide/lesson-1~6/)와 합쳤다. 칼럼 주소와 겹치지 않음. 무료 훈련 시작·완료는 그쪽 session.js 의 study_event 를 track.js 가 받아 기록(그쪽 파일 수정 없음).
+- 매트릭스 인적성: /apps/matrixiq 페이지 "모든 기능 무료"와 스토어 등록정보(모의고사 1회 뒤 유료)가 다름 → 사용자 결정 필요. 칼럼 CTA 문구는 "유형 훈련과 진단은 무료"로 맞춤.
+- 남은 일: 네이버 서치어드바이저(사용자), GA4 연결 여부(사용자 승인), 칼럼 150편 write-ko 별도 에이전트 고쳐쓰기 단계 미실행.
