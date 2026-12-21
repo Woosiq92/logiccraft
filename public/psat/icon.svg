@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="데일리 PSAT">
+  <!-- 데일리 PSAT — 밝은 계기판: 카운트다운 다이얼 + PSAT (B안) -->
+  <rect width="1024" height="1024" rx="230" fill="#f6f6f3"/>
+  <!-- 점선 눈금 링 -->
+  <circle cx="512" cy="512" r="372" fill="none" stroke="#c9c9d4"
+          stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <!-- 다이얼 트랙 -->
+  <circle cx="512" cy="512" r="300" fill="none" stroke="#e6e6ef" stroke-width="30"/>
+  <!-- 카운트다운 진행 호 (끊긴 부분 = 남은 시간/결단 지점) -->
+  <circle cx="512" cy="512" r="300" fill="none" stroke="#4338ca" stroke-width="30"
+          stroke-linecap="round" stroke-dasharray="1602 1885" transform="rotate(-90 512 512)"/>
+  <!-- PSAT -->
+  <text x="512" y="528" text-anchor="middle" dominant-baseline="central"
+        font-family="-apple-system, Helvetica, Arial, sans-serif" font-weight="800"
+        font-size="232" letter-spacing="-6" fill="#4338ca">PSAT</text>
+</svg>
