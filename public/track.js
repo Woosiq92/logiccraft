@@ -66,9 +66,10 @@
   if (pageType === 'guide') send('guide_view', { guide: parts.slice(1).join('/'), source: src });
   if (pageType === 'guide_list') send('guide_list_view', { source: src });
 
-  // 무료 훈련 시작·완료: 학습 화면(public/study/session.js)이 study_event 를 보낸다.
+  // 무료 훈련 시작·완료: 학습 화면(public/study/trial.js)이 study_event 를 보낸다.
   w.addEventListener('study_event', function (e) {
     var x = e.detail || {};
+    if (['preview','copy','share','resume'].indexOf(x.action)>=0) send('practice_'+x.action,{exam:x.subject,source:src});
     if (x.action === 'start' || x.action === 'complete') send(x.action === 'complete' ? 'practice_complete' : 'practice_start', { exam: x.subject, source: src });
   });
   // 옛 PSAT 퀴즈(quiz.js)용
@@ -82,7 +83,8 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var store = /apps\.apple\.com/.test(a.href) ? 'app_store' : /play\.google\.com/.test(a.href) ? 'google_play' : '';
-    if (store) send(store === 'app_store' ? 'app_store_click' : 'google_play_click', { link_url: a.href, source: src });
+    if (a.hasAttribute('data-review')) {send('review_click',{source:src});return;}
+    if (store) send(store === 'app_store' ? 'app_store_click' : 'google_play_click', { link_url: a.href, source: src, placement: a.closest('#study-page')?'result':a.closest('#install')?'install':'other' });
     else if (a.dataset.track === 'practice_link') send('practice_link_click', { source: src });
   }, true);
 })();

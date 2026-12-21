@@ -13,7 +13,7 @@ const btn=(label,action,cls='')=>'<button type="button" class="'+cls+'" data-act
 const stores='<div class="stores">'+(android?[1,0]:[0,1]).map(i=>'<a href="'+urls[i]+'" data-platform="'+i+'"><img loading="lazy" src="/study/'+app+i+'.png" alt="">'+['App Store','Google Play'][i]+'</a>').join('')+'</div>'
 document.querySelector('#stores').innerHTML=stores
 const dialog=document.createElement('dialog')
-dialog.style.setProperty('--exam-tone',getComputedStyle(root).getPropertyValue('--tone'));dialog.id='study-page';dialog.className='lc';dialog.setAttribute('aria-label',name+' 무료 체험');document.body.append(dialog)
+dialog.style.setProperty('--exam-tone',root.closest('.academy').style.getPropertyValue('--tone'));dialog.id='study-page';dialog.className='lc';dialog.setAttribute('aria-label',name+' 무료 체험');document.body.append(dialog)
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const previous=read('logiccraft.v3.'+s)
 let data,state=read(key),clock,since,pos,answering=false,paused=false
@@ -33,7 +33,7 @@ function score(){
  const right=state.rows.filter((r,i)=>r.pick===data[i].a).length
  return answered? '제출한 '+answered+'문제 중 '+right+'문제 정답':'모두 보류'
 }
-const prefs=read('lc.display')||{}
+const prefs=read('lc.display')||{night:matchMedia('(prefers-color-scheme: dark)').matches}
 function display(){
  for(const setting of ['large','night']){
   dialog.classList.toggle(setting,!!prefs[setting])
@@ -57,6 +57,7 @@ function shuffle(row){
  return a
 }
 function startTrial(){
+ if(state&&!state.done)emit('resume')
  if(state?.feedback&&!state.done){pos=state.pos;feedback();return}
  if(!state||state.done){state={rows:[],order:data.map(shuffle),pos:0,done:false};emit('start')}
  pos=state.pos;ask()
@@ -171,8 +172,13 @@ function result(){
  const right=rows.filter((x,i)=>x.pick===data[i].a).length,first=rows.filter((x,i)=>x.first===data[i].a).length
  const total=rows.reduce((a,b)=>a+b.ms,0)
  const ratio=answered?Math.round(100*right/answered):0
+ const missed=rows.findIndex((r,i)=>r.pick!=null&&r.pick!==data[i].a)
+ const slowest=rows.findIndex(r=>r.ms===Math.max(...rows.map(x=>x.ms)))
+ const focus=held>=0?held:missed>=0?missed:slowest
+ const advice=held>=0?'보류한 문제를 먼저 다시 풀어보세요.':missed>=0?'놓친 조건을 해설에서 확인해 보세요.':'이번 풀이에서 시간이 가장 길었던 문제예요. 풀이 단계를 돌아보세요.'
+ const recommendation=(focus+1)+'번 '+data[focus].kind+' · '+advice
  const ring='<div class="gauge" style="--score:'+ratio+'%"><b>'+(answered?ratio+'%':'—')+'</b></div>'
- show(ring+'<small>대표 '+rows.length+'문항 · 총 '+seconds(total)+'</small><h2>'+(answered?'제출한 '+answered+'문제 중 '+right+'문제 정답':'모두 보류했습니다')+'</h2><p>첫 시도 정답 '+first+'개 · 현재 보류 '+(rows.length-answered)+'개</p>'+(held<0?'':btn('보류 문제 풀기','again:'+held,'on'))+breakdown(rows,total)+'<div class="solution continue"><strong>'+esc(goal)+'</strong><p>'+name+' · '+esc(method)+'</p>'+stores+'</div><h3>문항별 해설과 다시 풀기</h3>'+rows.map((r,i)=>'<details><summary>'+(i+1)+'번 · '+(r.pick==null?'보류':r.pick===data[i].a?'정답':'오답')+' · '+seconds(r.ms)+'</summary>'+material(data[i],i)+'<p>'+esc(data[i].stem)+'</p>'+state.order[i].map((v,j)=>'<div>'+(j+1)+'. '+option(data[i].opts[v])+'</div>').join('')+explain(i)+btn('다시 풀기','again:'+i)+'</details>').join('')+'<p>같은 문항은 한 번만 집계합니다. 재풀이 시간은 합산됩니다.</p>','result')
+ show(ring+'<small>대표 '+rows.length+'문항 · 총 '+seconds(total)+'</small><h2>'+(answered?'제출한 '+answered+'문제 중 '+right+'문제 정답':'모두 보류했습니다')+'</h2><p>첫 시도 정답 '+first+'개 · 현재 보류 '+(rows.length-answered)+'개</p>'+(held<0?'':btn('보류 문제 풀기','again:'+held,'on'))+breakdown(rows,total)+'<div class="solution continue"><strong>'+esc(goal)+'</strong><p>'+esc(recommendation)+'</p><p>'+name+' · '+esc(method)+'</p>'+stores+'</div><h3>문항별 해설과 다시 풀기</h3>'+rows.map((r,i)=>'<details><summary>'+(i+1)+'번 · '+(r.pick==null?'보류':r.pick===data[i].a?'정답':'오답')+' · '+seconds(r.ms)+'</summary>'+material(data[i],i)+'<p>'+esc(data[i].stem)+'</p>'+state.order[i].map((v,j)=>'<div>'+(j+1)+'. '+option(data[i].opts[v])+'</div>').join('')+explain(i)+btn('다시 풀기','again:'+i)+'</details>').join('')+'<p>같은 문항은 한 번만 집계합니다. 재풀이 시간은 합산됩니다.</p>','result')
 }
 document.addEventListener('click',e=>{
  const link=e.target.closest('[data-platform]');if(link)emit(link.dataset.platform==='1'?'android_click':'ios_click')

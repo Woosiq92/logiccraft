@@ -75,6 +75,7 @@ const orgJsonLd = {
     <link rel="icon" type="image/png" href="/favicon.png" />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} is:inline />
+  {Astro.props.study && <link rel="stylesheet" href="/study/style.css"/>}
   {reader && <link rel="stylesheet" href="/study/reader.css"/>}
   </head>
   <body>
@@ -85,7 +86,7 @@ const orgJsonLd = {
     <Footer />
     {reader && <script src="/study/reader.js" defer is:inline></script>}
     <script src="/site.js" is:inline></script>
-    <script src="/constellation.js" is:inline></script>
+    {!Astro.props.study && <script src="/constellation.js" is:inline></script>}
     <script src="/track.js" defer is:inline></script>
   </body>
 </html>
