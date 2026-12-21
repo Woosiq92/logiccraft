@@ -36,3 +36,4 @@
 - 웹사이트 개인정보 처리방침 /privacy/ 새로 만들고 푸터에 "개인정보" 링크 추가.
 - 12-21 개선 2차: 스토어 링크 출처 표시(track.js, Apple ct=web-<시험>-<페이지>-<유입>, Play referrer utm), GA4–서치콘솔 연결, 시험 간 링크 38개, GSAT 칼럼 31~40 추가(커밋 72468ad, IndexNow 50개 200). GA4 핵심 이벤트(app_store_click·google_play_click)는 이벤트가 GA 목록에 뜨는 데 최대 24시간이라 다음에 별표로 지정해야 함. PSAT 이전은 보류: 옛 칼럼이 200자 안팎이고 /psat/ 는 다른 세션이 [exam].astro 로 관리 중 → 사용자 결정 대기.
 - 12-21 PSAT 칼럼 이전 완료(가안): 새 칼럼 30편 /psat/guide/<slug>/(편당 2천여 자, 예제 검산, 별도 에이전트 고쳐쓰기, 원본 대조 이상 0), 옛 /psat/guide-NN.html 은 리디렉트 문서(대응표 docs/psat-guide-redirects.md), 사이트맵에서 옛 주소 제거, /psat/ 칼럼 목록·"칼럼 모아보기" 링크를 새 주소로. 시험 메타는 exams.mjs 의 guideExams(exams 자체는 그대로라 [exam].astro 의 /psat/ 생성과 충돌 없음). IndexNow 203개 200(커밋 0804e53). 구글 색인 요청은 일일 할당량 초과 → 내일 /psat/guide/ 요청할 것.
+- 12-22 GA4 주요 이벤트 지정: app_store_click, google_play_click(속성 571177947). /psat/guide/ 는 하룻밤 사이 구글 색인 완료(요청 불필요).
