@@ -34,3 +34,4 @@
 - 남은 일: 네이버 서치어드바이저(사용자), GA4 연결 여부(사용자 승인), (12-21 오후 완료: 칼럼 150편 별도 에이전트 고쳐쓰기, 135편 수정, 숫자·정답·표·링크 기계 대조 이상 0, 커밋 99fe203)
 - 12-21 GA4 연결: 기존 계정 Default Account for Firebase(352937414)에 새 속성 "LogicCraft 웹사이트"(571177947), 웹 스트림 logiccraft.co.kr, 측정 ID G-HBGF505VLT. public/track.js 에서 광고 개인 맞춤·Google 신호 끔(npa=1 확인). 운영 사이트에서 page_view·guide_view 전송 204 확인, 실시간 1명 확인. 보관: 이벤트 2개월·사용자 14개월(기본값 유지).
 - 웹사이트 개인정보 처리방침 /privacy/ 새로 만들고 푸터에 "개인정보" 링크 추가.
+- 12-21 개선 2차: 스토어 링크 출처 표시(track.js, Apple ct=web-<시험>-<페이지>-<유입>, Play referrer utm), GA4–서치콘솔 연결, 시험 간 링크 38개, GSAT 칼럼 31~40 추가(커밋 72468ad, IndexNow 50개 200). GA4 핵심 이벤트(app_store_click·google_play_click)는 이벤트가 GA 목록에 뜨는 데 최대 24시간이라 다음에 별표로 지정해야 함. PSAT 이전은 보류: 옛 칼럼이 200자 안팎이고 /psat/ 는 다른 세션이 [exam].astro 로 관리 중 → 사용자 결정 대기.
