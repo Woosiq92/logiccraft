@@ -1,20 +1,61 @@
 {
   "slug": "build",
-  "definition": "Synergeion Build는 6~9세 아이가 부모와 함께 \"정말 그래?\"라고 묻고 예측한 뒤 직접 확인해 보도록 돕는 iOS·Android 앱입니다.",
+  "definition": "Synergeion Build(시너지언 빌드)는 6~9세 아이가 부모와 함께 \"정말 그래?\"라고 묻고 예측한 뒤 직접 확인해 보도록 돕는 로직크래프트의 iOS·Android 앱입니다.",
   "facts": [
-    { "label": "대상", "value": "6~9세 아이와 부모(초등 저학년, App Store 연령 등급 4+)", "source": "https://itunes.apple.com/lookup?id=6777975502&country=kr (description, contentAdvisoryRating)" },
-    { "label": "플랫폼", "value": "iOS(15.0 이상), Android. 한국어·영어 지원", "source": "https://itunes.apple.com/lookup?id=6777975502&country=kr (minimumOsVersion, description); https://play.google.com/store/apps/details?id=kr.logiccraft.build" },
-    { "label": "가격", "value": "무료 설치 후 맛보기(정말 그래? 3회, 연습 첫 1유닛, 탐정 놀이 1주차 1일차, 상상 놀이 1개). 성장 기록·몸·마음 놀이·수료증은 무료. 전체 이용은 한 번 결제 ₩12,900(구독 없음). 광고 없음", "source": "~/synergeion/syn-build/app.js (Entitle 주석: 맛보기 범위); ~/synergeion/syn-build/iap.js (kr.logiccraft.build.full ₩12,900); ~/synergeion/syn-build/PROJECT_STATUS.md 1.1.0 항목" },
-    { "label": "분량", "value": "\"정말 그래?\" 주장 135개, 연습 유닛 27개, 주간 탐정 놀이 39주", "source": "~/synergeion/syn-build/claims.js (BUILD_CLAIMS.items 135, 1.2.3 출시 커밋 70c4144 기준); ~/synergeion/syn-build/data.js (t1.units 27, t2.weeks 39)" },
-    { "label": "기록 저장", "value": "사진·그림·음성 기록은 기기에만 저장하고 외부로 보내지 않음(음성은 글자로 바꾼 결과만 저장). AI 기능 없음", "source": "src/pages/apps/build/index.astro; https://itunes.apple.com/lookup?id=6777975502&country=kr (description)" },
-    { "label": "부모 확인", "value": "설정과 구매는 곱셈 문제를 풀어야 열림", "source": "https://itunes.apple.com/lookup?id=6777975502&country=kr (description)" },
-    { "label": "최근 업데이트", "value": "버전 1.2.3, 2026-12-11", "source": "https://itunes.apple.com/lookup?id=6777975502&country=kr (version, currentVersionReleaseDate)" },
-    { "label": "만든 곳", "value": "로직크래프트(LogicCraft), Synergeion 시리즈", "source": "src/pages/apps/build/index.astro; https://itunes.apple.com/lookup?id=6777975502&country=kr (sellerName)" }
+    {
+      "label": "대상",
+      "value": "6~9세 아이와 부모(초등 저학년, App Store 연령 등급 4+)",
+      "source": "https://itunes.apple.com/lookup?id=6777975502&country=kr (description, contentAdvisoryRating)"
+    },
+    {
+      "label": "플랫폼",
+      "value": "iOS(15.0 이상), Android. 한국어·영어 지원",
+      "source": "https://itunes.apple.com/lookup?id=6777975502&country=kr (minimumOsVersion, description); https://play.google.com/store/apps/details?id=kr.logiccraft.build"
+    },
+    {
+      "label": "가격",
+      "value": "무료 설치 후 맛보기(정말 그래? 3회, 연습 첫 1유닛, 탐정 놀이 1주차 1일차, 상상 놀이 1개). 성장 기록·몸·마음 놀이·수료증은 무료. 전체 이용은 한 번 결제 ₩12,900(구독 없음). 광고 없음",
+      "source": "~/synergeion/syn-build/app.js (Entitle 주석: 맛보기 범위); ~/synergeion/syn-build/iap.js (kr.logiccraft.build.full ₩12,900); ~/synergeion/syn-build/PROJECT_STATUS.md 1.1.0 항목"
+    },
+    {
+      "label": "분량",
+      "value": "\"정말 그래?\" 주장 135개, 연습 유닛 27개, 주간 탐정 놀이 39주",
+      "source": "~/synergeion/syn-build/claims.js (BUILD_CLAIMS.items 135, 1.2.3 출시 커밋 70c4144 기준); ~/synergeion/syn-build/data.js (t1.units 27, t2.weeks 39)"
+    },
+    {
+      "label": "기록 저장",
+      "value": "사진·그림·음성 기록은 기기에만 저장하고 외부로 보내지 않음(음성은 글자로 바꾼 결과만 저장). AI 기능 없음",
+      "source": "src/pages/apps/build/index.astro; https://itunes.apple.com/lookup?id=6777975502&country=kr (description)"
+    },
+    {
+      "label": "부모 확인",
+      "value": "설정과 구매는 곱셈 문제를 풀어야 열림",
+      "source": "https://itunes.apple.com/lookup?id=6777975502&country=kr (description)"
+    },
+    {
+      "label": "최근 업데이트",
+      "value": "버전 1.2.3, 2026-12-11",
+      "source": "https://itunes.apple.com/lookup?id=6777975502&country=kr (version, currentVersionReleaseDate)"
+    },
+    {
+      "label": "만든 곳",
+      "value": "로직크래프트(LogicCraft), Synergeion 시리즈",
+      "source": "src/pages/apps/build/index.astro; https://itunes.apple.com/lookup?id=6777975502&country=kr (sellerName)"
+    }
   ],
   "scenes": [
-    { "title": "평일 저녁 5분", "body": "앱이 그날의 당연한 믿음 하나를 보여 주면 아이는 먼저 \"정말 그럴 것 같아\"와 \"아닐 것 같아\" 중 하나를 고르고 이유를 손글씨나 말로 남겨요. 집에서 확인할 수 있는 주장이면 부모와 함께 해 보고, 예측이 맞았는지는 성장 기록에 적중률로 쌓여요." },
-    { "title": "주말에 큰 질문 하나를 붙잡을 때", "body": "탐정 놀이는 질문 하나를 관찰, 가설, 실험, 기록, 발표 5단계로 나눠 진행합니다. 아이가 찍은 사진, 그린 그림, 녹음한 말이 단계마다 붙어서 주말이 끝나면 탐구 기록 한 편이 남아요." },
-    { "title": "지난 몇 주를 돌아볼 때", "body": "자라는 기록 화면에서 놀이, 마음 한마디, 정말 그래 이유를 갈래별로 다시 볼 수 있어요. 매일 조금씩 이어 가면 비버 나루가 배 한 척을 완성합니다." }
+    {
+      "title": "평일 저녁 5분",
+      "body": "앱이 그날의 당연한 믿음 하나를 보여 주면 아이는 먼저 \"정말 그럴 것 같아\"와 \"아닐 것 같아\" 중 하나를 고르고 이유를 손글씨나 말로 남겨요. 집에서 확인할 수 있는 주장이면 부모와 함께 해 보고, 예측이 맞았는지는 성장 기록에 적중률로 쌓여요."
+    },
+    {
+      "title": "주말에 큰 질문 하나를 붙잡을 때",
+      "body": "탐정 놀이는 질문 하나를 관찰, 가설, 실험, 기록, 발표 5단계로 나눠 진행합니다. 아이가 찍은 사진, 그린 그림, 녹음한 말이 단계마다 붙어서 주말이 끝나면 탐구 기록 한 편이 남아요."
+    },
+    {
+      "title": "지난 몇 주를 돌아볼 때",
+      "body": "자라는 기록 화면에서 놀이, 마음 한마디, 정말 그래 이유를 갈래별로 다시 볼 수 있어요. 매일 조금씩 이어 가면 비버 나루가 배 한 척을 완성합니다."
+    }
   ],
   "differs": [
     "어른이 답을 먼저 알려 주지 않고, 아이가 예측한 다음 직접 확인해서 결론을 냅니다.",
@@ -23,17 +64,44 @@
     "전체 이용은 한 번 결제로 열리며 매달 나가는 구독료가 없습니다."
   ],
   "faqs": [
-    { "q": "Synergeion Build 초등 앱 어때?", "a": "6~9세 아이가 하루 5분, 당연한 믿음 하나를 의심하고 예측한 뒤 확인해 보는 사고력 놀이 앱입니다. \"정말 그래?\" 주장 135개와 39주 분량의 탐정 놀이가 들어 있어요. 무료 맛보기를 해 본 뒤 ₩12,900을 한 번 결제하면 전체가 열려요. 광고와 AI는 없습니다." },
-    { "q": "초등 저학년이 생각하는 습관을 기르려면 어떻게 하나요?", "a": "답을 듣기 전에 먼저 짐작하고, 그렇게 생각한 이유를 말하고, 직접 확인하는 순서를 매일 짧게 되풀이하는 방법이 있습니다. 과학 교육에서 예측-관찰-설명(POE)이라고 부르는 순서예요. Build에서는 이 순서를 하루 한 번 놀이로 부모와 함께 해요." },
-    { "q": "초등 저학년 사고력 앱은 무엇을 보고 고르나요?", "a": "아이가 직접 손과 말로 해 보는 활동이 있는지, 부모가 옆에서 함께 할 거리가 있는지, 결제와 설정이 아이 손에 바로 열리지 않는지를 보세요. Build는 집에서 확인하는 활동이 중심이고, 설정과 구매는 곱셈 문제를 푼 어른만 열 수 있어요. 맛보기로 정말 그래? 3회와 탐정 놀이 1일차를 먼저 해 볼 수 있습니다." },
-    { "q": "무료로 어디까지 쓸 수 있나요?", "a": "정말 그래? 3회, 연습 첫 1유닛, 탐정 놀이 1주차 1일차, 상상 놀이 1개를 무료로 해 볼 수 있어요. 성장 기록, 몸·마음 놀이, 수료증은 결제와 상관없이 무료입니다. 나머지는 ₩12,900 한 번 결제로 열리고, 매달 나가는 구독료는 없어요." },
-    { "q": "아이가 혼자 써도 되나요?", "a": "부모와 함께 쓰도록 만든 앱입니다. 예측과 이유 적기는 아이가 하고, 직접 확인하는 활동은 집에서 부모가 함께 해야 하는 경우가 많아요. 설정과 결제는 곱셈 문제로 막혀 있어 아이 혼자 바꾸거나 결제할 수 없습니다." },
-    { "q": "아이 사진과 음성이 서버로 가나요?", "a": "가지 않습니다. 사진·그림·음성은 기기에만 저장되고, 음성은 글자로 바뀐 결과만 남아요. 앱을 지우면 기록도 함께 지워집니다." },
-    { "q": "더 어린 동생에게 맞는 앱도 있나요?", "a": "같은 시리즈의 Wonder가 만 3~6세용입니다. 부모가 질문 하나를 꺼내 아이의 대답을 담는 방식이에요." }
+    {
+      "q": "Synergeion Build 초등 앱 어때?",
+      "a": "6~9세 아이가 하루 5분, 당연한 믿음 하나를 의심하고 예측한 뒤 확인해 보는 사고력 놀이 앱입니다. \"정말 그래?\" 주장 135개와 39주 분량의 탐정 놀이가 들어 있어요. 무료 맛보기를 해 본 뒤 ₩12,900을 한 번 결제하면 전체가 열려요. 광고와 AI는 없습니다."
+    },
+    {
+      "q": "초등 저학년이 생각하는 습관을 기르려면 어떻게 하나요?",
+      "a": "답을 듣기 전에 먼저 짐작하고, 그렇게 생각한 이유를 말하고, 직접 확인하는 순서를 매일 짧게 되풀이하는 방법이 있습니다. 과학 교육에서 예측-관찰-설명(POE)이라고 부르는 순서예요. Build에서는 이 순서를 하루 한 번 놀이로 부모와 함께 해요."
+    },
+    {
+      "q": "초등 저학년 사고력 앱은 무엇을 보고 고르나요?",
+      "a": "아이가 직접 손과 말로 해 보는 활동이 있는지, 부모가 옆에서 함께 할 거리가 있는지, 결제와 설정이 아이 손에 바로 열리지 않는지를 보세요. Build는 집에서 확인하는 활동이 중심이고, 설정과 구매는 곱셈 문제를 푼 어른만 열 수 있어요. 맛보기로 정말 그래? 3회와 탐정 놀이 1일차를 먼저 해 볼 수 있습니다."
+    },
+    {
+      "q": "무료로 어디까지 쓸 수 있나요?",
+      "a": "정말 그래? 3회, 연습 첫 1유닛, 탐정 놀이 1주차 1일차, 상상 놀이 1개를 무료로 해 볼 수 있어요. 성장 기록, 몸·마음 놀이, 수료증은 결제와 상관없이 무료입니다. 나머지는 ₩12,900 한 번 결제로 열리고, 매달 나가는 구독료는 없어요."
+    },
+    {
+      "q": "아이가 혼자 써도 되나요?",
+      "a": "부모와 함께 쓰도록 만든 앱입니다. 예측과 이유 적기는 아이가 하고, 직접 확인하는 활동은 집에서 부모가 함께 해야 하는 경우가 많아요. 설정과 결제는 곱셈 문제로 막혀 있어 아이 혼자 바꾸거나 결제할 수 없습니다."
+    },
+    {
+      "q": "아이 사진과 음성이 서버로 가나요?",
+      "a": "가지 않습니다. 사진·그림·음성은 기기에만 저장되고, 음성은 글자로 바뀐 결과만 남아요. 앱을 지우면 기록도 함께 지워집니다."
+    },
+    {
+      "q": "더 어린 동생에게 맞는 앱도 있나요?",
+      "a": "같은 시리즈의 Wonder가 만 3~6세용입니다. 부모가 질문 하나를 꺼내 아이의 대답을 담는 방식이에요."
+    }
   ],
   "citations": [
-    { "title": "NCIC 국가교육과정정보센터(초등학교 교육과정 원문)", "url": "https://ncic.go.kr/" },
-    { "title": "Center on the Developing Child at Harvard University, Serve and Return Interaction Shapes Brain Circuitry", "url": "https://developingchild.harvard.edu/resources/serve-and-return-interaction-shapes-brain-circuitry/" }
+    {
+      "title": "NCIC 국가교육과정정보센터(초등학교 교육과정 원문)",
+      "url": "https://ncic.go.kr/"
+    },
+    {
+      "title": "Center on the Developing Child at Harvard University, Serve and Return Interaction Shapes Brain Circuitry",
+      "url": "https://developingchild.harvard.edu/resources/serve-and-return-interaction-shapes-brain-circuitry/"
+    }
   ],
   "notes": "맛보기 범위·가격은 app.js 주석과 iap.js 기준(코드 주석이 정본, 콘솔 실제 가격은 보지 못함). 주장 135개는 1.2.3 출시 커밋 70c4144와 현재 HEAD가 같다. 연습 27유닛은 한국어 기준이며 영어 모드에서는 문해 유닛 13개를 숨겨 14유닛. \"결과를 주장의 사실로 판정\"은 12-18 커밋(3e93730)으로 출시 1.2.3 이후 변경이라 라이브 앱에 아직 없을 수 있어 넣지 않았다. POE는 리포 RESEARCH_BASIS.md(White & Gunstone 1992) 근거, 공식 링크는 없어 인용 목록에 넣지 않았다. 별점은 평가 0건이라 넣지 않음."
 }
