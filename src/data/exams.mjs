@@ -33,7 +33,7 @@ export const exams = {
     name: 'GSAT 인적성', short: 'GSAT', app: '매트릭스 인적성', color: '#8c3481', icon: '/icons/matrixiq.png',
     shot: '/screens/matrixiq/question.png', ios: 'https://apps.apple.com/kr/app/id6785131602',
     play: 'https://play.google.com/store/apps/details?id=kr.logiccraft.matrixiq',
-    appLine: '도형추리·수열·공간지각 같은 추론·수리 유형을 매일 한 사이클로 풀고 약점 유형을 진단해요. 유형 훈련과 진단은 무료이고 광고가 없어요.',
+    appLine: '도형추리·수열·공간지각 같은 추론·수리 유형을 매일 한 사이클로 풀고 약점 유형을 진단해요. 유형 훈련과 진단은 무료예요. 모의고사는 1회 무료이고 이후에는 결제가 필요해요.',
     categories: ['공부법', '수리', '추리', '도형·공간', '실전 전략'],
   },
 };
