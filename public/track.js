@@ -21,8 +21,9 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     d.head.appendChild(s);
+    gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
     gtag('js', new Date());
-    gtag('config', GA_ID, { exam: exam || 'none', page_type: pageType, allow_google_signals: false, allow_ad_personalization_signals: false });
+    gtag('config', GA_ID, { exam: exam || 'none', page_type: pageType });
   }
   function send(name, params) {
     params = params || {};
