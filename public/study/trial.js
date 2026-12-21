@@ -1,9 +1,10 @@
 const root=document.querySelector('#desk'),s=root.dataset.subject,start=document.querySelector('#today')
-const [name,app,id,benefit]=({
- psat:['데일리 PSAT','psattriage',6781955472,'문제를 계속 풀지, 넘길지 판단하는 훈련을 이어가세요.'],
- ncs:['데일리 NCS','dailyncs',6801173685,'문항 수와 시간을 정하고 회차별 기록을 비교하세요.'],
- gsat:['매트릭스 인적성','matrixiq',6785131602,'도형과 수리 추론에서 약한 유형을 집중 연습하세요.']
-})[s]||['지도독해','readmap',6839471117,'앱에서 지문의 개념과 관계를 직접 지도로 만들어 보세요.']
+const {goal,method,tip}=root.dataset
+const [name,app,id]=({
+ psat:['데일리 PSAT','psattriage',6781955472],
+ ncs:['데일리 NCS','dailyncs',6801173685],
+ gsat:['매트릭스 인적성','matrixiq',6785131602]
+})[s]||['지도독해','readmap',6839471117]
 const urls=['https://apps.apple.com/kr/app/id'+id,'https://play.google.com/store/apps/details?id=kr.logiccraft.'+app]
 const android=/android/i.test(navigator.userAgent)
 const key='lc.trial.1.'+s
@@ -12,7 +13,7 @@ const btn=(label,action,cls='')=>'<button type="button" class="'+cls+'" data-act
 const stores='<div class="stores">'+(android?[1,0]:[0,1]).map(i=>'<a href="'+urls[i]+'" data-platform="'+i+'"><img loading="lazy" src="/study/'+app+i+'.png" alt="">'+['App Store','Google Play'][i]+'</a>').join('')+'</div>'
 document.querySelector('#stores').innerHTML=stores
 const dialog=document.createElement('dialog')
-dialog.style.setProperty('--tone',getComputedStyle(root).getPropertyValue('--tone'));dialog.id='study-page';dialog.className='lc';dialog.setAttribute('aria-label',name+' 무료 체험');document.body.append(dialog)
+dialog.style.setProperty('--exam-tone',getComputedStyle(root).getPropertyValue('--tone'));dialog.id='study-page';dialog.className='lc';dialog.setAttribute('aria-label',name+' 무료 체험');document.body.append(dialog)
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const previous=read('logiccraft.v3.'+s)
 let data,state=read(key),clock,since,pos,answering=false,paused=false
@@ -20,15 +21,33 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 function emit(action){window.dispatchEvent(new CustomEvent('study_event',{detail:{subject:s,action}}))}
 function home(){
  root.innerHTML=(state?.done?'<b>체험 완료 · '+score()+'</b> '+btn('결과 보기','result'):'')+(previous?.runs?.length?'<details><summary>이전 학습 기록 보기</summary>'+previous.runs.slice().reverse().map(r=>'<details><summary>'+new Date(r.day*86400000).toISOString().slice(0,10)+' · '+r.rows.length+'문항</summary>'+r.rows.map(x=>'<p>'+esc(x.task.q)+'<br>내 답　'+esc(x.choice??'보류')+'<br>정답　'+esc(x.task.options[0])+'<br>'+esc(x.task.why)+'</p>').join('')+'</details>').join('')+'</details>':'')
+ if(state&&!state.done){
+  const done=state.rows.filter(r=>r?.pick!=null).length
+  root.insertAdjacentHTML('afterbegin','<div class="resume"><b>이어서 풀기 · '+(state.pos+1)+'번 '+(state.feedback?'해설':'문제')+'</b>'+btn('계속하기','resume','on')+'<span>'+data.length+'문제 중 '+done+'문제 제출</span><progress aria-label="제출한 문제 수" max="'+data.length+'" value="'+done+'"></progress></div>')
+ }
  root.hidden=!root.innerHTML
  start.textContent=state?.done?'다시 체험하기':state?'체험 이어하기':data.length+'문제 체험하기'
 }
-const score=()=>state.rows.filter((r,i)=>r?.pick===data[i].a).length+' / '+data.length+' 정답'
+function score(){
+ const answered=state.rows.filter(r=>r.pick!=null).length
+ const right=state.rows.filter((r,i)=>r.pick===data[i].a).length
+ return answered? '제출한 '+answered+'문제 중 '+right+'문제 정답':'모두 보류'
+}
+const prefs=read('lc.display')||{}
+function display(){
+ for(const setting of ['large','night']){
+  dialog.classList.toggle(setting,!!prefs[setting])
+  dialog.querySelector('[data-act="'+setting+'"]').setAttribute('aria-pressed',String(!!prefs[setting]))
+ }
+}
 function show(html,mode='feedback'){
  dialog.dataset.mode=mode
  clearInterval(clock)
- dialog.innerHTML='<div class="frame"><div class="line bar"><b>'+name+'</b>'+btn(mode==='work'?'저장하고 닫기':'닫기','close')+'</div>'+html+'</div>'
- if(!dialog.open){dialog.showModal();document.documentElement.classList.add('training')}
+ dialog.innerHTML='<div class="frame"><div class="line bar"><b>'+name+'</b>'+btn(mode==='work'?'저장하고 닫기':'닫기','close')+'</div><div class="display">'+btn('큰 글씨','large')+btn('야간 모드','night')+'</div>'+html+'</div>'
+ display()
+ if(!dialog.open){
+  if(!history.state?.lcTrial)history.pushState({...history.state,lcTrial:true},'',location.href)
+  dialog.showModal();document.documentElement.classList.add('training')}
  dialog.scrollTop=0
  const h=dialog.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
 }
@@ -47,7 +66,15 @@ function stop(){
  if(answering){const r=state.rows[pos];r.ms+=Date.now()-since;answering=false;save()}
  clearInterval(clock)
 }
-function close(){paused=false;stop();dialog.close();document.documentElement.classList.remove('training');home()}
+function close(){
+ if(history.state?.lcTrial)history.back()
+ else dismiss()
+}
+window.addEventListener('popstate',()=>{
+ if(dialog.open&&!history.state?.lcTrial)dismiss()
+ else if(!dialog.open&&history.state?.lcTrial&&data)state?.done?result():startTrial()
+})
+function dismiss(){paused=false;stop();dialog.close();document.documentElement.classList.remove('training');home()}
 dialog.oncancel=e=>{e.preventDefault();close()}
 function pause(){
  if(!answering)return
@@ -55,7 +82,8 @@ function pause(){
 }
 function resume(){
  if(!paused||document.hidden||!dialog.open)return
- paused=false;ask()
+ paused=false;since=Date.now();answering=true
+ startClock(state.rows[pos])
 }
 window.addEventListener('pagehide',pause)
 window.addEventListener('pageshow',resume)
@@ -88,6 +116,9 @@ function ask(){
  }
  if(r.draft!=null)selectOption(r.draft)
  since=Date.now();answering=true
+ startClock(r)
+}
+function startClock(r){
  clock=setInterval(()=>{dialog.querySelector('#elapsed').textContent=seconds(r.ms+Date.now()-since)},250)
 }
 function selectOption(v){
@@ -124,21 +155,34 @@ function next(){
  if(i<0){result();return}
  pos=i;ask()
 }
+function breakdown(rows,total){
+ const max=Math.max(...rows.map(r=>r.ms))
+ const longest=rows.findIndex(r=>r.ms===max)
+ const bars=rows.map((r,i)=>'<li><span>'+ (i+1)+' · '+esc(data[i].kind)+(r.pick==null?' (보류)':'')+'</span><b>'+seconds(r.ms)+'</b><progress aria-label="'+(i+1)+'번 시간 비중" max="'+Math.max(1,total)+'" value="'+r.ms+'"></progress></li>').join('')
+ const note=max&&rows.filter(r=>seconds(r.ms)===seconds(max)).length===1
+  ? (longest+1)+'번에 전체 시간의 '+Math.round(max*100/total)+'%를 썼어요. ':''
+ return '<section class="breakdown"><h3>문항별 시간 배분</h3><ol>'+bars+'</ol><p>'+note+esc(tip)+'</p><small>보류와 재풀이에 쓴 시간도 포함해요.</small></section>'
+}
 function result(){
  stop()
- if(!state.done)emit('complete')
+ if(!state.done&&!state.review)emit('complete')
  state.done=true;state.feedback=false;save();home()
  const rows=state.rows,held=rows.findIndex(x=>x.pick===null),answered=rows.filter(x=>x.pick!==null).length
  const right=rows.filter((x,i)=>x.pick===data[i].a).length,first=rows.filter((x,i)=>x.first===data[i].a).length
  const total=rows.reduce((a,b)=>a+b.ms,0)
  const ratio=answered?Math.round(100*right/answered):0
  const ring='<div class="gauge" style="--score:'+ratio+'%"><b>'+(answered?ratio+'%':'—')+'</b></div>'
- show(ring+'<small>대표 '+rows.length+'문항 · 총 '+seconds(total)+'</small><h2>'+(answered?'제출한 '+answered+'문제 중 '+right+'문제 정답':'모두 보류했습니다')+'</h2><p>첫 시도 정답 '+first+'개 · 현재 보류 '+(rows.length-answered)+'개</p>'+(held<0?'':btn('보류 문제 풀기','again:'+held,'on'))+'<div class="solution continue"><strong>'+name+' 앱에서 계속하기</strong><p>'+benefit+'</p>'+stores+'</div><h3>시간 배분과 해설</h3>'+rows.map((r,i)=>'<details><summary>'+(i+1)+'번 · '+(r.pick==null?'보류':r.pick===data[i].a?'정답':'오답')+' · '+seconds(r.ms)+'</summary><progress max="'+Math.max(total,1)+'" value="'+r.ms+'"></progress>'+material(data[i],i)+'<p>'+esc(data[i].stem)+'</p>'+state.order[i].map((v,j)=>'<div>'+(j+1)+'. '+option(data[i].opts[v])+'</div>').join('')+explain(i)+btn('다시 풀기','again:'+i)+'</details>').join('')+'<p>같은 문항은 한 번만 집계합니다. 재풀이 시간은 합산됩니다.</p>','result')
+ show(ring+'<small>대표 '+rows.length+'문항 · 총 '+seconds(total)+'</small><h2>'+(answered?'제출한 '+answered+'문제 중 '+right+'문제 정답':'모두 보류했습니다')+'</h2><p>첫 시도 정답 '+first+'개 · 현재 보류 '+(rows.length-answered)+'개</p>'+(held<0?'':btn('보류 문제 풀기','again:'+held,'on'))+breakdown(rows,total)+'<div class="solution continue"><strong>'+esc(goal)+'</strong><p>'+name+' · '+esc(method)+'</p>'+stores+'</div><h3>문항별 해설과 다시 풀기</h3>'+rows.map((r,i)=>'<details><summary>'+(i+1)+'번 · '+(r.pick==null?'보류':r.pick===data[i].a?'정답':'오답')+' · '+seconds(r.ms)+'</summary>'+material(data[i],i)+'<p>'+esc(data[i].stem)+'</p>'+state.order[i].map((v,j)=>'<div>'+(j+1)+'. '+option(data[i].opts[v])+'</div>').join('')+explain(i)+btn('다시 풀기','again:'+i)+'</details>').join('')+'<p>같은 문항은 한 번만 집계합니다. 재풀이 시간은 합산됩니다.</p>','result')
 }
 document.addEventListener('click',e=>{
  const link=e.target.closest('[data-platform]');if(link)emit(link.dataset.platform==='1'?'android_click':'ios_click')
  const b=e.target.closest('[data-act]');if(!b)return
  const [cmd,arg]=b.dataset.act.split(':'),v=Number(arg)
+ if(cmd==='resume')startTrial()
+ if(cmd==='large'||cmd==='night'){
+  prefs[cmd]=!prefs[cmd];display()
+  try{localStorage.setItem('lc.display',JSON.stringify(prefs))}catch{}
+ }
  if(cmd==='close')close()
  if(cmd==='pick'&&answering)selectOption(v)
  if(cmd==='submit'&&answering&&state.rows[pos].draft!=null)choose(state.rows[pos].draft)
@@ -152,6 +196,7 @@ document.addEventListener('click',e=>{
  }
  if(cmd==='skip')choose(null)
  if(cmd==='next')next()
+ if(cmd==='again'){state.done=false;state.review=true}
  if(cmd==='prev'||cmd==='again'){stop();pos=cmd==='prev'?pos-1:v;ask()}
  if(cmd==='result')result()
  if(cmd==='mark'&&answering){const on=!b.classList.contains('selected');state.rows[pos].proof=on?v:null;dialog.querySelectorAll('.para').forEach(x=>{x.classList.toggle('selected',on&&x===b);x.setAttribute('aria-pressed',String(on&&x===b))});save()}
@@ -159,8 +204,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(answering&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&/^[1-5]$/.test(e.key))dialog.querySelectorAll('.choice')[+e.key-1]?.getClientRects().length&&dialog.querySelectorAll('.choice')[+e.key-1].click()})
 fetch('/study/'+s+'-trial.json').then(r=>r.json()).then(q=>{
  data=q;home();start.disabled=false;start.onclick=startTrial
- if(location.hash==='#trial'||new URLSearchParams(location.search).has('practice')){
-  if(state?.done)result();else startTrial()
+ if(history.state?.lcTrial||location.hash==='#trial'||new URLSearchParams(location.search).has('practice')){
   if(location.hash==='#trial')history.replaceState(history.state,'',location.pathname+location.search)
+  if(state?.done)result();else startTrial()
  }
 }).catch(()=>{start.textContent='체험을 불러오지 못했습니다. 새로고침';start.disabled=false;start.onclick=()=>location.reload()})

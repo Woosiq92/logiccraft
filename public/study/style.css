@@ -147,3 +147,44 @@ html.training{overflow:hidden}
 .lc .frame{padding-bottom:max(32px,env(safe-area-inset-bottom))}
 .lc .verdict.correct small{color:#087657}
 @media(max-width:600px){.lc .reference .mx-grid{max-width:238px}.lc .reference .figure:has(.mx-grid){padding:10px}.lc .reference .sp-fig svg{width:158px}.lc .response .choice svg{max-width:74px}}
+
+.lc .resume,.lc .breakdown li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px}
+.lc .resume :is(progress,span),.lc .breakdown progress{grid-column:1/-1;width:100%;margin:0}
+.lc .resume span{font-size:14px}
+.lc .breakdown{clear:both;margin:24px 0}
+.lc .breakdown ol{list-style:none;padding:0;margin:12px 0}
+.lc .breakdown li{margin:14px 0;font-variant-numeric:tabular-nums}
+.lc .breakdown p{margin:18px 0 6px}
+.lc .breakdown small{font-size:14px;font-weight:500}
+.lc .display{display:flex;gap:8px;margin:0 0 10px}
+.lc .display button{padding:6px 13px;font-size:14px;border-radius:24px}
+.lc .display [aria-pressed=true]{background:var(--tone);color:white}
+.lc :is(button,summary,.stores a){min-height:44px}
+.lc summary{padding-block:10px}
+#study-page.large :is(.passage,.solution,.response .choice,.frame p,.sheet td,details){font-size:20px;line-height:1.75}
+#study-page.large h2{font-size:24px}
+#study-page.large .sheet{overflow-x:auto}
+#study-page.large .reference{min-width:0}
+@media(max-width:900px){.lc .long .reference{max-height:max(170px,calc(100dvh - 292px))}}
+#study-page.night{color-scheme:dark;--ink:#eff3ff;--tone:#b8c3ff;--soft:#222f47;background:#0e1523;color:var(--ink)}
+.night :is(.frame,.send,.gauge b){background:#141e30}
+.night :is(button,.response .choice,.solution .stores a,.jump button.selected){color:#f1f5ff;background:#263550;border-color:#52617c}
+.night :is(.solution p,p,.hint,.sheet,.passage,.para,.jump button){color:#dde6fa}
+.night .jump{background:#0e1523}
+.night :is(button.on,.display [aria-pressed=true],.solution .stores a:first-child,.response .choice.selected>span:first-child){background:#b8c3ff;color:#111c33}
+.night button:disabled{background:#35415a;color:#b9c2d3}
+.night .response .choice.selected{background:#364772}
+.night .para.selected{background:#594319;color:#fff2c6}
+.night .verdict.correct h2{color:#77e6ba}
+.night .verdict.incorrect h2{color:#ffc08f}
+.night :is(.figure,svg,.stores img){background:white;color:#172238;border-radius:6px}
+.night .choice>span:first-child{color:#172238;background:#dce4ff}
+.night .choice .opt-num{color:inherit}
+.night progress::-webkit-progress-bar{background:#394866}
+@media(prefers-reduced-motion:no-preference){.lc .breakdown li{animation:appear .25s ease-out}}
+#study-page:not(.night){--tone:var(--exam-tone,#5044d9)}
+#study-page.night .jump button.selected{color:#14213b;background:#c7d2ff}
+#study-page.night .para.selected{background:#594319;color:#fff2c6}
+#study-page.night .response button.choice.selected{background:#364772}
+#study-page.night button:disabled{background:#35415a;color:#b9c2d3}
+#study-page.night .gauge{background:conic-gradient(var(--tone) var(--score),#394866 0)}

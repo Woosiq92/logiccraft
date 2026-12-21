@@ -128,3 +128,12 @@ body:has(.academy){background:white}
 .academy .facts{gap:9px;font-size:.79rem}
 .academy .actions a,.academy #today{font-size:15px;padding-inline:12px}
 }
+
+.academy .compare{margin:20px 0;border-block:1px solid #ffffff38;font-size:.96rem}
+.academy .compare div{display:grid;grid-template-columns:minmax(106px,auto) 1fr;gap:12px;padding:12px 0;text-align:left}
+.academy .compare div+div{border-top:1px solid #ffffff24}
+.academy .compare dt{font-weight:750}
+.academy .compare dd{margin:0;color:#edf1ff}
+.academy :is(.faq summary,.help,.heading a){display:flex;align-items:center;min-height:44px}
+.academy .help{width:fit-content}
+@media(max-width:760px){.academy .help{margin-inline:auto}.academy .compare div{grid-template-columns:1fr;gap:2px}}
