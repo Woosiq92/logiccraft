@@ -2,7 +2,7 @@
 // GA_ID 가 비어 있으면 외부로 아무것도 보내지 않고 window.dataLayer 에만 쌓는다.
 // GA4 측정 ID(G-XXXX)를 넣으면 같은 이벤트가 GA4 로 간다. ?lc_debug=1 이면 콘솔에 찍는다.
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-HBGF505VLT';
   var w = window, d = document, loc = location;
   var EXAMS = ['psat', 'ncs', 'leet', 'gong9', 'suneung', 'gsat'];
   var parts = loc.pathname.split('/').filter(Boolean);
@@ -22,7 +22,7 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     d.head.appendChild(s);
     gtag('js', new Date());
-    gtag('config', GA_ID, { exam: exam || 'none', page_type: pageType });
+    gtag('config', GA_ID, { exam: exam || 'none', page_type: pageType, allow_google_signals: false, allow_ad_personalization_signals: false });
   }
   function send(name, params) {
     params = params || {};
