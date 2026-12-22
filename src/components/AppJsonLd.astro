@@ -16,6 +16,7 @@ const dateModified = gitDate(`src/pages/apps/${p.slug}/index.astro`);
 const ld = {
   '@context': 'https://schema.org',
   '@type': type,
+  '@id': url + '#app',
   name: p.name,
   description: p.desc,
   url,

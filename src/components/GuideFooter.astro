@@ -1,0 +1,49 @@
+---
+// 가이드 글 끝: 앱 연결 한 문단 → 자주 묻는 질문(FAQPage) → 참고한 자료 → Article JSON-LD.
+// props: title, description, faqs=[{q,a}], sources=[{title,url}], app={slug,name,line}
+import Faq from './Faq.astro';
+import {gitDate} from '../lib/gitDate.mjs';
+const {title, description, faqs = [], sources = [], app} = Astro.props;
+const file = `src/pages${Astro.url.pathname.replace(/\/$/, '')}.astro`;
+const modified = gitDate(file);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'ko',
+  url: new URL(Astro.url.pathname, 'https://logiccraft.co.kr').href,
+  author: {'@id': 'https://logiccraft.co.kr/#organization'},
+  publisher: {'@id': 'https://logiccraft.co.kr/#organization'},
+  ...(modified ? {dateModified: modified} : {}),
+  ...(sources.length ? {citation: sources.map((s) => s.url)} : {}),
+  ...(app ? {about: {'@id': `https://logiccraft.co.kr/apps/${app.slug}/#app`}} : {}),
+};
+---
+{app && (
+  <div class="wrap guide-app">
+    <p>{app.line}</p>
+    <a href={`/apps/${app.slug}/`}>{app.name} 자세히 보기 →</a>
+  </div>
+)}
+<Faq items={faqs} />
+{sources.length > 0 && (
+  <section class="wrap guide-src">
+    <h2>참고한 자료</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ul>
+  </section>
+)}
+<p class="wrap guide-back"><a href="/guides/">← 가이드 목록</a></p>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} is:inline />
+
+<style>
+  .guide-app { max-width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 1.3rem 1.5rem; background: #f7f7f3; border-radius: 14px; }
+  .guide-app p { margin: 0 0 0.5rem; color: var(--ink); line-height: 1.7; }
+  .guide-app a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .guide-src { max-width: 720px; padding-bottom: 1rem; }
+  .guide-src h2 { font-size: 1.1rem; margin: 1.5rem 0 0.6rem; }
+  .guide-src ul { margin: 0; padding-left: 1.2rem; color: var(--sub); line-height: 1.8; }
+  .guide-src a { color: var(--sub); word-break: keep-all; }
+  .guide-back { max-width: 720px; margin-top: 1.5rem; padding-bottom: clamp(48px,7vw,90px); font-size: 0.95rem; }
+  .guide-back a { color: var(--accent); }
+</style>
