@@ -8,6 +8,13 @@ const flags = [
   { slug: 'etymo-swipe', name: '슥터디', lede: '넘기며 외우는 암기 카드.', meta: '17과목 · 카드 3만여 장', os: 'iOS · Android', shot: '/screens/etymo-swipe/card.jpg', tone: 'blue' },
   { slug: 'knowledgetree', name: '지식나무 키우기', lede: '읽을수록 자라는 세계수.', meta: '12개 분야 · 위키백과 문서', os: 'iOS', shot: '/screens/knowledgetree/card.jpg', tone: 'night' },
 ];
+/* 회사 유튜브 채널 "미래배움공간 시너지언". 가로 영상만 고른다(썸네일에 제목이 들어 있음). 핸들은 바뀔 수 있어 채널 ID 주소를 쓴다. */
+const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
+const videos = [
+  { id: 'D6eSMGWCWqg', title: '시인 윤동주가 앱으로 시집을 만든다면?' },
+  { id: 'v_uoT6G2ER0', title: '35살 무직백수할비 해커톤 광탈 노하우 공유 시리즈 1편, 서울시 야간경제 해커톤' },
+  { id: 'ZUnX-_NWa1w', title: '35살 무직백수할비 해커톤 광탈 노하우 공유 시리즈 2편, NASA 해커톤' },
+];
 ---
 
 <Layout>
@@ -51,6 +58,23 @@ const flags = [
       </div>
     </div>
   </section>
+
+  <section class="chan">
+    <div class="wrap">
+      <div class="ch-head reveal">
+        <img src="/synergeion/channel.jpg" alt="" width="64" height="64" loading="lazy" />
+        <h2>미래배움공간 시너지언</h2>
+        <a class="btn btn-primary" href={channel} target="_blank" rel="noopener">YouTube 채널 <span class="arr">→</span></a>
+      </div>
+      <div class="ch-grid">
+        {videos.map((v) => (
+          <a class="reveal" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">
+            <img src={`/synergeion/${v.id}.jpg`} alt={v.title} width="800" height="450" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <style>
@@ -87,8 +111,17 @@ const flags = [
   .pk-phone { position: absolute; right: clamp(16px, 3vw, 36px); bottom: -40px; width: clamp(150px, 15vw, 190px); transform: rotate(6deg); transition: transform .3s; }
   .pk:hover .pk-phone { transform: rotate(3deg) translateY(-8px); }
   .pk-phone img { display: block; width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border: 7px solid #14120d; border-radius: 30px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  .chan { padding: 0 0 clamp(56px, 7vw, 96px); }
+  .ch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-bottom: 20px; }
+  .ch-head img { width: 64px; height: 64px; border-radius: 50%; box-shadow: var(--shadow-md); }
+  .ch-head h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 0; }
+  .ch-head .btn { margin-left: auto; }
+  .ch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ch-grid a { display: block; border-radius: var(--radius-lg); overflow: hidden; transition: transform .25s; }
+  .ch-grid a:hover { transform: translateY(-4px); }
+  .ch-grid img { display: block; width: 100%; height: auto; }
   @keyframes bob { 50% { transform: translateY(-6px); } }
-  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } .pk, .pk-phone { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } .pk, .pk-phone, .ch-grid a { transition: none; } }
   @media (max-width: 900px) {
     .front { min-height: 0; }
     .front-grid { grid-template-columns: 1fr; }
@@ -97,7 +130,8 @@ const flags = [
     .bubble.b1 { top: 6%; left: 5%; }
     .bubble.b2 { top: 8%; right: 2%; }
     .bubble.b2::after { right: 34px; }
-    .pk-grid { grid-template-columns: 1fr; }
+    .pk-grid, .ch-grid { grid-template-columns: 1fr; }
+    .ch-head .btn { margin-left: 0; }
     .pk { min-height: 330px; }
     .pk-txt { max-width: 58%; }
     .pk-phone { width: 140px; }

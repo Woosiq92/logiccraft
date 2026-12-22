@@ -15,6 +15,7 @@ export function GET() {
     '',
     `- 홈페이지: ${site}/`,
     `- 앱 목록: ${site}/apps/`,
+    '- YouTube 채널(미래배움공간 시너지언): https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg',
     '',
     '## 교육',
     ...listed.filter((p) => p.section === 'edu').map(line),
