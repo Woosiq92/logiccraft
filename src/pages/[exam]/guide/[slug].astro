@@ -26,14 +26,17 @@ const next = siblings[i + 1]
 const related = entry.data.related.map((s) => siblings.find((e) => slugOf(e) === s)).filter(Boolean)
 const url = `https://logiccraft.co.kr/${exam}/guide/${slug}/`
 const date = entry.data.updated.toISOString().slice(0, 10)
+// 시험 → 연결된 앱 페이지(앱 JSON-LD 의 @id 와 맞춘다)
+const appSlug = { psat: 'psattriage', ncs: 'dailyncs', leet: 'readmap', gong9: 'readmap', suneung: 'readmap', gsat: 'matrixiq' }
 const schema = [
   {
     '@context': 'https://schema.org', '@type': 'Article', headline: entry.data.title, description: entry.data.description,
     inLanguage: 'ko', mainEntityOfPage: url, datePublished: date, dateModified: date, image: 'https://logiccraft.co.kr' + meta.shot,
     articleSection: entry.data.category, isAccessibleForFree: true,
-    author: { '@type': 'Organization', name: 'LogicCraft', url: 'https://logiccraft.co.kr/' },
-    publisher: { '@type': 'Organization', name: 'LogicCraft', logo: { '@type': 'ImageObject', url: 'https://logiccraft.co.kr/logo-mark-square.png' } },
-    about: meta.name, educationalUse: '시험 대비',
+    author: { '@id': 'https://logiccraft.co.kr/#organization' },
+    publisher: { '@id': 'https://logiccraft.co.kr/#organization' },
+    about: [meta.name, { '@id': `https://logiccraft.co.kr/apps/${appSlug[exam]}/#app` }], educationalUse: '시험 대비',
+    ...(entry.data.sources.length ? { citation: entry.data.sources.map((s) => s.url) } : {}),
   },
   {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
