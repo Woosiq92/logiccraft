@@ -8,13 +8,15 @@ const flags = [
   { slug: 'etymo-swipe', name: '슥터디', lede: '넘기며 외우는 암기 카드.', meta: '17과목 · 카드 3만여 장', os: 'iOS · Android', shot: '/screens/etymo-swipe/card.jpg', tone: 'blue' },
   { slug: 'knowledgetree', name: '지식나무 키우기', lede: '읽을수록 자라는 세계수.', meta: '12개 분야 · 위키백과 문서', os: 'iOS', shot: '/screens/knowledgetree/card.jpg', tone: 'night' },
 ];
-/* 회사 유튜브 채널 "미래배움공간 시너지언". 가로 영상만 고른다(썸네일에 제목이 들어 있음). 핸들은 바뀔 수 있어 채널 ID 주소를 쓴다. */
-const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
-const videos = [
-  { id: 'D6eSMGWCWqg', title: '시인 윤동주가 앱으로 시집을 만든다면?' },
-  { id: 'v_uoT6G2ER0', title: '35살 무직백수할비 해커톤 광탈 노하우 공유 시리즈 1편, 서울시 야간경제 해커톤' },
-  { id: 'ZUnX-_NWa1w', title: '35살 무직백수할비 해커톤 광탈 노하우 공유 시리즈 2편, NASA 해커톤' },
+const studies = [
+  { href: '/ncs/', exam: 'NCS', subject: '공기업' },
+  { href: '/leet/', exam: 'LEET', subject: '언어이해' },
+  { href: '/gong9/', exam: '9급', subject: '국어' },
+  { href: '/suneung/', exam: '수능', subject: '국어' },
+  { href: '/gsat/', exam: 'GSAT', subject: '인적성' },
 ];
+/* 회사 유튜브 채널 "미래배움공간 시너지언". 핸들은 바뀔 수 있어 채널 ID 주소를 쓴다. */
+const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
 ---
 
 <Layout>
@@ -38,7 +40,16 @@ const videos = [
       </div>
     </div>
   </section>
-  <section id="study" class="wrap" style="padding:36px 0;scroll-margin-top:80px"><h2>시험별 무료 연습</h2><div style="display:flex;flex-wrap:wrap;gap:16px;margin:16px 0"><a style="font-weight:700;color:#5146c2" href="/ncs/">공기업 NCS</a><a style="font-weight:700;color:#5146c2" href="/leet/">LEET 언어이해</a><a style="font-weight:700;color:#5146c2" href="/gong9/">9급 국어</a><a style="font-weight:700;color:#5146c2" href="/suneung/">수능 국어</a><a style="font-weight:700;color:#5146c2" href="/gsat/">GSAT 인적성</a></div></section>
+  <section id="study" class="study">
+    <div class="wrap">
+      <h2>시험별 무료 연습</h2>
+      <div class="st-grid">
+        {studies.map((e) => (
+          <a href={e.href}><span><b>{e.exam}</b> <small>{e.subject}</small></span><i aria-hidden="true">→</i></a>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="picks">
     <div class="wrap">
@@ -61,18 +72,11 @@ const videos = [
 
   <section class="chan">
     <div class="wrap">
-      <div class="ch-head reveal">
+      <a class="ch-card" href={channel} target="_blank" rel="noopener">
         <img src="/synergeion/channel.jpg" alt="" width="64" height="64" loading="lazy" />
-        <h2>미래배움공간 시너지언</h2>
-        <a class="btn btn-primary" href={channel} target="_blank" rel="noopener">YouTube 채널 <span class="arr">→</span></a>
-      </div>
-      <div class="ch-grid">
-        {videos.map((v) => (
-          <a class="reveal" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">
-            <img src={`/synergeion/${v.id}.jpg`} alt={v.title} width="800" height="450" loading="lazy" />
-          </a>
-        ))}
-      </div>
+        <span><b>미래배움공간 시너지언</b><small>YouTube</small></span>
+        <i aria-hidden="true">→</i>
+      </a>
     </div>
   </section>
 </Layout>
@@ -95,6 +99,14 @@ const videos = [
   .bubble.b2::after { right: 46px; }
   .yt { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; min-height: 44px; background: rgba(42,38,32,.8); color: #fff; border-radius: 999px; padding: 8px 16px 8px 8px; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); }
   .yt b { width: 28px; height: 28px; border-radius: 50%; background: #ff3b30; display: grid; place-items: center; font-size: 11px; }
+  .study { padding: 0 0 clamp(40px, 5vw, 64px); scroll-margin-top: 96px; }
+  .study h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 0 0 20px; }
+  .st-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .st-grid a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 92px; padding: 18px 20px; background: var(--card); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-md); transition: transform .25s; }
+  .st-grid a:hover { transform: translateY(-4px); }
+  .st-grid b { display: block; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
+  .st-grid small { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .st-grid i { font-style: normal; font-weight: 700; color: var(--blue); }
   .picks { padding: 0 0 clamp(56px, 7vw, 96px); }
   .pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .pk { position: relative; overflow: hidden; border-radius: var(--radius-lg); min-height: 400px; padding: clamp(24px, 3vw, 36px); color: #fff; display: block; transition: transform .25s; }
@@ -112,16 +124,14 @@ const videos = [
   .pk:hover .pk-phone { transform: rotate(3deg) translateY(-8px); }
   .pk-phone img { display: block; width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border: 7px solid #14120d; border-radius: 30px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
   .chan { padding: 0 0 clamp(56px, 7vw, 96px); }
-  .ch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-bottom: 20px; }
-  .ch-head img { width: 64px; height: 64px; border-radius: 50%; box-shadow: var(--shadow-md); }
-  .ch-head h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 0; }
-  .ch-head .btn { margin-left: auto; }
-  .ch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .ch-grid a { display: block; border-radius: var(--radius-lg); overflow: hidden; transition: transform .25s; }
-  .ch-grid a:hover { transform: translateY(-4px); }
-  .ch-grid img { display: block; width: 100%; height: auto; }
+  .ch-card { display: flex; align-items: center; gap: 16px; padding: 20px 24px; background: var(--card); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-md); transition: transform .25s; }
+  .ch-card:hover { transform: translateY(-4px); }
+  .ch-card img { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); }
+  .ch-card b { display: block; font-size: clamp(18px, 2vw, 24px); font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
+  .ch-card small { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .ch-card i { margin-left: auto; font-style: normal; font-weight: 700; color: var(--blue); }
   @keyframes bob { 50% { transform: translateY(-6px); } }
-  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } .pk, .pk-phone, .ch-grid a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } .pk, .pk-phone, .ch-card, .st-grid a { transition: none; } }
   @media (max-width: 900px) {
     .front { min-height: 0; }
     .front-grid { grid-template-columns: 1fr; }
@@ -130,8 +140,11 @@ const videos = [
     .bubble.b1 { top: 6%; left: 5%; }
     .bubble.b2 { top: 8%; right: 2%; }
     .bubble.b2::after { right: 34px; }
-    .pk-grid, .ch-grid { grid-template-columns: 1fr; }
-    .ch-head .btn { margin-left: 0; }
+    .pk-grid { grid-template-columns: 1fr; }
+    .st-grid { grid-template-columns: 1fr; gap: 10px; }
+    .st-grid a { min-height: 60px; padding: 12px 20px; }
+    .st-grid span { display: flex; align-items: baseline; gap: 8px; }
+    .st-grid b { font-size: 19px; }
     .pk { min-height: 330px; }
     .pk-txt { max-width: 58%; }
     .pk-phone { width: 140px; }
