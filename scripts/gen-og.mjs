@@ -33,9 +33,6 @@ function html(key) {
     aside{position:absolute;width:680px;height:680px;left:679px;top:-25px;border-radius:50%;background:${ink}12;box-shadow:0 0 0 62px ${ink}08}
     .tile{position:absolute;right:88px;top:129px;width:372px;height:372px;border-radius:83px;box-shadow:0 30px 54px -16px ${ink}58;object-fit:cover}
     div.tile{display:grid;place-items:center;background:linear-gradient(135deg,${ink},#101932);font:800 206px Arial;color:white}
-    .stockwatch{background:white}.stockwatch aside{display:none}
-    .stockwatch img{box-shadow:none;border-radius:0;width:540px;height:540px;right:10px;top:104px}
-    .stockwatch strong{color:#284cff}
   </style><body class="${key}"><aside></aside>${artwork(key)}<main><strong></strong><b></b><b></b></main>`;
 }
 const keys = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(shareCopy);
