@@ -1,4 +1,5 @@
 // @ts-check
+import { shareCards } from './scripts/share-meta.mjs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import {gitDate, pageFile} from './src/lib/gitDate.mjs';
@@ -12,7 +13,7 @@ export default defineConfig({
     '/apps/wedding-map': '/apps/family-roadmap',
   },
   // public/ 아래 정적 sub-app은 Astro가 스캔하지 않으므로 sitemap에 수동 등록
-  integrations: [sitemap({
+  integrations: [shareCards, sitemap({
     customPages: [
       'https://logiccraft.co.kr/prompt-dojo/',
       'https://logiccraft.co.kr/goalcast/',
