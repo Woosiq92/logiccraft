@@ -14,6 +14,7 @@ export default defineConfig({
   },
   // public/ 아래 정적 sub-app은 Astro가 스캔하지 않으므로 sitemap에 수동 등록
   integrations: [shareCards, sitemap({
+    filter: (page) => !page.startsWith('https://logiccraft.co.kr/robotrail/'),   // 앱 공유 링크용 중간 페이지
     customPages: [
       'https://logiccraft.co.kr/prompt-dojo/',
       'https://logiccraft.co.kr/goalcast/',
