@@ -12,16 +12,9 @@ const palettes = [
   ['#ffeff3','#be2456','ourfootprint family-roadmap stage-radar yangmyeon'],
   ['#f2edff','#6335ca','dailyncs firstmix topbattle dimension-ladder prompt-dojo'],
 ];
-const marks = {
-  haenaegi:'해', 'documentary-score-club':'♫', jeju:'✚', 'dimension-ladder':'4D',
-  'korean-unlocked':'한', 'escape-lab':'?', 'flaw-hunt':'01'
-};
 function artwork(key) {
-  if (marks[key]) return '<div class="tile">'+marks[key]+'</div>';
-  const path = {'study-set':'icons/etymo-swipe.png','prompt-dojo':'prompt-dojo/icon-192.png','nanje-dogam':'nanje-dogam/icon.svg',
-    'matrixiq-test':'icons/matrixiq.png'}[key] || 'icons/'+key+'.png';
-  const data = readFileSync(new URL(path,root)).toString('base64');
-  return '<img class="tile" src="data:image/'+(path.endsWith('.svg')?'svg+xml':'png')+';base64,'+data+'">';
+  const data = readFileSync(new URL('icons/'+key+'.png',root)).toString('base64');
+  return '<img class="tile" src="data:image/png;base64,'+data+'">';
 }
 function html(key) {
   const [bg, ink] = palettes.find(p=>p[2].split(' ').includes(key)) || ['#e6f3ff','#15569e'];
@@ -32,7 +25,6 @@ function html(key) {
     b{font-size:86px;line-height:1.18;letter-spacing:-.052em}
     aside{position:absolute;width:680px;height:680px;left:679px;top:-25px;border-radius:50%;background:${ink}12;box-shadow:0 0 0 62px ${ink}08}
     .tile{position:absolute;right:88px;top:129px;width:372px;height:372px;border-radius:83px;box-shadow:0 30px 54px -16px ${ink}58;object-fit:cover}
-    div.tile{display:grid;place-items:center;background:linear-gradient(135deg,${ink},#101932);font:800 206px Arial;color:white}
   </style><body class="${key}"><aside></aside>${artwork(key)}<main><strong></strong><b></b><b></b></main>`;
 }
 const keys = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(shareCopy);

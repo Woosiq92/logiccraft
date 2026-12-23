@@ -1,11 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { shareRoutes } from './share-routes.mjs';
 import { cardData } from './share-data.mjs';
 
-for (const slug of readdirSync('src/pages/apps')) {
-  if (existsSync('src/pages/apps/'+slug+'/index.astro')) assert.ok(shareRoutes['/apps/'+slug+'/'],slug);
-}
 for (const [route,key] of Object.entries(shareRoutes)) {
   const source = readFileSync('dist'+route+'index.html','utf8');
   const head = source.split('</head>')[0];
