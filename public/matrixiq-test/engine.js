@@ -23,7 +23,8 @@
   //   (09-25 같은 미출시 버전에 공간 회전 방향 수정·세트 안 중복 방지가 더해졌다)
   // VER 5 (2026-09-30): 블록 가려짐 판정(칠하는 순서)·농도 혼합 양 다르게·도형유추 +2 는 개수·크기·채움만·자료 오답 음수 금지·도형유추 모양·색은 C=A 에서 B 값으로.
   // VER 6 (2026-12-11): 콘텐츠 실전화 — 수열 SKCT형·명제 3패턴·도식 공유 세트·도형 렌더/보기·도형추리(shapes) 신설·조건추리 다중해 모드·수리 개편.
-  var VER = 6;
+  // VER 7 (2026-12-23): 답이 둘로 읽히는 문항 재추첨 — 수열 짝 읽기(seqPairGrow)·도식 자리 바꾸기 예시의 정렬 읽기(scSortRead).
+  var VER = 7;
   var rnd = Math.random;
   function hash32(str) {                                             // xmur3
     var h = 1779033703 ^ str.length;
@@ -386,6 +387,14 @@
     }
     return out;
   }
+  // 두 개씩 짝지어 읽기: (6,12)(7,14)(9,18) 처럼 짝 안의 관계(+c·×k)가 일정하면 짝의 앞수 6,7,9 를 "증가폭이 등차"로 이어 갈 수 있다.
+  //   앞수가 셋이면 늘 맞는 읽기라 seqNexts 에 넣으면 교대 수열이 다 막힌다 → 그 값이 보기에 있을 때만 다시 뽑는다.
+  function seqPairGrow(s) {
+    var x = [], dl = [], q = [];
+    for (var j = s.length % 2; j + 1 < s.length; j += 2) { x.push(s[j]); dl.push(s[j + 1] - s[j]); q.push(s[j + 1] / s[j]); }
+    var same = function (a) { return a.every(function (v) { return v === a[0]; }); };
+    return x.length === 3 && (same(dl) || same(q)) ? x[2] + 2 * (x[2] - x[1]) - (x[1] - x[0]) : null;
+  }
   // 군수열 솔버 규칙: 묶음의 셋째 = f(첫째, 둘째). 생성 규칙(SEQ_GROUP)보다 넓게 — 다른 규칙으로도 맞으면 모호하다.
   var GROUP_SOLVE = (function () {
     var L = [
@@ -660,6 +669,7 @@
     if (!okRange(s.concat([correct]))) return null;
     if (!seqUnique(seqNexts(s), correct)) return null;
     var opts2 = seqWrongOpts(correct, cands, 1);
+    if (opts2.indexOf(seqPairGrow(s)) >= 0) return null;   // 다른 읽기의 값이 보기에 있으면 답이 둘
     var all = shuffle(opts2.concat([correct]));
     return { type: 'sequence', difficulty: d, stemHTML: seqStem(s), options: all.map(function (x) { return '<span class="opt-num">' + x + '</span>'; }),
       answer: all.indexOf(correct), tag: fam, explain: EN ? en : ko };
@@ -1513,6 +1523,17 @@
   function scRun(rs, s) { for (var i = 0; i < rs.length && s; i++) s = scApply(rs[i], s); return s; }
   function scStr(s) { return s ? s.join('') : null; }
   function scDistinct(s) { return !!s && new Set(s).size === 4; }
+  // 결과가 알파벳·숫자순(오름·내림, 숫자 먼저·글자 먼저)으로 늘어서 있나 — 자리 바꾸기 예시가 이러면 "정렬"로도 읽힌다
+  function scSorted(s) {
+    return [SC_D.concat(SC_L), SC_L.concat(SC_D)].some(function (O) {
+      var ix = s.map(function (c) { return O.indexOf(c); });
+      return [1, -1].some(function (g) { return ix.every(function (x, i) { return i === 0 || (x - ix[i - 1]) * g >= 0; }); });
+    });
+  }
+  // 예시 흐름의 자리 바꾸기 단계 중 정렬로도 읽히는 것이 있나
+  function scSortRead(rs, s) {
+    return rs.some(function (r) { s = scApply(r, s); return r.kind === 'perm' && scSorted(s); });
+  }
   // pre → tgt 로 보내는 후보 규칙 전부 (자리 바꾸기 23 + 자리별 이동 1)
   function scCands(pre, tgt) {
     var out = [];
@@ -1585,10 +1606,10 @@
     plan = shuffle(plan);
     var flows = [];
     for (var f = 0; f < plan.length; f++) {
-      var X, Y, g = 0;
-      do { X = randStr(); Y = scRun(plan[f].map(function (s) { return R[s]; }), X); }
-      while ((!Y || scStr(Y) === scStr(X)) && ++g < 40);
-      if (!Y || scStr(Y) === scStr(X)) return null;
+      var X, Y, g = 0, badEx, fr = plan[f].map(function (s) { return R[s]; });
+      do { X = randStr(); Y = scRun(fr, X); badEx = !Y || scStr(Y) === scStr(X) || scSortRead(fr, X); }
+      while (badEx && ++g < 40);
+      if (badEx) return null;
       flows.push({ chain: plan[f], X: X, Y: Y });
     }
     // 유일성: 아는 기호를 풀고 남은 기호가 하나인 흐름에서 후보를 좁힌다 → 모든 기호가 후보 1개로 확정돼야 통과
