@@ -9,6 +9,8 @@ export const getStaticPaths = () => [
   { params: { kind: 'daily' }, props: { path: 'daily', title: '로보트레일 · 오늘의 퍼즐', desc: '친구가 푼 오늘의 퍼즐 세 판에 도전해 보세요.', enTitle: "Today's puzzles", enDesc: 'Try the same three puzzles your friend played.' } },
   { params: { kind: 'map' }, props: { path: 'code-play', title: '로보트레일 · 친구가 만든 맵', desc: '친구가 직접 만든 맵이에요. 로봇을 별까지 보내 보세요.', enTitle: 'A map from your friend', enDesc: 'Your friend built this map. Guide the robot to the stars.' } },
   { params: { kind: 'challenge' }, props: { path: 'code-play', title: '로보트레일 · 도전장 도착', desc: '같은 맵에서 친구보다 적은 명령으로 풀어 보세요.', enTitle: 'You got a challenge', enDesc: 'Solve the same map with fewer commands than your friend.' } },
+  { params: { kind: 'invite' }, props: { path: 'invite', title: '로보트레일 · 친구의 도전', desc: '친구가 푼 오늘의 퍼즐이에요. 직접 풀고 경로를 비교해 보세요.', enTitle: 'A challenge from your friend', enDesc: 'Solve the same daily puzzle, then compare your paths.' } },
+  { params: { kind: 'trail' }, props: { path: 'frontier', title: '로보트레일 · 월드 원정대 도전', desc: '친구가 보낸 판이에요. 별을 모두 모아 보세요.', enTitle: 'A trail from your friend', enDesc: 'Collect all the stars on the board your friend sent.' } },
 ];
 const { path, title, desc, enTitle, enDesc } = Astro.props;
 const { ios, play } = products.find((p) => p.slug === 'robotrail');
