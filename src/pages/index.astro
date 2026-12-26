@@ -3,16 +3,22 @@
    앱 랜딩(/apps/*)·법적 페이지·app-ads.txt 주소는 바꾸지 않았다.
    디자인: _design/REDESIGN_B2.md (B2 "따뜻한 교실") */
 import Layout from '../layouts/Layout.astro';
-/* 대표 제품 두 개 (2026-12-09 사용자 지시) — /apps 대표 구획과 같은 앱. 카드 전체가 앱 소개 페이지로 간다. */
+import HomeFilm from '../components/HomeFilm.astro';
+/* 대표 제품 네 개 (2026-12-26 사용자 지시로 데일리 PSAT·지도독해 추가). 카드 전체가 앱 소개 페이지로 간다. */
 const flags = [
   { slug: 'etymo-swipe', name: '슥터디', lede: '넘기며 외우는 암기 카드.', meta: '17과목 · 카드 3만여 장', os: 'iOS · Android', shot: '/screens/etymo-swipe/card.jpg', tone: 'blue' },
   { slug: 'knowledgetree', name: '지식나무 키우기', lede: '읽을수록 자라는 세계수.', meta: '12개 분야 · 위키백과 문서', os: 'iOS · Android', shot: '/screens/knowledgetree/card.jpg', tone: 'night' },
+  { slug: 'psattriage', name: '데일리 PSAT', lede: '시간 안에 푸는 연습.', meta: '7급 · 5급 · 1,365문항', os: 'iOS · Android', shot: '/screens/psattriage/solve.png', tone: 'violet' },
+  { slug: 'readmap', name: '지도독해', lede: '지문을 지도로 그려요.', meta: '수능 · 9급 · LEET', os: 'iOS · Android', shot: '/screens/readmap/05-map.png', tone: 'navy' },
 ];
 const studies = [
+  { href: '/psat/', exam: 'PSAT', subject: '7급 · 5급' },
+  { exam: '국어', subject: '수능 · 9급 · LEET', sub: [
+    { href: '/suneung/', exam: '수능', subject: '국어' },
+    { href: '/gong9/', exam: '9급', subject: '국어' },
+    { href: '/leet/', exam: 'LEET', subject: '언어이해' },
+  ] },
   { href: '/ncs/', exam: 'NCS', subject: '공기업' },
-  { href: '/leet/', exam: 'LEET', subject: '언어이해' },
-  { href: '/gong9/', exam: '9급', subject: '국어' },
-  { href: '/suneung/', exam: '수능', subject: '국어' },
   { href: '/gsat/', exam: 'GSAT', subject: '인적성' },
 ];
 /* 회사 유튜브 채널 "미래배움공간 시너지언". 핸들은 바뀔 수 있어 채널 ID 주소를 쓴다. */
@@ -20,6 +26,7 @@ const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
 ---
 
 <Layout>
+  <section class="top-film"><div class="wrap"><HomeFilm /></div></section>
   <section class="front">
     <div class="wrap front-grid">
       <div class="reveal">
@@ -28,8 +35,6 @@ const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
         <div class="hero-cta">
           <a href="/apps" class="btn btn-primary">제품 보기 <span class="arr">→</span></a>
           <a href="/home" class="btn btn-ghost">프로젝트 보기</a>
-          <a href="/psat/" class="btn btn-ghost">PSAT 무료 훈련</a>
-          <a href="#study" class="btn btn-ghost">시험별 연습</a>
         </div>
       </div>
       <div class="scene reveal">
@@ -44,8 +49,13 @@ const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
     <div class="wrap">
       <h2>시험별 무료 연습</h2>
       <div class="st-grid">
-        {studies.map((e) => (
-          <a href={e.href}><span><b>{e.exam}</b> <small>{e.subject}</small></span><i aria-hidden="true">→</i></a>
+        {studies.map((e) => e.sub ? (
+          <details class="st-more" id="koMore">
+            <summary><span><b>{e.exam}</b> <small>{e.subject}</small></span><i aria-hidden="true"></i></summary>
+            <div>{e.sub.map((x) => <a href={x.href}><span><b>{x.exam}</b> <small>{x.subject}</small></span><i aria-hidden="true">→</i></a>)}</div>
+          </details>
+        ) : (
+          <a class="st-c" href={e.href}><span><b>{e.exam}</b> <small>{e.subject}</small></span><i aria-hidden="true">→</i></a>
         ))}
       </div>
     </div>
@@ -79,12 +89,21 @@ const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
       </a>
     </div>
   </section>
+  <script is:inline>
+    // 국어 시험 고르기: 바깥을 누르거나 Esc 를 누르면 닫는다
+    (function () {
+      var m = document.getElementById('koMore');
+      document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+      m.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+    })();
+  </script>
 </Layout>
 
 <style>
-  .front { display: flex; align-items: center; padding: clamp(28px, 4vw, 56px) 0 clamp(40px, 5vw, 64px); }
+  .top-film { padding-top: clamp(12px, 2vw, 24px); }
+  .front { display: flex; align-items: center; padding: 28px 0 clamp(40px, 5vw, 64px); }
   .front .wrap { width: 100%; }
-  .front-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .front-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
   .f-tag { display: inline-flex; gap: 8px; align-items: center; background: #fff; border-radius: 999px; padding: 8px 16px 8px 12px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow-md); }
   .f-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--st-wonder); }
   h1 { font-size: clamp(36px, 4.3vw, 58px); line-height: 1.18; letter-spacing: -0.04em; font-weight: 850; margin: 24px 0 0; }
@@ -99,20 +118,32 @@ const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
   .bubble.b2::after { right: 46px; }
   .yt { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; min-height: 44px; background: rgba(42,38,32,.8); color: #fff; border-radius: 999px; padding: 8px 16px 8px 8px; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); }
   .yt b { width: 28px; height: 28px; border-radius: 50%; background: #ff3b30; display: grid; place-items: center; font-size: 11px; }
-  .study { padding: 0 0 clamp(40px, 5vw, 64px); scroll-margin-top: 96px; }
+  .study { position: relative; z-index: 2; padding: 0 0 clamp(40px, 5vw, 64px); scroll-margin-top: 96px; }
   .study h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 0 0 20px; }
-  .st-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-  .st-grid a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 92px; padding: 18px 20px; background: var(--card); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-md); transition: transform .25s; }
-  .st-grid a:hover { transform: translateY(-4px); }
+  .st-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .st-c, .st-more summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 92px; padding: 18px 20px; background: var(--card); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-md); transition: transform .25s; }
+  .st-c:hover, .st-more summary:hover { transform: translateY(-4px); }
   .st-grid b { display: block; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
   .st-grid small { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
   .st-grid i { font-style: normal; font-weight: 700; color: var(--blue); }
+  .st-more { position: relative; }
+  .st-more summary { cursor: pointer; list-style: none; }
+  .st-more summary::-webkit-details-marker { display: none; }
+  .st-more summary i { width: 9px; height: 9px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+  .st-more[open] summary i { margin-top: 6px; transform: rotate(-135deg); }
+  .st-more div { position: absolute; left: 0; right: 0; top: calc(100% + 10px); padding: 8px; background: var(--card); border-radius: var(--radius); box-shadow: 0 14px 36px rgba(42,38,32,.2); }
+  .st-more div a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 6px 14px; border-radius: 16px; color: var(--ink); }
+  .st-more div a:hover { background: var(--paper); }
+  .st-more div span { display: flex; align-items: baseline; gap: 8px; }
+  .st-more div b { font-size: 18px; }
   .picks { padding: 0 0 clamp(56px, 7vw, 96px); }
   .pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .pk { position: relative; overflow: hidden; border-radius: var(--radius-lg); min-height: 400px; padding: clamp(24px, 3vw, 36px); color: #fff; display: block; transition: transform .25s; }
   .pk:hover { transform: translateY(-4px); }
   .pk.blue { background: radial-gradient(120% 90% at 0% 0%, #6a86ff 0%, #4665e8 45%, #3148c2 100%); }
   .pk.night { background: radial-gradient(70% 70% at 78% 95%, #3d5a2e 0%, #1f2418 55%, #14120d 100%); }
+  .pk.violet { background: radial-gradient(120% 90% at 0% 0%, #8a63d8 0%, #6741b4 45%, #432585 100%); }
+  .pk.navy { background: radial-gradient(75% 75% at 80% 95%, #7a6428 0%, #24344f 55%, #18243a 100%); }
   .pk-txt { position: relative; z-index: 1; max-width: 52%; }
   .pk-icon { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
   .pk h2 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; margin: 16px 0 0; color: #fff; }
@@ -131,22 +162,30 @@ const channel = 'https://www.youtube.com/channel/UCL1rZt_QpZnwPask8twaUDg';
   .ch-card small { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
   .ch-card i { margin-left: auto; font-style: normal; font-weight: 700; color: var(--blue); }
   @keyframes bob { 50% { transform: translateY(-6px); } }
-  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } .pk, .pk-phone, .ch-card, .st-grid a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } .pk, .pk-phone, .ch-card, .st-c, .st-more summary, .st-more summary i { transition: none; } }
   @media (max-width: 900px) {
     .front { min-height: 0; }
     .front-grid { grid-template-columns: 1fr; }
-    .scene { order: -1; aspect-ratio: 16 / 10; }
+    .scene { aspect-ratio: 16 / 10; }
     .bubble { font-size: 12px; padding: 7px 11px; border-radius: 14px; }
     .bubble.b1 { top: 6%; left: 5%; }
     .bubble.b2 { top: 8%; right: 2%; }
     .bubble.b2::after { right: 34px; }
     .pk-grid { grid-template-columns: 1fr; }
     .st-grid { grid-template-columns: 1fr; gap: 10px; }
-    .st-grid a { min-height: 60px; padding: 12px 20px; }
+    .st-c, .st-more summary { min-height: 60px; padding: 12px 20px; }
+    .st-more div { position: static; margin-top: 8px; box-shadow: var(--shadow-md); }
     .st-grid span { display: flex; align-items: baseline; gap: 8px; }
     .st-grid b { font-size: 19px; }
     .pk { min-height: 330px; }
     .pk-txt { max-width: 58%; }
     .pk-phone { width: 140px; }
   }
+  /* 좁은 폰: 글자가 폰 그림과 겹치지 않게 그림을 줄여 오른쪽으로 뺀다 */
+  @media (max-width: 389px) {
+    .pk-txt { max-width: 62%; }
+    .pk-phone { width: 120px; right: -4px; }
+    .pk-go { white-space: nowrap; }
+  }
+  @media (max-width: 350px) { .pk-phone { width: 104px; right: -34px; } }
 </style>

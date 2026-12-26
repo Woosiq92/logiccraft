@@ -11,10 +11,14 @@
   // mobile menu
   const menuBtn = document.getElementById('menuBtn');
   if (menuBtn) {
-    const close = () => { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+    const close = () => { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', '메뉴 열기'); };
     menuBtn.addEventListener('click', () => {
       const open = document.body.classList.toggle('menu-open');
       menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { close(); menuBtn.focus(); }
     });
     document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', close));
   }

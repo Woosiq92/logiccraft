@@ -177,10 +177,10 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
   background: var(--paper);
   padding: 18px var(--gutter) 40px;
   flex-direction: column; gap: 4px;
-  transform: translateY(-8px); opacity: 0; pointer-events: none;
-  transition: opacity .25s, transform .25s;
+  transform: translateY(-8px); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .25s, transform .25s, visibility .25s;
 }
-body.menu-open .mobile-menu { opacity: 1; transform: none; pointer-events: auto; }
+body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
 .mobile-menu a {
   font-size: 22px; font-weight: 700; padding: 16px 6px;
   border-bottom: 1px solid var(--line);
@@ -662,7 +662,7 @@ body.menu-open .mobile-menu { opacity: 1; transform: none; pointer-events: auto;
 .foot-brand { display: flex; align-items: center; gap: 11px; }
 .foot-brand img { height: 30px; width: auto; }
 .foot-brand b { font-size: 18px; font-weight: 800; white-space: nowrap; }
-.foot-brand .en { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted-2); letter-spacing: 0.04em; }
+.foot-brand .en { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 .site-footer .tag { color: var(--muted); margin: 16px 0 0; font-size: 15px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 10px 26px; align-content: start; justify-content: flex-end; }
 .foot-links a { font-weight: 600; color: var(--ink-soft); font-size: 15px; transition: color .2s; }
@@ -795,7 +795,8 @@ body.menu-open .mobile-menu { opacity: 1; transform: none; pointer-events: auto;
 
 @media (max-width: 640px) {
   .foot-grid { grid-template-columns: 1fr; gap: 28px; }
-  .foot-links { justify-content: flex-start; }
+  .foot-links { justify-content: flex-start; gap: 0 18px; }
+  .foot-links a { padding: 10px 4px; }
 }
 
 @media (max-width: 480px) {

@@ -10,15 +10,17 @@ const os = (p) => [p.ios && 'iOS', p.play && 'Android'].filter(Boolean).join(' �
 /* 배움 앱은 쓰는 목적으로 세 묶음 (2026-12-04 사용자 지시) */
 const pick = (slugs) => slugs.map((s) => storeApps.find((p) => p.slug === s)).filter(Boolean);
 const cats = [
-  { label: '취업 시험', items: pick(['psattriage', 'dailyncs', 'matrixiq']) },
+  { label: '취업 시험', items: pick(['dailyncs', 'matrixiq']) },
   { label: '자격·임용', items: pick(['certnote', 'eduessay', 'imyong-interview']) },
   { label: '사고력', items: pick(['robotrail', 'science-club', 'topbattle', 'sentence-forge']) },
   { label: '일상', items: storeApps.filter((p) => p.section === 'daily') },
 ];
-/* 대표 제품 = 슥터디 + 지식나무 키우기 (2026-12-09 사용자 지시). 목록 묶음에서는 빼서 두 번 나오지 않게 한다. */
+/* 대표 제품 = 슥터디·지식나무 키우기·데일리 PSAT·지도독해, 홈과 같은 네 개 (2026-12-26 사용자 지시). 목록 묶음에서는 빼서 두 번 나오지 않게 한다. */
 const flags = [
   { slug: 'etymo-swipe', lede: '넘기며 외우는 암기 카드.', meta: '17과목 · 카드 3만여 장', shot: '/screens/etymo-swipe/card.jpg', w: 1200, h: 2601 },
   { slug: 'knowledgetree', lede: '읽을수록 자라는 세계수.', meta: '12개 분야 · 위키백과 문서', shot: '/screens/knowledgetree/card.jpg', w: 646, h: 1400 },
+  { slug: 'psattriage', lede: '시간 안에 푸는 연습.', meta: '7급 · 5급 · 1,365문항', shot: '/screens/psattriage/solve.png', w: 840, h: 1815 },
+  { slug: 'readmap', lede: '지문을 지도로 그려요.', meta: '수능 · 9급 · LEET', shot: '/screens/readmap/05-map.png', w: 644, h: 1400 },
 ].map((f) => ({ ...f, ...storeApps.find((p) => p.slug === f.slug) }));
 const stages = [
   { name: 'Wonder', age: '3–6세', verb: '궁금해하기', color: 'var(--st-wonder)', icon: 'wonder', href: '/apps/wonder/' },
