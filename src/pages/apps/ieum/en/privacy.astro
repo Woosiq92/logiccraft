@@ -32,6 +32,7 @@ import Layout from '../../../../layouts/Layout.astro';
       <li>Your language and time zone. We use them to show the right language and to send reminders at your local time.</li>
       <li>Transaction numbers from the App Store or Google Play, what you bought and when. We use them to confirm a payment and to stop the same payment from being used twice. Apple and Google handle your card details. We never receive them.</li>
       <li>Your written replies (up to 500 characters), voice replies (up to 1 minute) and their dates. The person you replied to sees your latest one.</li>
+      <li>When you first tap to send a question, when you play an answer to the end, which of our promotional videos brought you here (if one did), and any gift ideas you pick when we ask what we should make next. We use these to improve the app and decide what to build.</li>
       <li>Answers you mark as favorites or special days, so you can find them again.</li>
     </ul>
     <h3>If someone sends you questions</h3>
@@ -39,6 +40,8 @@ import Layout from '../../../../layouts/Layout.astro';
       <li>What your family calls you (for example, "Mom"), the days and time they chose to send you questions, and any profile photo they add.</li>
       <li>Your voice recordings, the photos you add and the dates you answered. We show them in your family's app and use the ones your family picks to make videos.</li>
       <li>Whether you have opened the current question, the last question you skipped, and a record of the last 60 questions you were sent. Your family sees notes such as "hasn't opened the link yet" and can decide whether to send a question again.</li>
+      <li>When you first opened a question and first started recording. We use this to see where people get stuck.</li>
+      <li>When a reply appears on your screen. The person who wrote it sees that it was shown.</li>
     </ul>
     <h3>If you record messages for your child</h3>
     <ul>
@@ -63,7 +66,7 @@ import Layout from '../../../../layouts/Layout.astro';
       <li>Answers from a parent or grandparent: the person who added them, and family members that person invites. An invitation works for 7 days. The person who sent it can remove a family member at any time.</li>
       <li>Question links: anyone who has the link can open the question screen and see the latest reply. Please don't pass the link on.</li>
       <li>Whether a question was opened: the person who added the parent, and invited family members.</li>
-      <li>Your replies: you can see all of them in your account. The question link shows only the latest one. Invited family members don't see them in their app.</li>
+      <li>Your replies: you can see all of them in your account. The question link shows only the latest one, and only you can see whether it was shown. Invited family members don't see your replies in their app.</li>
       <li>Recordings for your child: you, until the opening date. From that birthday, anyone who has the child's link can listen. Before then, the link shows only your name, your child's name and the opening date.</li>
     </ul>
     <p>Every link contains a long random code, so it is very hard to guess.</p>
@@ -83,7 +86,7 @@ import Layout from '../../../../layouts/Layout.astro';
     <h2>5. How long we keep it</h2>
     <ul>
       <li>Recordings, photos and videos: until you delete them. We still keep recordings for your child after the opening date.</li>
-      <li>When you delete a parent, a grandparent or a child in the app: we delete their recordings, photos and videos right away.</li>
+      <li>When you delete a parent, a grandparent or a child in the app: we delete their recordings, photos and videos right away, along with the usage records listed in section 1.</li>
       <li>When you delete your account: we delete the recordings, photos and videos of everyone you added, along with your name, profile photo, replies, notification token and any linked Kakao or Apple ID. We do this right away, and we take the same details out of our daily backups the next time they run. If you only joined someone else's family, deleting your account removes you from it and leaves the recordings with the person who set it up.</li>
       <li>Replies: until you delete them. You can delete text and voice separately. Deleted text can remain in our daily backups for up to 30 days.</li>
       <li>App Store and Google Play transaction numbers: we keep these after you delete your account so the same payment can't be used again. They aren't connected to your name or recordings.</li>
