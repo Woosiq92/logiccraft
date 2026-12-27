@@ -4,11 +4,11 @@
    디자인: _design/REDESIGN_B2.md (B2 "따뜻한 교실") */
 import Layout from '../layouts/Layout.astro';
 import HomeFilm from '../components/HomeFilm.astro';
-/* 대표 제품 네 개 (2026-12-26 사용자 지시로 데일리 PSAT·지도독해 추가). 카드 전체가 앱 소개 페이지로 간다. */
+/* 대표 제품 네 개 (2026-12-27 사용자 지시로 데일리 PSAT를 맨 앞으로). 카드 전체가 앱 소개 페이지로 간다. */
 const flags = [
+  { slug: 'psattriage', name: '데일리 PSAT', lede: '시간 안에 푸는 연습.', meta: '7급 · 5급 · 1,450문항', os: 'iOS · Android', shot: '/screens/psattriage/solve.png', tone: 'violet' },
   { slug: 'etymo-swipe', name: '슥터디', lede: '넘기며 외우는 암기 카드.', meta: '17과목 · 카드 3만여 장', os: 'iOS · Android', shot: '/screens/etymo-swipe/card.jpg', tone: 'blue' },
   { slug: 'knowledgetree', name: '지식나무 키우기', lede: '읽을수록 자라는 세계수.', meta: '12개 분야 · 위키백과 문서', os: 'iOS · Android', shot: '/screens/knowledgetree/card.jpg', tone: 'night' },
-  { slug: 'psattriage', name: '데일리 PSAT', lede: '시간 안에 푸는 연습.', meta: '7급 · 5급 · 1,365문항', os: 'iOS · Android', shot: '/screens/psattriage/solve.png', tone: 'violet' },
   { slug: 'readmap', name: '지도독해', lede: '지문을 지도로 그려요.', meta: '수능 · 9급 · LEET', os: 'iOS · Android', shot: '/screens/readmap/05-map.png', tone: 'navy' },
 ];
 const studies = [
