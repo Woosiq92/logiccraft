@@ -5,7 +5,7 @@ import Layout from '../../../../layouts/Layout.astro';
 <Layout
   lang="en"
   title="Link Drawer — Privacy Policy · LogicCraft"
-  description="Link Drawer has no sign-up and collects no personal information. Links, memos and photos stay on your device. Only Google ML Kit diagnostics from photo recognition on Android go to Google."
+  description="Link Drawer privacy policy. Without a subscription, what you save stays on your device. With one, links and notes are stored encrypted on our server. Photos are not sent."
 >
   <section class="wrap page-head">
     <h1>Link Drawer Privacy Policy</h1>
@@ -19,30 +19,40 @@ import Layout from '../../../../layouts/Layout.astro';
 
   <section class="wrap doc">
     <h2>1. Information we collect</h2>
-    <p>Link Drawer does not collect personal information. There is no sign-up or login, and the app contains no ads or analytics tools. One exception applies to photo recognition in the Android app (Google ML Kit), which sends Google the diagnostic information described in section 3.</p>
-    <p>The links you save, your memos, your drawers and the connections between notes are stored only on your device. They are not sent to our servers, and we cannot see them.</p>
+    <p>There is no sign-up or login, and the app contains no ads or analytics tools. The following applies to photo recognition in the Android app, which uses Google ML Kit. For error diagnosis and usage statistics, ML Kit sends Google the following in encrypted form: device information (manufacturer, model, OS version), the app name and version, an identifier created for each installation, performance metrics such as processing time, and image format and size. It does not send your photos or the text read from them. See Google's ML Kit data disclosure for details (developers.google.com/ml-kit/android-data-disclosure).</p>
+    <p>Without a subscription, the links you save, your memos, your drawers and the connections between notes are stored only on this device. If you subscribe and turn on sync, they are also stored on our server, as described in section 4.</p>
 
+    <p>Photos you take, choose or share are read for QR codes and text on the device. The result can be wrong, so you can check it before saving. If you save a photo note, the app stores the text you edited and a re-encoded JPEG of up to 2,048 px on the long side. If you save only the links, the photo is not stored as a note. The share extension may keep a photo temporarily on the device until the app picks it up.</p>
+    <p>Photo notes and recognized text are included in backups and Obsidian exports. They may contain sensitive information, so take care when you share them. Emptying the trash also deletes the on-device copy of those photo notes.</p>
     <h2>2. Requests sent outside the app</h2>
     <p>When you save a YouTube or TikTok link, the app sends that address to YouTube (youtube.com, i.ytimg.com) or TikTok (tiktok.com) to get the title and thumbnail.</p>
+    <p>When you import links, the text and files you choose are read on the device. If you choose to get titles from YouTube after saving, the addresses of videos without a title are sent to YouTube. If you choose to get web page titles in the app, your device connects directly to the site of each link without a title, one at a time, and TikTok addresses are sent to TikTok. Even if you choose neither, an image request may be sent to i.ytimg.com when a video thumbnail is shown.</p>
     <p>When you save any other web address in the app, your device connects directly to that site to get the title and main image. If the connection fails, the app tries again a few times later. The main image may be loaded again from that site when it appears on screen. These requests are the same as opening the link yourself and do not pass through our servers. The app does not connect to Instagram addresses.</p>
     <p>Each site may receive the requested address and connection information such as your IP address, and handles it under its own privacy policy.</p>
-    <p>Opening a link from a note takes you to your browser or the matching app.</p>
-    <p>When you import links, the text and files you choose are read on the device. If you choose to get titles from YouTube after saving, the addresses of videos without a title are sent to YouTube. If you choose to get web page titles in the app, your device connects directly to the site of each link without a title, one at a time, and TikTok addresses are sent to TikTok. Even if you choose neither, an image request may be sent to i.ytimg.com when a video thumbnail is shown.</p>
     <p>If you tap a search button on a photo recognition result, the search words shown are sent to the service you chose (Google, YouTube or Instagram; the Korean version of the app also offers Naver). The photo itself is not sent to search services.</p>
+    <p>Opening a link from a note takes you to your browser or the matching app.</p>
 
-    <h2>3. Photo recognition</h2>
-    <p>Photos you take, choose or share from another app are read for QR codes and text on the device (Google ML Kit on Android, Apple's built-in Vision on iPhone, and on-device text recognition on the web). Photos and the text read from them are not sent to our servers. The result can be wrong, so you can check it before saving.</p>
-    <p>If you save a photo note, the app stores the text you edited and a JPEG resized to at most 2,048 px on the long side. If you save only the links, the photo is not stored. The share extension may keep a photo on the device for a short time until the app picks it up. Photo notes and recognized text are included in backups and Obsidian exports, so take care when you share them.</p>
-    <p>For error diagnosis and usage statistics, Google ML Kit sends Google the following in encrypted form (HTTPS): device information (manufacturer, model, OS version), the app package name and version, an identifier created for each installation (it does not identify a user or device), performance metrics such as processing time, and settings such as image format and size. See <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a> for details.</p>
+    <h2>3. Storage and deletion</h2>
+    <p>Your data stays on the device until you delete it. Deleted notes stay on the device until you empty the trash, and they are left out of backups. If saving fails, a draft of the title, address and memo may stay on the device. You can delete it separately from the recovery notice. Deleting the app removes everything stored on the device, so to keep your data, first save a backup file from “Back up” in the Me tab.</p>
 
-    <h2>4. Storage and deletion</h2>
-    <p>Your data stays on the device until you delete it. Deleted notes stay on the device until you empty the trash, and they are left out of backups. Emptying the trash also deletes the on-device copy of those photo notes. If saving fails, a draft of the title, address and memo may stay on the device. You can delete it separately from the recovery notice. Deleting the app removes everything stored on the device, so to keep your data, first save a backup file from “Back up” in the Me tab.</p>
+    <h2>4. Server storage for subscribers</h2>
+    <p>When you subscribe in the app, tap “Turn on for this device” or enter a link code, we store your saved addresses, titles, memos, drawers, trash and YouTube caption highlights on our server to keep your devices in sync. Photo files are not sent. Text read from photos is part of the memo, so it is stored.</p>
+    <p>Data is encrypted with HTTPS on the way to the server and encrypted again in storage with a key held by the server. We keep the key on the server so that you can get your data back after losing a device, which means this is not end-to-end encryption. We do not open your content except to operate the service, fix a failure or meet a legal requirement.</p>
+    <p>To check your subscription, we store the purchase token (Google Play) or app receipt (App Store) in encrypted form and ask Google or Apple whether the subscription is still active. We also store a random access number and the last access time for each device. We do not receive your name, email address or phone number.</p>
+    <p>Automatic YouTube summaries must be turned on separately. Once on, the address and language of each YouTube video you save one at a time or request yourself go through our server to the caption service Supadata (api.supadata.ai). We do not send Supadata your memos or who made the request. Our server stores a monthly count per subscription and a result per video. Results are not linked to the person who requested them, and for 30 days they are reused for anyone who requests the same video. A result such as “no captions” or “video too long” is kept for 7 days.</p>
+    <p>Automatic backup keeps one copy a day on the server, up to the latest 7. A note you deleted may remain in these copies until newer ones replace them.</p>
+    <p>We delete what is stored on the server 90 days after the subscription ends. You can delete it sooner in the app under “My library › Manage connection › Delete everything on the server”. This also deletes the automatic backups and the purchase information. Monthly counts are deleted after the month ends.</p>
 
+    <p>These companies store or process this data for us. If you do not subscribe, or do not turn on YouTube summaries, the related data is not sent.</p>
+    <ul>
+      <li>Railway (US company, servers in Singapore, privacy@railway.com): everything described in this section as stored on our server. It is sent encrypted each time you sync or we check your subscription, and kept for the periods above.</li>
+      <li>Supadata (Dumpling Software UG, Germany, support@supadata.ai): the address and language of the YouTube video to summarize. It is sent encrypted each time a summary is requested, and kept under Supadata’s own privacy policy.</li>
+    </ul>
+    <p>If you do not want this data sent abroad, delete what is stored on the server or turn off YouTube summaries. Viewing on a computer, several devices, automatic backup and YouTube summaries will then stop working, and everything on the phone keeps working.</p>
     <h2>5. In-app purchases</h2>
-    <p>Link Drawer Pro can be bought in the app. The store you got the app from handles the payment (Apple for the App Store, Google for Google Play). We do not receive or store payment information such as your name, payment method or account details. The app checks only whether the store says you bought Pro, and saves that on the device. After reinstalling, “Restore purchase” gets it from the store again. Apple's or Google's privacy policy applies to payment information.</p>
-
+    <p>The Link Drawer subscription can be bought in the app. The store you got the app from handles the payment (Apple for the App Store, Google for Google Play). We do not receive or store payment information such as your name, payment method or account details. Section 4 describes the information used to check a subscription. After reinstalling, “Restore subscription” gets the subscription record from the store again. Apple's or Google's privacy policy applies to payment information.</p>
     <h2>6. Third parties and contact</h2>
-    <p>We do not receive your information, and we do not provide or sell it to third parties. Apart from the ML Kit diagnostics above and the requests in section 2, the app sends no information outside. Contact: <a href="mailto:logiccraftmarketing@gmail.com">logiccraftmarketing@gmail.com</a></p>
+    <p>Apart from the requests described in sections 2 and 4, we do not provide your information to third parties. Contact: <a href="mailto:logiccraftmarketing@gmail.com">logiccraftmarketing@gmail.com</a></p>
 
     <p><a href="/apps/seorap/en/terms">Terms of Use</a> · <a href="/apps/seorap/en/support">Support</a> · <a href="/apps/seorap/privacy">한국어</a></p>
   </section>
